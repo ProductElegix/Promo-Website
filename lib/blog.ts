@@ -191,9 +191,8 @@ export const POSTS: BlogPost[] = [
       {
         h2: "How long it takes",
         blocks: [
-          { p: "I won't promise a timeline. For me, the body came back in about a year, from 48 to 65 kilograms. The habit of measuring my worth by hours took longer, and honestly, I still catch it sometimes." },
-          { todo: "Edward: one or two real sentences here. How long until work felt normal again? Did you talk to a doctor or anyone close? Leave it out if you'd rather not." },
-          { p: "There's no fixed number for everyone. Early burnout can ease in a few weeks once the pressure drops and sleep comes back. Long burnout can take months, and it usually goes better with a professional. See a doctor if the signs have lasted more than a few weeks, if rest no longer helps, or if they affect your health. A doctor can also rule out physical causes, such as thyroid problems or anaemia, that can look very similar." },
+          { p: "I won't promise a timeline. For me, the body came back in about a year, from 48 to 65 kilograms. The head was faster than I expected. I didn't see a doctor. Work started to feel like something normal again literally a week after I sat down and did a full review of myself and my life." },
+          { p: "That's my case, not a rule. There's no fixed number for everyone. Early burnout can ease in a few weeks once the pressure drops and sleep comes back. Long burnout can take months, and it usually goes better with a professional. See a doctor if the signs have lasted more than a few weeks, if rest no longer helps, or if they affect your health. A doctor can also rule out physical causes, such as thyroid problems or anaemia, that can look very similar." },
         ],
       },
       {
