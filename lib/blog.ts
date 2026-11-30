@@ -127,6 +127,101 @@ export const POSTS: BlogPost[] = [
       text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    slug: "how-i-recovered-from-burnout",
+    person: "Edward Korytskyi",
+    title: "How I recovered from burnout at 20, and what I'd do first today",
+    metaTitle: "How to recover from burnout: what actually helped me",
+    description: "Elegix founder Edward Korytskyi on recovering from burnout at 20: sleep and food first, fewer projects, sport, no social media, and a plan to start with.",
+    label: "Blog",
+    lede: "Not a vacation and not a new morning routine. Three boring decisions that I still make every week.",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    minutes: 7,
+    media: { src: "/images/founder.jpg", alt: "Edward Korytskyi, founder of Elegix, smiling in a white T-shirt in front of tropical greenery", brief: "Blog cover · Edward today", ratio: "3 / 2", position: "50% 30%" } satisfies MediaSlot,
+    intro: [
+      { p: "At 20 I weighed 48 kilograms, about 106 pounds, and after weeks of 20-hour workdays I couldn't get down anything but soup broth. When I tell this story, the next question is almost always the same: how did you get out of it?" },
+      { p: "Here's an honest answer. I'm not a doctor, and this isn't medical advice. It's what helped me, what didn't, and what I'd do first if I burned out again." },
+    ],
+    sections: [
+      {
+        h2: "For a long time I didn't call it burnout",
+        blocks: [
+          { p: "I called it working hard. I was sure that more hours meant more money, so 16 and sometimes 20 hours a day looked normal to me. Once, because of a deadline, I didn't sleep for 5 days straight. By the fifth day neither coffee nor cola helped, only a heavy weakness was left, and then I slept for 2 days." },
+          { p: "Another time I went so long without eating that I stopped wanting to. And one day I looked in the mirror and saw a very thin and very weak person. I wrote about all of it in [my story](/about/stories/why-i-built-elegix)." },
+          { p: "Looking back, it fit the textbook picture. The World Health Organization describes burnout as the result of chronic work stress that hasn't been managed, with three parts: exhaustion, mental distance from your work, and a feeling that you're getting less done ([WHO, ICD-11](https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases)). I had all three and explained each one away. If you're not sure what's happening to you, start with the [12 signs of burnout](/guides/signs-of-burnout)." },
+        ],
+      },
+      {
+        h2: "First the body, then everything else",
+        blocks: [
+          { p: "The first thing I understood: you can't think your way out of burnout while your body is running on empty. No plan works on 3 hours of sleep and one meal a day." },
+          { p: "So the start was very simple: sleep at night and eat at normal times. It sounds too basic to count as advice, but that's exactly what I had dropped first. The CDC recommends at least 7 hours of sleep a night for adults, and about a third of American adults don't get that ([CDC](https://archive.cdc.gov/www_cdc_gov/media/releases/2016/p0215-enough-sleep.html))." },
+          { p: "Then came training. I started at home, moved to calisthenics, then to the gym. In a year I went from 48 to 65 kilograms, about 143 pounds. Now I do 10 pull-ups with 25 kilograms of added weight, and I hold a handstand, even though it didn't work for months." },
+          { p: "You don't need to start with the gym. The WHO recommends 150 to 300 minutes of moderate activity a week for adults ([WHO](https://www.who.int/news-room/fact-sheets/detail/physical-activity)), which is about 20 to 40 minutes a day. When you're exhausted, a walk counts. The point isn't the workout, it's showing yourself every day that you're also a project worth time." },
+        ],
+      },
+      {
+        h2: "Fewer projects, not better time management",
+        blocks: [
+          { p: "My first instinct was to plan better: tighter schedules, more apps, a smarter to-do list. It didn't help, because the problem wasn't how I used my hours. There were simply too many things in them." },
+          { p: "What helped was the opposite: **I stopped taking projects I didn't need.** If time is already short, there's no point giving it to things that are someone else's or just unnecessary. The first push came from the book Essentialism by Greg McKeown." },
+          { p: "Research points the same way. In a Gallup survey of nearly 7,500 employees, the factors most linked to burnout were about the job itself: unfair treatment, an unmanageable workload, unclear expectations, little support from a manager and unreasonable time pressure ([Gallup](https://www.gallup.com/workplace/237059/employee-burnout-part-main-causes.aspx)). A better morning routine doesn't fix any of these. Removing work does." },
+        ],
+      },
+      {
+        h2: "Rest that actually rests",
+        blocks: [
+          { p: "The third thing I did was **delete social media.** I noticed that I was hooked on scrolling and that it was eating the little free time I had. Lying on the sofa with a phone felt like rest, but I got up just as tired." },
+          { p: "Later I found an explanation. Work psychologists describe four “recovery experiences” that actually restore you: mentally switching off from work, relaxing, doing something challenging outside work, and having control over your free time ([Sonnentag and Fritz, 2007](https://kops.uni-konstanz.de/entities/publication/901f4299-e3f5-46af-99cb-a27bdd4bca71)). Endless scrolling gives you almost none of them. There's more on this in the guide on [how to rest properly](/guides/leisure)." },
+          { p: "Today the main rule for me is our Wednesday. The team works [four days a week with Wednesday off](/blog/four-day-week-wednesday-off), and on that day I try not to work at all: no phone, no laptop. It's the one day a week when nobody, me included, expects anything from me." },
+        ],
+      },
+      {
+        h2: "What didn't help",
+        blocks: [
+          { list: [
+            "**Pushing through.** Five days without sleep didn't get the project done faster. By the end I couldn't function at all and lost 2 more days to sleep.",
+            "**Coffee and energy drinks.** They hide the tiredness for a few hours, and then you pay it back with interest.",
+            "**Rest as a reward.** “I'll rest after the deadline” never works, because there's always another deadline. Rest has to be in the plan, not after it.",
+            "**Fixing only work.** Burnout shows at work, but in my case the cause was that every other area of my life, from health to friends, had been empty for years.",
+          ] },
+        ],
+      },
+      {
+        h2: "How long it takes",
+        blocks: [
+          { p: "I won't promise a timeline. For me, the body came back in about a year, from 48 to 65 kilograms. The head was faster than I expected. I didn't see a doctor. Work started to feel like something normal again literally a week after I sat down and did a full review of myself and my life." },
+          { p: "That's my case, not a rule. There's no fixed number for everyone. Early burnout can ease in a few weeks once the pressure drops and sleep comes back. Long burnout can take months, and it usually goes better with a professional. See a doctor if the signs have lasted more than a few weeks, if rest no longer helps, or if they affect your health. A doctor can also rule out physical causes, such as thyroid problems or anaemia, that can look very similar." },
+        ],
+      },
+      {
+        h2: "If you're burned out right now",
+        blocks: [
+          { p: "If I burned out again tomorrow, this is the order I'd go in." },
+          { steps: [
+            { title: "Name it", text: "Check the [signs of burnout](/guides/signs-of-burnout) or take the short [burnout self-check](/tools#burnout-check). It's easier to treat something you've named." },
+            { title: "Sleep and food first", text: "For two weeks, change nothing else. Go to bed at the same time and eat at normal times. Everything else works better on top of this." },
+            { title: "Drop one thing", text: "One project, one commitment, one meeting a week. Not \"manage it better\": remove it." },
+            { title: "Move a little every day", text: "A 20-minute walk counts. Don't build a perfect program, build a habit you won't skip." },
+            { title: "Protect time without a screen", text: "One evening or one day a week with no work and no phone. Put it in the calendar like a meeting." },
+            { title: "Look at the whole picture", text: "Score all 6 areas of your life on the [Wheel of Life](/guides/wheel-of-life). Burnout at work usually starts with the areas you stopped noticing." },
+          ] },
+          { p: "I don't think burnout is a sign of weakness. More often it's a sign that you've been strong for too long in only one area of life. That's why I'm building Elegix: an app that shows which area is slipping before you get to your own 48 kilograms." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is the first step to recover from burnout?", a: "Bring back sleep and regular meals, and take one thing off your plate. Rest works much better once the body has something to work with and the load is smaller. If the signs have lasted more than a few weeks, also see a doctor." },
+      { q: "How long does it take to recover from burnout?", a: "There's no fixed timeline. Early burnout can ease in a few weeks once the pressure drops. Long burnout can take months and usually goes better with professional support." },
+      { q: "Can you recover from burnout without quitting your job?", a: "Often, yes, if something about the load changes: fewer projects, clearer expectations, real time off. If nothing about the job can change, rest alone usually doesn't hold, and it's worth thinking about the job itself." },
+    ],
+    related: ["signs-of-burnout", "work-life-balance", "wheel-of-life"],
+    cta: {
+      title: "See which area is slipping, *before* burnout",
+      text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
 
 export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}`;
