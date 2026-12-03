@@ -2,6 +2,7 @@ import { AREA_GUIDES, GUIDES } from "@/lib/guides";
 import { STORIES, storyHref } from "@/lib/stories";
 import { BRAND, META } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
+import { appLandingsOf } from "@/lib/app-landings";
 
 export const dynamic = "force-static";
 
@@ -20,6 +21,9 @@ export function GET() {
     "## Pages",
     line("/", "Home", "what Elegix does, the free Life Balance Check and the waitlist"),
     line("/about", "About", "the product, who it's for, pricing, the founder's story and the team"),
+    "",
+    "## Elegix for",
+    ...appLandingsOf("en").map((p) => line(`/${p.slug}`, p.label, p.description)),
     "",
     "## Stories",
     ...STORIES.map((s) => line(storyHref(s), s.title, s.description)),

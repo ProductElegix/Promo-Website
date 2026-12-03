@@ -2,6 +2,7 @@ import { getContent } from "@/lib/lang";
 import { ui } from "@/lib/ui";
 import { LogoMark } from "@/components/ui/Logo";
 import { NavLink } from "@/components/ui/NavLink";
+import { appLandingsOf } from "@/lib/app-landings";
 import styles from "./Footer.module.css";
 
 /** Black footer: four small caption columns, the logo mark, and a giant wordmark with a faded echo above it. */
@@ -33,6 +34,11 @@ export async function Footer() {
           </ul>
         </div>
       </div>
+
+      <nav aria-label={t.elegixFor} className={`${styles.apps} caption`}>
+        <h2 className={styles.head}>{t.elegixFor}</h2>
+        <ul>{appLandingsOf(lang).map((p) => <li key={p.slug}><NavLink href={`/${p.slug}`}>{p.label}</NavLink></li>)}</ul>
+      </nav>
 
       <div className={styles.mark} aria-hidden="true"><LogoMark /></div>
 
