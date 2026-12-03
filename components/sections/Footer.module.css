@@ -14,6 +14,12 @@
 .top a:hover { color: var(--lime); }
 .legal { text-align: right; }
 
+/* "Elegix for…" pages: a row of links under the columns, wrapping into as many columns as fit */
+.apps { margin-top: clamp(32px, 4vw, 56px); padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.apps ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); column-gap: 24px; }
+.apps a { text-decoration: none; transition: color .2s; display: inline-flex; align-items: center; min-height: 24px; }
+.apps a:hover { color: var(--lime); }
+
 /* the logo mark sitting in the empty space above the wordmark */
 .mark { display: flex; justify-content: center; padding-top: clamp(120px, 16vw, 260px); color: #fff; line-height: 0; }
 .mark svg { width: 22px; height: auto; }

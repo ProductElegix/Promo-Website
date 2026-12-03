@@ -26,6 +26,7 @@ const en = {
   navigation: "Navigation",
   rightsReserved: "All rights reserved",
   backToTop: "Back to top",
+  elegixFor: "Elegix for",
   emailUs: "Email us",
   faq: "FAQ",
   // forms
@@ -169,6 +170,7 @@ const uk: UI = {
   navigation: "Навігація",
   rightsReserved: "Усі права захищено",
   backToTop: "Нагору",
+  elegixFor: "Elegix для",
   emailUs: "Написати нам",
   faq: "Питання",
   yourEmail: "Твій email",
