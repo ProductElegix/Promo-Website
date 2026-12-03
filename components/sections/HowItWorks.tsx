@@ -11,7 +11,7 @@ import { Wheel } from "@/components/ui/Wheel";
 import styles from "./HowItWorks.module.css";
 
 /** Small floating UI chip over the phone's edge; demo values are labelled as examples. */
-function Chip({ kind, c: { HERO, HOW, AREAS } }: { kind: Content["HOW"]["steps"][number]["key"]; c: Content }) {
+export function Chip({ kind, c: { HERO, HOW, AREAS } }: { kind: Content["HOW"]["steps"][number]["key"]; c: Content }) {
   if (kind === "balance") {
     const c = HERO.card;
     return (

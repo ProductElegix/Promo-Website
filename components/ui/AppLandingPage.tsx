@@ -5,50 +5,83 @@ import { contentOf } from "@/lib/l10n";
 import { langMeta, pageMeta, paramsLang } from "@/lib/meta";
 import { ui } from "@/lib/ui";
 import type { Lang } from "@/lib/i18n";
+import { AREA_ORDER, APP as APP_EN, type AreaKey } from "@/lib/content";
 import { appLanding, type AppLandingSlug } from "@/lib/app-landings";
+import { Chip } from "@/components/sections/HowItWorks";
+import { Result } from "@/components/sections/Result";
+import { Faq } from "@/components/sections/Faq";
+import { Join } from "@/components/sections/Join";
 import { Breadcrumbs, JsonLd } from "./JsonLd";
-import { Inline, plainText } from "./Inline";
+import { plainText } from "./Inline";
 import { Phone } from "./Phone";
+import { Pill } from "./Pill";
 import { Rich } from "./Rich";
-import { RollText } from "./RollText";
 import { WaitlistForm } from "./WaitlistForm";
-import article from "./Article.module.css";
+import { areaVars } from "./areaVars";
+import how from "@/components/sections/HowItWorks.module.css";
 import styles from "./AppLandingPage.module.css";
 
 const T = {
   en: {
-    forYou: "This is for you if you want to",
-    how: "How it works",
-    week: "A week with Elegix",
-    testers: "What an early tester says",
-    read: "Read next",
-    questions: "Questions people ask",
-    check: "Take the free Life Balance Check",
-    step: "Step",
+    forYouLabel: "Who it's for",
+    forYou: "For people who want *more* than a to-do list.",
+    howLabel: "How it works",
+    how: "Three steps. *One minute* a week.",
+    weekLabel: "A week with Elegix",
+    week: "What it looks like in a *real week*.",
+    areas: "6 life areas, one Life Balance score",
+    tester: "Early tester",
+    readLabel: "Read next",
+    read: "Go deeper, *for free*.",
+    guide: "Guide",
+    tool: "Free tool",
+    story: "Story",
+    faq: "Questions people *ask*",
   },
   uk: {
-    forYou: "Це для тебе, якщо ти хочеш",
-    how: "Як це працює",
-    week: "Тиждень з Elegix",
-    testers: "Що каже перший тестувальник",
-    read: "Що почитати далі",
-    questions: "Питання, які ставлять люди",
-    check: "Пройти безкоштовну перевірку балансу",
-    step: "Крок",
+    forYouLabel: "Для кого це",
+    forYou: "Для тих, хто хоче *більше*, ніж список задач.",
+    howLabel: "Як це працює",
+    how: "Три кроки. *Одна хвилина* на тиждень.",
+    weekLabel: "Тиждень з Elegix",
+    week: "Як це виглядає у *звичайний тиждень*.",
+    areas: "6 сфер життя, одна оцінка балансу",
+    tester: "Перший тестувальник",
+    readLabel: "Що почитати далі",
+    read: "Розберися глибше, *безкоштовно*.",
+    guide: "Гайд",
+    tool: "Безкоштовний інструмент",
+    story: "Історія",
+    faq: "Питання, які *ставлять*",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
-/** Which real app screen sits next to the headline: the radar for balance pages, the plan for goals and habits. */
-const SCREEN: Record<AppLandingSlug, number> = {
-  "wheel-of-life-app": 1,
-  "life-balance-app": 1,
-  "work-life-balance-app": 1,
-  "burnout-prevention-app": 1,
-  "goal-setting-app": 2,
-  "habit-tracker-app": 2,
-  "life-planner-app": 2,
-  "weekly-review-app": 1,
+/** Each page's own colour: the life area it's closest to tints the hero glow. */
+const FOCUS: Record<AppLandingSlug, AreaKey> = {
+  "wheel-of-life-app": "growth",
+  "life-balance-app": "meaning",
+  "work-life-balance-app": "career",
+  "burnout-prevention-app": "health",
+  "goal-setting-app": "growth",
+  "habit-tracker-app": "health",
+  "life-planner-app": "hobby",
+  "weekly-review-app": "meaning",
 };
+
+/** The real app screen next to the headline: the radar for balance pages, the plan for goals and habits. */
+const HERO_SCREEN: Record<AppLandingSlug, "Life Area" | "Plan"> = {
+  "wheel-of-life-app": "Life Area",
+  "life-balance-app": "Life Area",
+  "work-life-balance-app": "Life Area",
+  "burnout-prevention-app": "Life Area",
+  "goal-setting-app": "Plan",
+  "habit-tracker-app": "Plan",
+  "life-planner-app": "Plan",
+  "weekly-review-app": "Life Area",
+};
+
+/** Screens for the 3 steps: the radar, the plan, the radar again (scrolled to the weekly changes, see HOW). */
+const STEP_SCREENS = ["Life Area", "Plan", "Life Area"];
 
 const pathOf = (slug: AppLandingSlug) => `/${slug}`;
 
@@ -62,8 +95,9 @@ export function appLandingMetadata(slug: AppLandingSlug) {
 }
 
 /**
- * An "Elegix for…" page (lib/app-landings.ts): headline with a real app screen, who it's for, 3 steps,
- * a week with the app, a tester quote, guides and tools to read next, FAQ, and the early access form.
+ * An "Elegix for…" page (lib/app-landings.ts), built from the home page's pieces so it looks like the rest of the site:
+ * a dark hero with the real app and floating chips, who it's for, the 3 steps as tall app cards, a week as a timeline,
+ * "after 4 weeks", a tester quote, guides and tools to read next, FAQ and the early access section.
  */
 export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
   const lang = await getLang();
@@ -71,8 +105,11 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
   const u = ui(lang);
   const c = contentOf(lang);
   const p = appLanding(lang, slug);
-  const screen = c.APP.screens[SCREEN[slug]]?.media;
+  const screenOf = (label: string) => (c.APP.screens[APP_EN.screens.findIndex((s) => s.label === label)] ?? c.APP.screens[0]).media;
   const quote = c.TESTERS.quotes[0];
+  const kindOf = (href: string) => (href.startsWith("/tools") ? t.tool : href.startsWith("/blog") ? t.story : t.guide);
+  const heroScreen = HERO_SCREEN[slug];
+
   return (
     <main>
       <Breadcrumbs name={p.label} path={langMeta(lang, pathOf(slug)).url} />
@@ -82,100 +119,140 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
         mainEntity: p.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
       }} />
 
-      <article className={`section ${article.article}`} aria-labelledby="landing-title">
-        <header className={`container ${styles.hero}`}>
+      {/* 1 · dark hero: headline and the early access form on the left, the app with two chips on the right */}
+      <section className={styles.heroWrap} aria-labelledby="landing-title">
+        <div className={`on-dark ${styles.hero}`} data-theme="dark" style={areaVars(FOCUS[slug])}>
           <div className={styles.heroText}>
-            <nav aria-label={u.breadcrumb} className={article.crumbs}>
+            <nav aria-label={u.breadcrumb} className={`caption ${styles.crumbs}`}>
               <Link href="/">Elegix</Link><span aria-hidden="true">/</span><span>{p.label}</span>
             </nav>
-            <h1 id="landing-title" className={`display ${article.title}`}>{p.h1}</h1>
-            <p className={article.lede}>{p.lede}</p>
-            <div className={styles.actions}>
-              <a href="#join" className="btn lime" data-cta="landing-hero"><RollText>{u.getEarlyAccess}</RollText></a>
-              <Link href="/#check" className="btn ghost"><RollText>{t.check}</RollText></Link>
+            <h1 id="landing-title" className={styles.title}><Rich text={p.h1} /></h1>
+            <p className={styles.lede}>{p.lede}</p>
+            <div className={styles.form}>
+              <WaitlistForm source={`lp-${slug}-h`} variant="bar" placeholder={u.yourEmail} buttonLabel={u.getEarlyAccess} />
             </div>
-            <ul className={styles.trust}>{c.HERO.trust.map((x) => <li key={x}>{x}</li>)}</ul>
+            <ul className={`caption ${styles.trust}`}>{c.HERO.trust.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
-          {screen && <div className={styles.heroPhone}><Phone screen={screen} priority /></div>}
-        </header>
-
-        <div className={`container ${styles.wide}`}>
-          <section aria-labelledby="for-you-title">
-            <h2 id="for-you-title" className={styles.h2}>{t.forYou}</h2>
-            <ul className={styles.cards}>
-              {p.forYou.map((f) => (
-                <li key={f.title}><h3>{f.title}</h3><p>{f.text}</p></li>
-              ))}
-            </ul>
-          </section>
-
-          <section aria-labelledby="how-title">
-            <h2 id="how-title" className={styles.h2}>{t.how}</h2>
-            <ol className={styles.steps}>
-              {p.steps.map((s, i) => (
-                <li key={s.title}>
-                  <span className={styles.num}>{t.step} {i + 1}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section aria-labelledby="week-title">
-            <h2 id="week-title" className={styles.h2}>{t.week}</h2>
-            <ol className={styles.week}>
-              {p.week.map((w) => (
-                <li key={w.when}>
-                  <span className={styles.when}>{w.when}</span>
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {quote && (
-            <section aria-labelledby="tester-title" className={styles.quote}>
-              <h2 id="tester-title" className={styles.quoteLabel}>{t.testers}</h2>
-              <blockquote>
-                <p>{quote.text}</p>
-                <footer>{quote.name}, {quote.role}</footer>
-              </blockquote>
-            </section>
-          )}
-
-          <div className={`${article.body} ${styles.narrow}`}>
-            <section id="read">
-              <h2>{t.read}</h2>
-              <ul className={article.list}>
-                {p.read.map((r) => <li key={r.href}><Link href={r.href}>{r.label}</Link></li>)}
-              </ul>
-            </section>
-            <section id="questions">
-              <h2>{t.questions}</h2>
-              <div className={article.faq}>
-                {p.faq.map((f) => (
-                  <details key={f.q}>
-                    <summary>{f.q}<span className={article.plus} aria-hidden="true" /></summary>
-                    <p><Inline text={f.a} /></p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          </div>
-        </div>
-      </article>
-
-      <section id="join" className={`section ${article.ctaSection} ${styles.join}`} aria-labelledby="cta-title">
-        <div className="container">
-          <div className={`on-dark grain ${article.cta}`}>
-            <h2 id="cta-title" className="display h2"><Rich text={p.cta.title} /></h2>
-            <p className="lede">{p.cta.text}</p>
-            <div className={article.ctaForm}><WaitlistForm source={`lp-${slug}`} variant="glass" placeholder={u.yourEmail} buttonLabel={u.getEarlyAccess} /></div>
+          <div className={styles.visual} aria-hidden="true">
+            <span className={styles.glow} />
+            <Phone screen={screenOf(heroScreen)} className={styles.phone} priority />
+            <div className={`${styles.chip} ${styles.chipA}`}><Chip kind="balance" c={c} /></div>
+            <div className={`${styles.chip} ${styles.chipB}`}><Chip kind={heroScreen === "Plan" ? "goals" : "review"} c={c} /></div>
           </div>
         </div>
       </section>
+
+      {/* 2 · the 6 areas as a quiet row */}
+      <div className={`container ${styles.areas}`} data-reveal>
+        <p className="caption">{t.areas}</p>
+        <ul>{AREA_ORDER.map((a) => <li key={a}><Pill area={a} /></li>)}</ul>
+      </div>
+
+      {/* 3 · who it's for: 6 numbered cards, each with one area's colour */}
+      <section className="section" aria-labelledby="for-you-title">
+        <div className="container">
+          <div className="section-head" data-reveal>
+            <span className="label">{t.forYouLabel}</span>
+            <h2 id="for-you-title" className="display h2"><Rich text={t.forYou} /></h2>
+          </div>
+          <ul className={styles.cards}>
+            {p.forYou.map((f, i) => (
+              <li key={f.title} style={areaVars(AREA_ORDER[i % AREA_ORDER.length])} data-reveal>
+                <span className={styles.cardNum}>{String(i + 1).padStart(2, "0")}</span>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 4 · how it works: the home page's tall cards with the app, this page's own steps */}
+      <section className={`section ${styles.tight}`} aria-labelledby="how-title">
+        <div className="container">
+          <div className="section-head" data-reveal>
+            <span className="label">{t.howLabel}</span>
+            <h2 id="how-title" className="display h2"><Rich text={t.how} /></h2>
+          </div>
+          <ol className={how.cards}>
+            {p.steps.map((s, i) => {
+              const step = c.HOW.steps[i] ?? c.HOW.steps[0];
+              const [a, b] = step.tint;
+              return (
+                <li key={s.title} className={how.card} data-reveal style={{ ["--a" as string]: `var(--${a}-t)`, ["--b" as string]: `var(--${b}-t)` }}>
+                  <span className={`num ${how.n}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className={how.title}>{s.title}</h3>
+                  <p className={how.text}>{s.text}</p>
+                  <div className={how.device} aria-hidden="true">
+                    <div className={`${how.phoneWrap} ${step.scroll ? how.scrolled : ""}`} style={{ ["--scroll" as string]: `-${step.scroll}%` }}>
+                      <Phone screen={screenOf(STEP_SCREENS[i] ?? "Life Area")} className={how.phone} />
+                    </div>
+                    <div className={how.chipWrap}><Chip kind={step.key} c={c} /></div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5 · a week: three moments on one line */}
+      <section className={`section ${styles.tight}`} aria-labelledby="week-title">
+        <div className="container">
+          <div className="section-head" data-reveal>
+            <span className="label">{t.weekLabel}</span>
+            <h2 id="week-title" className="display h2"><Rich text={t.week} /></h2>
+          </div>
+          <ol className={styles.timeline}>
+            {p.week.map((w) => (
+              <li key={w.when} data-reveal>
+                <span className={styles.node} aria-hidden="true" />
+                <span className={`caption ${styles.when}`}>{w.when}</span>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 6 · after 4 weeks (the home page block) */}
+      <Result />
+
+      {/* 7 · tester quote */}
+      {quote && (
+        <section className={`section ${styles.tight}`} aria-label={t.tester}>
+          <figure className={`container ${styles.quote}`} data-reveal>
+            <span className={styles.mark} aria-hidden="true">“</span>
+            <blockquote><p>{quote.text}</p></blockquote>
+            <figcaption><b>{quote.name}</b><span>{quote.role}</span></figcaption>
+          </figure>
+        </section>
+      )}
+
+      {/* 8 · read next */}
+      <section className={`section ${styles.tight}`} aria-labelledby="read-title">
+        <div className="container">
+          <div className="section-head" data-reveal>
+            <span className="label">{t.readLabel}</span>
+            <h2 id="read-title" className="display h2"><Rich text={t.read} /></h2>
+          </div>
+          <ul className={styles.read}>
+            {p.read.map((r) => (
+              <li key={r.href} data-reveal>
+                <Link href={r.href}>
+                  <span className="caption">{kindOf(r.href)}</span>
+                  <span className={styles.readTitle}>{r.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 9 · FAQ and early access: the home page sections */}
+      <Faq items={p.faq} title={t.faq} />
+      <Join source={`lp-${slug}`} />
     </main>
   );
 }

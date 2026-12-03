@@ -7,7 +7,7 @@ import { communityUrl } from "@/lib/email/template";
 import styles from "./Join.module.css";
 
 /** Early access: a full-bleed photo with one title, one line, the form and what happens after you join. */
-export async function Join() {
+export async function Join({ source = "join" }: { source?: string } = {}) {
   const { lang, c: { JOIN } } = await getContent();
   // the Telegram invite is promised only while it's switched on (TELEGRAM_COMMUNITY_URL)
   const community = Boolean(communityUrl());
@@ -19,7 +19,7 @@ export async function Join() {
           <h2 id="join-title" className={`display h2 ${styles.title}`}><Rich text={JOIN.title} /></h2>
           <p className={styles.sub}>{JOIN.sub}</p>
           <div id="join-form" className={styles.form}>
-            <WaitlistForm source="join" variant="underline" placeholder={ui(lang).yourEmail} buttonLabel={JOIN.button} />
+            <WaitlistForm source={source} variant="underline" placeholder={ui(lang).yourEmail} buttonLabel={JOIN.button} />
           </div>
           <div className={styles.after}>
             <p className={`caption ${styles.afterTitle}`}>{JOIN.after.title}</p>
