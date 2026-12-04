@@ -8,6 +8,11 @@ import type { Lang } from "@/lib/i18n";
 import { AREA_ORDER, APP as APP_EN, type AreaKey } from "@/lib/content";
 import { appLanding, type AppLandingSlug } from "@/lib/app-landings";
 import { Chip } from "@/components/sections/HowItWorks";
+import { ProductReveal } from "@/components/sections/ProductReveal";
+import { APP_CARD_PHOTOS, pagePhotos } from "@/lib/app-landing-cards";
+import { StatementSection, StatementStrip, Words } from "@/components/sections/Opening";
+import Image from "next/image";
+import o from "@/components/sections/Opening.module.css";
 import { Result } from "@/components/sections/Result";
 import { Faq } from "@/components/sections/Faq";
 import { Compare } from "@/components/sections/Compare";
@@ -16,7 +21,6 @@ import { Join } from "@/components/sections/Join";
 import { Breadcrumbs, JsonLd } from "./JsonLd";
 import { Inline, plainText } from "./Inline";
 import { Phone } from "./Phone";
-import { Pill } from "./Pill";
 import { Rich } from "./Rich";
 import { WaitlistForm } from "./WaitlistForm";
 import { areaVars } from "./areaVars";
@@ -45,6 +49,7 @@ const T = {
     scenarios: "How it fits *different lives*.",
     example: "Example",
     tipsLabel: "Tips",
+    breakLine: "Work is one part of life. *Elegix* keeps the other five in view.",
   },
   uk: {
     forYouLabel: "Для кого це",
@@ -67,20 +72,9 @@ const T = {
     scenarios: "Як це вписується в *різні життя*.",
     example: "Приклад",
     tipsLabel: "Поради",
+    breakLine: "Робота лише одна частина життя. *Elegix* тримає в полі зору решту п'ять.",
   },
 } satisfies Record<Lang, Record<string, string>>;
-
-/** Each page's own colour: the life area it's closest to tints the hero glow. */
-const FOCUS: Record<AppLandingSlug, AreaKey> = {
-  "wheel-of-life-app": "growth",
-  "life-balance-app": "meaning",
-  "work-life-balance-app": "career",
-  "burnout-prevention-app": "health",
-  "goal-setting-app": "growth",
-  "habit-tracker-app": "health",
-  "life-planner-app": "hobby",
-  "weekly-review-app": "meaning",
-};
 
 /** The real app screen next to the headline: the radar for balance pages, the plan for goals and habits. */
 const HERO_SCREEN: Record<AppLandingSlug, "Life Area" | "Plan"> = {
@@ -96,6 +90,24 @@ const HERO_SCREEN: Record<AppLandingSlug, "Life Area" | "Plan"> = {
 
 /** Screens for the 3 steps: the radar, the plan, the radar again (scrolled to the weekly changes, see HOW). */
 const STEP_SCREENS = ["Life Area", "Plan", "Life Area"];
+
+/** The headline split into words that rise one after another from behind a mask (CSS only, so it plays at once);
+ *  *word* becomes the lime accent. Screen readers get the words as plain text. */
+function RiseWords({ text }: { text: string }) {
+  let n = 0;
+  return (
+    <>
+      {text.split(/(\*[^*]+\*)/).filter(Boolean).map((part, k) => {
+        const accent = part.startsWith("*") && part.endsWith("*");
+        const words = (accent ? part.slice(1, -1) : part).split(/(\s+)/).filter(Boolean);
+        const spans = words.map((w, j) => /^\s+$/.test(w) ? w : (
+          <span key={j} className={styles.mask}><span className={styles.rise} style={{ ["--i" as string]: n++ }}>{w}</span></span>
+        ));
+        return accent ? <em key={k}>{spans}</em> : <span key={k}>{spans}</span>;
+      })}
+    </>
+  );
+}
 
 const pathOf = (slug: AppLandingSlug) => `/${slug}`;
 
@@ -124,6 +136,8 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
   const quote = c.TESTERS.quotes[0];
   const kindOf = (href: string) => (href.startsWith("/tools") ? t.tool : href.startsWith("/blog") ? t.story : t.guide);
   const heroScreen = HERO_SCREEN[slug];
+  const photo = APP_CARD_PHOTOS[slug];
+  const breaks = pagePhotos(slug);
 
   return (
     <main>
@@ -134,34 +148,40 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
         mainEntity: p.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
       }} />
 
-      {/* 1 · dark hero: headline and the early access form on the left, the app with two chips on the right */}
-      <section className={styles.heroWrap} aria-labelledby="landing-title">
-        <div className={`on-dark ${styles.hero}`} data-theme="dark" style={areaVars(FOCUS[slug])}>
-          <div className={styles.heroText}>
-            <nav aria-label={u.breadcrumb} className={`caption ${styles.crumbs}`}>
+      {/* 1 · black opening in the home page's style: the page's photo full-bleed, the headline rising word by word,
+             the 6 areas with small photos popping in between the words, the early access card; then the phone rises on scroll */}
+      <section className={`on-dark ${o.opening}`} data-theme="dark" aria-labelledby="landing-title">
+        <div className={`${o.stage} ${styles.stage}`}>
+          <div className={o.bg} data-hero-photo>
+            <Image src={photo.src} alt={photo.alt[lang]} fill priority fetchPriority="high" sizes="100vw" className={o.bgImage} />
+          </div>
+          <div className={`${o.captions} caption`} data-hero-item>
+            <nav aria-label={u.breadcrumb} className={styles.crumbs}>
               <Link href="/">Elegix</Link><span aria-hidden="true">/</span><span>{p.label}</span>
             </nav>
-            <h1 id="landing-title" className={styles.title}><Rich text={p.h1} /></h1>
-            <p className={styles.lede}>{p.lede}</p>
-            <div className={styles.form}>
-              <WaitlistForm source={`lp-${slug}-h`} variant="bar" placeholder={u.yourEmail} buttonLabel={u.getEarlyAccess} />
-            </div>
-            <ul className={`caption ${styles.trust}`}>{c.HERO.trust.map((x) => <li key={x}>{x}</li>)}</ul>
+            <p className={styles.captionRight}>{t.areas}</p>
           </div>
-          <div className={styles.visual} aria-hidden="true">
-            <span className={styles.glow} />
-            <Phone screen={screenOf(heroScreen)} className={styles.phone} priority />
-            <div className={`${styles.chip} ${styles.chipA}`}><Chip kind="balance" c={c} /></div>
-            <div className={`${styles.chip} ${styles.chipB}`}><Chip kind={heroScreen === "Plan" ? "goals" : "review"} c={c} /></div>
+          <div className={styles.center}>
+            <h1 id="landing-title" className={`${o.title} ${styles.title}`}><RiseWords text={p.h1} /></h1>
+            <p className={styles.areaLine} aria-label={AREA_ORDER.map((a) => c.AREAS[a].short).join(", ")}>
+              {AREA_ORDER.map((a, i) => (
+                <span key={a} className={styles.areaItem} style={{ ["--i" as string]: i, ...areaVars(a) }} aria-hidden="true">
+                  <span className={styles.areaWord}>{c.AREAS[a].short}</span>
+                  <span className={styles.areaPhoto}>
+                    <Image src={c.AREAS_SECTION.media[a].src!} alt="" fill sizes="64px" />
+                  </span>
+                </span>
+              ))}
+            </p>
+          </div>
+          <div className={`${o.card} ${styles.card}`} data-hero-item>
+            <p className={o.cardText}>{p.lede}</p>
+            <WaitlistForm source={`lp-${slug}-h`} variant="bar" placeholder={u.yourEmail} buttonLabel={u.getEarlyAccess} />
+            <ul className={`${o.trust} caption`}>{c.HERO.trust.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
         </div>
+        <ProductReveal screenLabel={heroScreen} />
       </section>
-
-      {/* 2 · the 6 areas as a quiet row */}
-      <div className={`container ${styles.areas}`} data-reveal>
-        <p className="caption">{t.areas}</p>
-        <ul>{AREA_ORDER.map((a) => <li key={a}><Pill area={a} /></li>)}</ul>
-      </div>
 
       {/* 2b · the explainer: a plain answer to "what is a … app" */}
       <section className={`section ${styles.explainerSection}`} aria-labelledby="explainer-title">
@@ -170,8 +190,9 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
             <span className="label">{t.explainerLabel}</span>
             <h2 id="explainer-title" className={styles.explainerTitle}>{x.explainer.h2}</h2>
           </div>
-          <div className={styles.explainerBody} data-reveal>
-            {x.explainer.paragraphs.map((para, i) => <p key={i}><Inline text={para} /></p>)}
+          <div className={styles.explainerBody}>
+            <p className={styles.explainerLead} data-split-words><Words text={plainText(x.explainer.paragraphs[0])} /></p>
+            {x.explainer.paragraphs.slice(1).map((para, i) => <p key={i} data-reveal><Inline text={para} /></p>)}
           </div>
         </div>
       </section>
@@ -186,13 +207,24 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
           <ul className={styles.cards}>
             {p.forYou.map((f, i) => (
               <li key={f.title} className={i === p.forYou.length - 1 ? `on-dark ${styles.dark}` : undefined} data-reveal>
-                <span className={`num ${styles.cardNum}`}>{String(i + 1).padStart(2, "0")}</span>
+                <div className={`${styles.cardPhoto} zoom`}>
+                  <Image src={breaks.forYou[i].src} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" />
+                  <span className={`num ${styles.cardNum}`}>{String(i + 1).padStart(2, "0")}</span>
+                </div>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
               </li>
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* break · a full-bleed photo with one line over it, scaling in as it scrolls into view */}
+      <section className={styles.photoBreak} aria-label={plainText(t.breakLine)}>
+        <div className={styles.photoBreakImg} data-parallax data-scale-in>
+          <Image src={breaks.wide.src} alt={breaks.wide.alt[lang]} fill sizes="100vw" />
+        </div>
+        <p className={`display h2 ${styles.photoBreakLine}`} data-reveal><Rich text={t.breakLine} /></p>
       </section>
 
       {/* 3b · the usual way vs Elegix (the home page comparison, this page's rows) */}
@@ -235,8 +267,11 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
             <h2 id="scenarios-title" className="display h2"><Rich text={t.scenarios} /></h2>
           </div>
           <ul className={styles.scenarios}>
-            {x.scenarios.map((sc) => (
+            {x.scenarios.map((sc, i) => (
               <li key={sc.who} data-reveal>
+                <div className={`${styles.scenarioPhoto} zoom`}>
+                  <Image src={breaks.scenarios[i].src} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" />
+                </div>
                 <span className="caption">{t.example}</span>
                 <h3>{sc.who}</h3>
                 <p>{sc.text}</p>
@@ -266,12 +301,20 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
         </div>
       </section>
 
+      {/* break · the "why we build it" statement lighting up word by word, then a strip of photos opening from the middle */}
+      <StatementSection>
+        <StatementStrip label={c.CAREERS.statement.label} text={c.CAREERS.statement.text} photos={breaks.strip.map((b) => ({ src: b.src, alt: b.alt[lang] }))} />
+      </StatementSection>
+
       {/* 5b · five tips */}
-      <section className={`section ${styles.tight}`} aria-labelledby="tips-title">
+      <section className="section" aria-labelledby="tips-title">
         <div className={`container ${styles.explainer}`}>
           <div className={styles.explainerHead} data-reveal>
             <span className="label">{t.tipsLabel}</span>
             <h2 id="tips-title" className={styles.explainerTitle}>{x.tips.h2}</h2>
+            <div className={styles.tipsPhoto}>
+              <Image src={breaks.tips.src} alt={breaks.tips.alt[lang]} fill sizes="(max-width: 860px) 100vw, 35vw" />
+            </div>
           </div>
           <ol className={styles.tips}>
             {x.tips.items.map((tip, i) => (

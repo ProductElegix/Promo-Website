@@ -49,3 +49,34 @@ export const APP_CARD_TEXT: Record<Lang, Record<AppLandingSlug, string>> = {
     "life-planner-app": "Плануй тиждень навколо всіх 6 сфер життя, а не лише календаря й задач.",
   },
 };
+
+/** Photos for the big breaks between sections on the app pages, picked per page so neighbours differ from the hero. */
+const POOL: { src: string; alt: Record<Lang, string> }[] = [
+  { src: "/images/how-areas.jpg", alt: { en: "Friends laughing while making pizza together in a kitchen", uk: "Друзі сміються, готуючи піцу на кухні" } },
+  { src: "/images/area-people.jpg", alt: { en: "Friends clinking glasses of red wine over dinner", uk: "Друзі цокаються келихами за вечерею" } },
+  { src: "/images/area-hobby.jpg", alt: { en: "Close-up of hands playing a guitar", uk: "Руки грають на гітарі" } },
+  { src: "/images/area-growth.jpg", alt: { en: "A stack of books on a green armchair next to plants", uk: "Стос книжок на зеленому кріслі поруч із рослинами" } },
+  { src: "/images/join.jpg", alt: { en: "Morning sun casting leaf shadows on a warm wall", uk: "Ранкове сонце й тіні від листя на теплій стіні" } },
+  { src: "/images/ready/people.jpg", alt: { en: "Two cups of coffee on a wooden tray", uk: "Дві чашки кави на дерев'яній таці" } },
+  { src: "/images/ready/health.jpg", alt: { en: "A glass water bottle on a table by an open window", uk: "Скляна пляшка води на столі біля відчиненого вікна" } },
+  { src: "/images/ready/growth.jpg", alt: { en: "A handwritten notebook page with a pen", uk: "Сторінка блокнота з ручкою" } },
+  { src: "/images/ready/meaning.jpg", alt: { en: "Two candles in glass holders", uk: "Дві свічки у скляних свічниках" } },
+  { src: "/images/ready/hobby.jpg", alt: { en: "Over-ear headphones on a wooden table", uk: "Навушники на дерев'яному столі" } },
+  { src: "/images/ready/career.jpg", alt: { en: "A laptop on a desk", uk: "Ноутбук на столі" } },
+];
+
+/** Every photo an app page can use outside its hero: the pool above plus the card photos of the other pages. */
+const ALL = [...POOL, ...Object.values(APP_CARD_PHOTOS).map(({ src, alt }) => ({ src, alt }))];
+
+/** Photos for one app page, all different and none the same as its hero: a wide break, 6 for "who it's for",
+ *  3 for the examples, 1 beside the tips and 5 for the strip. Each page starts at a different place in the list. */
+export function pagePhotos(slug: AppLandingSlug) {
+  const hero = APP_CARD_PHOTOS[slug].src;
+  const start = APP_CARD_ORDER.indexOf(slug) * 5;
+  // the wide break fills the screen, so it only takes the large photos (the small "ready" ones would look soft)
+  const big = ALL.filter((p) => p.src !== hero && !p.src.includes("/ready/"));
+  const wide = big[(start + 3) % big.length];
+  const list = ALL.filter((p) => p.src !== hero && p.src !== wide.src);
+  const take = (n: number, from: number) => Array.from({ length: n }, (_, k) => list[(start + from + k) % list.length]);
+  return { wide, forYou: take(6, 0), scenarios: take(3, 6), tips: take(1, 9)[0], strip: take(5, 10) };
+}

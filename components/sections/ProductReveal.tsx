@@ -8,11 +8,13 @@ import styles from "./ProductReveal.module.css";
 /**
  * Second screen of the home page, inside the black opening: the "What is Elegix" statement lights up word by word,
  * then the phone with the real Life Area screen rises from below, turned away in 3D, straightens to face you and three notes appear around it.
+ * Also opens the "Elegix for…" app pages, with that page's screen (`screenLabel`).
  * Scroll-scrubbed by ProductRevealMotion; without JavaScript or with reduced motion it's a plain stacked layout.
  */
-export async function ProductReveal() {
+export async function ProductReveal({ screenLabel }: { screenLabel?: string } = {}) {
   const { c: { OPENING, PRODUCT, APP } } = await getContent();
-  const screen = (APP.screens[APP_EN.screens.findIndex((s) => s.label === PRODUCT.screen)] ?? APP.screens[0]).media;
+  const label = screenLabel ?? PRODUCT.screen;
+  const screen = (APP.screens[APP_EN.screens.findIndex((s) => s.label === label)] ?? APP.screens[0]).media;
   return (
     <div className={styles.reveal} data-product>
       <div className={styles.stage}>
