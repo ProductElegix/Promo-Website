@@ -66,7 +66,7 @@ export const HERO: C["HERO"] = {
   cta: "Отримати ранній доступ",
   trust: ["Безкоштовний застосунок", "iOS та Android", "Без спаму"],
   media: { ...en.HERO.media, alt: "Жінка сидить на трав’янистій скелі й дивиться на море в м’якому ранковому світлі" },
-  card: { ...en.HERO.card, title: "Приклад балансу" },
+  card: { ...en.HERO.card, title: "Баланс життя" },
 };
 
 export const OPENING: C["OPENING"] = {
@@ -156,7 +156,7 @@ export const HOW: C["HOW"] = {
   ],
   example: "Приклад",
   next: { ...en.HOW.next, title: "Наступний крок", item: "Прогулянка 20 хвилин" },
-  trends: { ...en.HOW.trends, title: "Приклад тижня" },
+  trends: { ...en.HOW.trends, title: "Цей тиждень" },
 };
 
 export const RESULT: C["RESULT"] = {

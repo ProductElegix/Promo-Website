@@ -93,7 +93,7 @@ export const HERO = {
   trust: ["Free app", "iOS & Android", "No spam"],
   media: { src: "/images/hero.jpg", alt: "A woman sitting on a grassy cliff, looking out over the sea in soft morning light", brief: "Hero photo · person outdoors at golden hour, calm · full-bleed 2400×1600", ratio: "3 / 2" } as MediaSlot,
   card: {
-    title: "Example balance",
+    title: "Life Balance",
     value: "5.6",
     of: "/10",
     scores: [4, 5, 3, 3, 6, 9],
@@ -227,7 +227,7 @@ export const HOW = {
   /** demo values in the floating chips; each chip is labelled as an example */
   example: "Example",
   next: { title: "Next step", item: "20-minute walk", area: "health" as AreaKey },
-  trends: { title: "Example week", rows: [
+  trends: { title: "This week", rows: [
     { area: "health" as AreaKey, trend: "up" as const },
     { area: "people" as AreaKey, trend: "up" as const },
     { area: "career" as AreaKey, trend: "down" as const },
