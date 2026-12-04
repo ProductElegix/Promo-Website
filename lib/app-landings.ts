@@ -15,6 +15,7 @@ export type AppLanding = {
   /** <title> and Open Graph title (the layout adds " · Elegix") */
   title: string;
   description: string;
+  /** the page heading; *word* is the accent */
   h1: string;
   lede: string;
   /** "This is for you if you want to…": 6 points */
@@ -54,7 +55,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     label: "Wheel of Life app",
     title: "Wheel of Life app: rate your 6 life areas every week",
     description: "Elegix turns the Wheel of Life into an app: rate 6 life areas in a 1-minute weekly check-in, see one Life Balance score and get one next step for your lowest area.",
-    h1: "The Wheel of Life app you actually come back to",
+    h1: "The Wheel of Life app you actually *come back to*",
     lede: "A paper wheel shows where you stand once. Elegix keeps the same 6 areas in view every week, so you see what is slipping long before it turns into burnout.",
     forYou: [
       { title: "See your whole life on one radar", text: "Health, Relationships, Spirituality, Leisure, Personal Growth and Finance & Career in one picture." },
@@ -93,7 +94,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     label: "Life balance app",
     title: "Life balance app: one score for all 6 areas of your life",
     description: "Elegix is a life balance app that tracks goals, habits and tasks across 6 life areas and shows which part of your life you're neglecting, with one Life Balance score.",
-    h1: "A life balance app that shows what you're neglecting",
+    h1: "A life balance app that shows what you're *neglecting*",
     lede: "Most apps count what you got done. Elegix looks at where your time and energy went across 6 areas of life, and tells you which one has been quietly left behind.",
     forYou: [
       { title: "Know if your life is balanced, not just busy", text: "One Life Balance score out of 10, built from your check-ins and what you actually do." },
@@ -132,7 +133,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     label: "Work-life balance app",
     title: "Work-life balance app for people who love their work",
     description: "Elegix is a work-life balance app that shows what your work is costing the rest of your life: health, relationships, rest and growth, with a 1-minute weekly check-in.",
-    h1: "The work-life balance app for people who love their work",
+    h1: "The work-life balance app for people who *love their work*",
     lede: "You don't need to care less about work. You need to see what it's taking from the other 5 areas of your life, early enough to change something.",
     forYou: [
       { title: "See what work is costing you", text: "Finance & Career next to Health, Relationships, Leisure, Personal Growth and Spirituality, on one radar." },
@@ -171,7 +172,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     label: "Burnout prevention app",
     title: "Burnout prevention app: spot the slipping area early",
     description: "Elegix helps prevent burnout by showing which area of your life you've been neglecting: sleep, people, rest. A 1-minute weekly check-in across 6 life areas.",
-    h1: "A burnout prevention app that notices the quiet signs",
+    h1: "A burnout prevention app that notices the *quiet signs*",
     lede: "Burnout rarely arrives in a day. It builds in the parts of life you stopped looking at. Elegix keeps all 6 in view, so you see the slide while it's still easy to turn around.",
     forYou: [
       { title: "Catch the early signs", text: "Sleep going first, friends you keep meaning to call, rest that turned into someday: each shows up as a dropping area." },
@@ -210,7 +211,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     label: "Goal setting app",
     title: "Goal setting app for every area of your life",
     description: "Elegix is a goal setting app that links each goal to one of 6 life areas and to the daily habits and tasks that move it, so no part of your life gets left out.",
-    h1: "A goal setting app for every area of your life",
+    h1: "A goal setting app for *every area* of your life",
     lede: "Most goal apps end up full of work goals. Elegix gives each goal a home in one of 6 life areas and connects it to the habits and tasks that move it, so you see which part of life has no goals at all.",
     forYou: [
       { title: "Set goals beyond work", text: "Health, Relationships, Spirituality, Leisure, Personal Growth and Finance & Career each get room for goals." },
@@ -249,7 +250,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     label: "Habit tracker app",
     title: "Habit tracker app that shows the bigger picture",
     description: "Elegix is a habit tracker that links every habit to one of 6 life areas, so you see not only your streaks but which part of your life your habits are building.",
-    h1: "The habit tracker that shows which part of your life you're building",
+    h1: "The habit tracker that shows which part of your life you're *building*",
     lede: "A streak tells you that you showed up. It doesn't tell you that all your habits are about work and none about sleep or friends. Elegix links each habit to a life area, so you see both.",
     forYou: [
       { title: "Link every habit to a life area", text: "A morning run counts for Health, a weekly call for Relationships, reading for Personal Growth." },
@@ -288,7 +289,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     label: "Life planner app",
     title: "Life planner app: plan your week by area of life",
     description: "Elegix is a life planner app that plans your week across 6 life areas, not only work: goals, habits and tasks in one place, with a weekly check-in and a monthly review.",
-    h1: "A life planner app, not another work planner",
+    h1: "A life planner app, not another *work planner*",
     lede: "Calendars and to-do apps plan your work beautifully. Elegix plans the rest of your life too: 6 areas, one weekly plan, and a check-in that shows whether the plan matched the life you want.",
     forYou: [
       { title: "Plan more than your job", text: "Health, Relationships, Spirituality, Leisure, Personal Growth and Finance & Career in one weekly plan." },
@@ -327,7 +328,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     label: "Weekly review app",
     title: "Weekly review app: a 1-minute check-in for your whole life",
     description: "Elegix is a weekly review app: rate 6 life areas in a 1-minute check-in, see what grew and what dropped since last week, and pick one next step. Plus a 10-minute monthly review.",
-    h1: "The weekly review app that takes one minute",
+    h1: "The weekly review app that takes *one minute*",
     lede: "A weekly review is the habit that keeps everything else on track, and the first one to go when you're busy. Elegix makes it one minute long, and covers your whole life, not just your inbox.",
     forYou: [
       { title: "Actually do a weekly review", text: "One minute, six questions. Short enough to keep doing when the week was hard." },

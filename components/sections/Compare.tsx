@@ -4,8 +4,12 @@ import { LogoMark } from "@/components/ui/Logo";
 import { Rich } from "@/components/ui/Rich";
 import styles from "./Compare.module.css";
 
-export async function Compare() {
-  const { lang, c: { COMPARE } } = await getContent();
+type CompareData = { eyebrow: string; title: string; lede: string; columns: string[]; rows: { label: string; them: string; us: string }[]; line: string };
+
+/** The home page comparison; `data` replaces the copy on other pages (e.g. the "Elegix for…" pages). */
+export async function Compare({ data }: { data?: CompareData } = {}) {
+  const { lang, c } = await getContent();
+  const COMPARE = data ?? c.COMPARE;
   const t = ui(lang);
   const [them, us] = COMPARE.columns;
   return (

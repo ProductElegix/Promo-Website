@@ -1,6 +1,7 @@
 import { getContent } from "@/lib/lang";
 import { ui } from "@/lib/ui";
 import { Rich } from "@/components/ui/Rich";
+import { Inline } from "@/components/ui/Inline";
 import styles from "./Faq.module.css";
 import { RollText } from "@/components/ui/RollText";
 
@@ -23,7 +24,7 @@ export async function Faq({ only, items: own, title: ownTitle }: { only?: string
           {items.map((f) => (
             <details key={f.q} className={styles.item}>
               <summary>{f.q}<span className={styles.plus} aria-hidden="true" /></summary>
-              <p>{f.a}</p>
+              <p><Inline text={f.a} /></p>
             </details>
           ))}
         </div>
