@@ -1,45 +1,50 @@
 /* "Elegix for…" pages. The steps reuse HowItWorks.module.css, the rest of the page is here. */
 
-/* 1 · dark hero card under the header, tinted by the page's area (--s / --t from areaVars) */
-.heroWrap { padding: calc(var(--header-h) + 12px) var(--frame) 0; }
-.hero {
-  position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-page);
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px);
-  min-height: min(86vh, 860px); padding: clamp(28px, 5vw, 80px) clamp(20px, 5vw, 80px);
-  background: #0c0d0c; color: #f2f2f0;
-  background-image:
-    radial-gradient(55% 70% at 85% 45%, color-mix(in srgb, var(--s) 38%, transparent), transparent 70%),
-    radial-gradient(40% 50% at 0% 100%, rgba(213, 244, 94, .08), transparent 70%);
-}
-.heroText { display: grid; gap: clamp(18px, 2vw, 26px); justify-items: start; max-width: 40rem; }
-.crumbs { display: flex; gap: 8px; color: rgba(255, 255, 255, .5); }
+/* 1 · black opening, built on Opening.module.css (the home page's first screen) */
+.stage { grid-template-rows: auto 1fr auto; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; }
 .crumbs a { text-decoration: none; }
 .crumbs a:hover { color: var(--lime); }
-.title { font-size: clamp(40px, 5.4vw, 88px); font-weight: 500; line-height: .98; letter-spacing: -0.05em; text-wrap: balance; }
-.title em { font-style: normal; color: var(--lime); }
-.lede { font-size: var(--fs-lead); line-height: 1.5; color: rgba(255, 255, 255, .68); max-width: 34rem; }
-.form { width: min(100%, 30rem); }
-.form.form :global(form) { background: #fff; color: var(--ink); }
-.trust { display: flex; flex-wrap: wrap; gap: 6px 18px; color: rgba(255, 255, 255, .55); }
-.trust li { display: inline-flex; align-items: center; gap: 8px; }
-.trust li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+.captionRight { justify-self: end; text-align: right; }
+.center { align-self: center; display: grid; justify-items: center; gap: clamp(22px, 2.6vw, 40px); padding-block: 24px; }
+.title.title { max-width: 18ch; }
 
-.visual { position: relative; display: grid; place-items: center; min-height: 560px; }
-.glow { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--t) 55%, transparent), transparent 65%); filter: blur(20px); z-index: -1; }
-.phone.phone { width: clamp(230px, 19vw, 280px); transform: rotate(-4deg); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .8), inset 0 0 0 1.5px #2e3531; }
-.chip { position: absolute; z-index: 2; color: var(--ink); }
-.chipA { top: 16%; left: 2%; transform: rotate(-3deg); }
-.chipB { bottom: 14%; right: 0; transform: rotate(2deg); }
+/* the headline: each word rises from behind its own mask, one after another */
+.mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.rise { display: inline-block; animation: lp-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(.15s + var(--i) * .06s); }
+@keyframes lp-rise { from { transform: translateY(105%); } }
 
-/* 2 · the 6 areas */
-.areas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: clamp(20px, 2.4vw, 32px); border-bottom: 1px solid var(--line); color: var(--muted); }
-.areas ul { display: flex; flex-wrap: wrap; gap: 6px; }
+/* the 6 areas between small round photos, like a sentence: each word fades up, its photo pops in, then floats */
+.areaLine { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; max-width: 62rem; font-size: clamp(18px, 1.9vw, 30px); font-weight: 400; letter-spacing: -0.02em; line-height: 1; }
+.areaItem { display: inline-flex; align-items: center; gap: 10px; }
+.areaWord { animation: hero-in .8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(.7s + var(--i) * .12s); }
+.areaPhoto {
+  position: relative; display: inline-block; width: 1.9em; height: 1.35em; border-radius: 999px; overflow: hidden;
+  box-shadow: 0 0 0 2px var(--t), 0 10px 24px -10px rgba(0, 0, 0, .7);
+  animation: lp-pop .7s cubic-bezier(0.34, 1.7, 0.5, 1) both, lp-float 4s ease-in-out infinite;
+  animation-delay: calc(.8s + var(--i) * .12s), calc(1.6s + var(--i) * .5s);
+}
+.areaPhoto img { object-fit: cover; }
+.areaItem:nth-child(even) .areaPhoto { --tilt: 4deg; }
+@keyframes lp-pop { from { transform: scale(0) rotate(-20deg); } }
+@keyframes lp-float { 0%, 100% { transform: translateY(0) rotate(var(--tilt, -4deg)); } 50% { transform: translateY(-5px) rotate(calc(var(--tilt, -4deg) * -1)); } }
+
+.card.card { width: min(100%, 560px); animation-delay: 1.3s; }
+
+@media (max-width: 767px) {
+  .captionRight { display: none; }
+  .areaLine { gap: 8px 12px; }
+  .areaItem { gap: 6px; }
+}
 
 /* 3 · who it's for */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.cards li { display: grid; gap: 8px; align-content: start; min-height: 220px; padding: 20px 22px 26px; border-radius: var(--radius-m); background: var(--paper); }
-.cardNum.cardNum { justify-self: start; }
-.cards h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 32px; }
+.cards li { display: grid; gap: 8px; align-content: start; padding: 10px 10px 24px; border-radius: var(--radius-m); background: var(--paper); }
+.cardPhoto, .scenarioPhoto { position: relative; aspect-ratio: 4 / 3; border-radius: calc(var(--radius-m) - 4px); overflow: hidden; margin-bottom: 8px; }
+.cardPhoto img, .scenarioPhoto img, .tipsPhoto img { object-fit: cover; }
+.cardNum.cardNum { position: absolute; z-index: 1; top: 12px; left: 12px; }
+.cards h3, .cards p { padding-inline: 12px; }
+.cards h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 8px; }
 .cards p { font-size: var(--fs-body); color: var(--muted); max-width: 28rem; }
 .dark.dark { background: #000; color: var(--paper); }
 .dark .cardNum { background: var(--lime); color: var(--black); }
@@ -77,20 +82,12 @@
 .read a:hover .caption { color: rgba(255, 255, 255, .6); }
 .readTitle { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; }
 
-@media (max-width: 1024px) {
-  .hero { grid-template-columns: 1fr; min-height: 0; }
-  .visual { min-height: 480px; }
-}
 @media (max-width: 860px) {
   .cards, .read, .timeline { grid-template-columns: 1fr; }
   .timeline::before { left: 9px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
   .timeline li { padding: 0 0 0 40px; }
   .cards li { min-height: 0; }
   .cards h3 { margin-top: 8px; }
-  .visual { min-height: 440px; }
-  .phone.phone { width: 210px; }
-  .chipA { left: 0; top: 6%; }
-  .chipB { right: 0; bottom: 6%; }
 }
 
 /* explainer and tips: heading on the left, text on the right (like the FAQ) */
@@ -100,13 +97,16 @@
 .explainerTitle { font-size: var(--fs-h3-l); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; }
 .explainerBody { display: grid; gap: 20px; }
 .explainerBody p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-2); }
-.explainerBody p:first-child { color: var(--ink); }
+.explainerBody p.explainerLead { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.18; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; }
+.explainerLead [data-word] { display: inline-block; }
+.tipsPhoto { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 52vh; margin-top: 12px; border-radius: var(--radius-l); overflow: hidden; }
 
 /* example situations: paper cards with a small caption */
 .scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.scenarios li { display: grid; gap: 8px; align-content: start; padding: 20px 22px 26px; border-radius: var(--radius-m); background: var(--paper); }
+.scenarios li { display: grid; gap: 8px; align-content: start; padding: 10px 10px 24px; border-radius: var(--radius-m); background: var(--paper); }
 .scenarios .caption { color: var(--muted); }
-.scenarios h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 24px; }
+.scenarios li > :not(.scenarioPhoto) { padding-inline: 12px; }
+.scenarios h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 4px; }
 .scenarios p { color: var(--muted); line-height: 1.5; }
 
 /* tips: a numbered list with hairlines */
@@ -120,5 +120,14 @@
 @media (max-width: 860px) {
   .explainer.explainer { grid-template-columns: 1fr; }
   .explainerHead { position: static; }
+  .tipsPhoto { aspect-ratio: 16 / 10; }
   .scenarios { grid-template-columns: 1fr; }
 }
+
+/* big photo break: edge to edge, a dark gradient under one line of text */
+.photoBreak { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(460px, 78vh, 820px); margin-top: calc(var(--section-y) / 2); color: #fff; background: #000; }
+.photoBreakImg { position: absolute; inset: -8% 0; z-index: -2; will-change: transform; }
+.photoBreakImg img { object-fit: cover; }
+.photoBreak::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .65) 100%); }
+.photoBreakLine { max-width: 20ch; padding: var(--gutter); padding-bottom: clamp(36px, 5vw, 80px); }
+.photoBreakLine em { font-style: normal; color: var(--lime); }

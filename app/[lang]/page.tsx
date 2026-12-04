@@ -9,6 +9,7 @@ import { Result } from "@/components/sections/Result";
 import { Testers } from "@/components/sections/Testers";
 import { BalanceCheck } from "@/components/sections/BalanceCheck";
 import { Trust } from "@/components/sections/Trust";
+import { ElegixFor } from "@/components/sections/ElegixFor";
 import { PopularGuides } from "@/components/sections/PopularGuides";
 import { Join } from "@/components/sections/Join";
 import { Faq } from "@/components/sections/Faq";
@@ -36,6 +37,7 @@ export default async function Home() {
       <BalanceCheck />
       <Testers />
       <Trust />
+      <ElegixFor />
       <PopularGuides />
       <Faq />
       <Join />
