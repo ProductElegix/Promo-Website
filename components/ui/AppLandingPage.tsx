@@ -148,7 +148,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
         <ul>{AREA_ORDER.map((a) => <li key={a}><Pill area={a} /></li>)}</ul>
       </div>
 
-      {/* 3 · who it's for: 6 numbered cards, each with one area's colour */}
+      {/* 3 · who it's for: 6 numbered cards like the home page principles, the last one dark */}
       <section className="section" aria-labelledby="for-you-title">
         <div className="container">
           <div className="section-head" data-reveal>
@@ -157,8 +157,8 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
           </div>
           <ul className={styles.cards}>
             {p.forYou.map((f, i) => (
-              <li key={f.title} style={areaVars(AREA_ORDER[i % AREA_ORDER.length])} data-reveal>
-                <span className={styles.cardNum}>{String(i + 1).padStart(2, "0")}</span>
+              <li key={f.title} className={i === p.forYou.length - 1 ? `on-dark ${styles.dark}` : undefined} data-reveal>
+                <span className={`num ${styles.cardNum}`}>{String(i + 1).padStart(2, "0")}</span>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
               </li>
