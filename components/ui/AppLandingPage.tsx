@@ -10,9 +10,11 @@ import { appLanding, type AppLandingSlug } from "@/lib/app-landings";
 import { Chip } from "@/components/sections/HowItWorks";
 import { Result } from "@/components/sections/Result";
 import { Faq } from "@/components/sections/Faq";
+import { Compare } from "@/components/sections/Compare";
+import { appLandingExtra } from "@/lib/app-landings-extra";
 import { Join } from "@/components/sections/Join";
 import { Breadcrumbs, JsonLd } from "./JsonLd";
-import { plainText } from "./Inline";
+import { Inline, plainText } from "./Inline";
 import { Phone } from "./Phone";
 import { Pill } from "./Pill";
 import { Rich } from "./Rich";
@@ -37,6 +39,12 @@ const T = {
     tool: "Free tool",
     story: "Story",
     faq: "Questions people *ask*",
+    explainerLabel: "In short",
+    compareLabel: "Compared",
+    scenariosLabel: "Examples",
+    scenarios: "How it fits *different lives*.",
+    example: "Example",
+    tipsLabel: "Tips",
   },
   uk: {
     forYouLabel: "Для кого це",
@@ -53,6 +61,12 @@ const T = {
     tool: "Безкоштовний інструмент",
     story: "Історія",
     faq: "Питання, які *ставлять*",
+    explainerLabel: "Коротко",
+    compareLabel: "Порівняння",
+    scenariosLabel: "Приклади",
+    scenarios: "Як це вписується в *різні життя*.",
+    example: "Приклад",
+    tipsLabel: "Поради",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -105,6 +119,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
   const u = ui(lang);
   const c = contentOf(lang);
   const p = appLanding(lang, slug);
+  const x = appLandingExtra(lang, slug);
   const screenOf = (label: string) => (c.APP.screens[APP_EN.screens.findIndex((s) => s.label === label)] ?? c.APP.screens[0]).media;
   const quote = c.TESTERS.quotes[0];
   const kindOf = (href: string) => (href.startsWith("/tools") ? t.tool : href.startsWith("/blog") ? t.story : t.guide);
@@ -148,6 +163,19 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
         <ul>{AREA_ORDER.map((a) => <li key={a}><Pill area={a} /></li>)}</ul>
       </div>
 
+      {/* 2b · the explainer: a plain answer to "what is a … app" */}
+      <section className={`section ${styles.explainerSection}`} aria-labelledby="explainer-title">
+        <div className={`container ${styles.explainer}`}>
+          <div className={styles.explainerHead} data-reveal>
+            <span className="label">{t.explainerLabel}</span>
+            <h2 id="explainer-title" className={styles.explainerTitle}>{x.explainer.h2}</h2>
+          </div>
+          <div className={styles.explainerBody} data-reveal>
+            {x.explainer.paragraphs.map((para, i) => <p key={i}><Inline text={para} /></p>)}
+          </div>
+        </div>
+      </section>
+
       {/* 3 · who it's for: 6 numbered cards like the home page principles, the last one dark */}
       <section className="section" aria-labelledby="for-you-title">
         <div className="container">
@@ -166,6 +194,9 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
           </ul>
         </div>
       </section>
+
+      {/* 3b · the usual way vs Elegix (the home page comparison, this page's rows) */}
+      <Compare data={{ eyebrow: t.compareLabel, title: x.compare.title, lede: x.compare.lede, columns: [x.compare.them, "Elegix"], rows: x.compare.rows, line: x.compare.line }} />
 
       {/* 4 · how it works: the home page's tall cards with the app, this page's own steps */}
       <section className={`section ${styles.tight}`} aria-labelledby="how-title">
@@ -196,6 +227,25 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
         </div>
       </section>
 
+      {/* 4b · three example situations */}
+      <section className={`section ${styles.tight}`} aria-labelledby="scenarios-title">
+        <div className="container">
+          <div className="section-head" data-reveal>
+            <span className="label">{t.scenariosLabel}</span>
+            <h2 id="scenarios-title" className="display h2"><Rich text={t.scenarios} /></h2>
+          </div>
+          <ul className={styles.scenarios}>
+            {x.scenarios.map((sc) => (
+              <li key={sc.who} data-reveal>
+                <span className="caption">{t.example}</span>
+                <h3>{sc.who}</h3>
+                <p>{sc.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* 5 · a week: three moments on one line */}
       <section className={`section ${styles.tight}`} aria-labelledby="week-title">
         <div className="container">
@@ -210,6 +260,27 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
                 <span className={`caption ${styles.when}`}>{w.when}</span>
                 <h3>{w.title}</h3>
                 <p>{w.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5b · five tips */}
+      <section className={`section ${styles.tight}`} aria-labelledby="tips-title">
+        <div className={`container ${styles.explainer}`}>
+          <div className={styles.explainerHead} data-reveal>
+            <span className="label">{t.tipsLabel}</span>
+            <h2 id="tips-title" className={styles.explainerTitle}>{x.tips.h2}</h2>
+          </div>
+          <ol className={styles.tips}>
+            {x.tips.items.map((tip, i) => (
+              <li key={tip.title} data-reveal>
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{tip.title}</h3>
+                  <p><Inline text={tip.text} /></p>
+                </div>
               </li>
             ))}
           </ol>

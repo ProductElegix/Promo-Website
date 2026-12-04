@@ -92,3 +92,33 @@
   .chipA { left: 0; top: 6%; }
   .chipB { right: 0; bottom: 6%; }
 }
+
+/* explainer and tips: heading on the left, text on the right (like the FAQ) */
+.explainerSection.explainerSection { padding-bottom: 0; }
+.explainer.explainer { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+.explainerHead { display: grid; gap: 18px; justify-items: start; position: sticky; top: calc(var(--header-h) + 40px); }
+.explainerTitle { font-size: var(--fs-h3-l); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; }
+.explainerBody { display: grid; gap: 20px; }
+.explainerBody p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-2); }
+.explainerBody p:first-child { color: var(--ink); }
+
+/* example situations: paper cards with a small caption */
+.scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.scenarios li { display: grid; gap: 8px; align-content: start; padding: 20px 22px 26px; border-radius: var(--radius-m); background: var(--paper); }
+.scenarios .caption { color: var(--muted); }
+.scenarios h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 24px; }
+.scenarios p { color: var(--muted); line-height: 1.5; }
+
+/* tips: a numbered list with hairlines */
+.tips { display: grid; }
+.tips li { display: grid; grid-template-columns: auto 1fr; gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); }
+.tips li:last-child { border-bottom: 1px solid var(--line); }
+.tips h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 6px; }
+.tips p { color: var(--ink-2); line-height: 1.55; max-width: 40rem; }
+.tips a { color: var(--green); text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .explainer.explainer { grid-template-columns: 1fr; }
+  .explainerHead { position: static; }
+  .scenarios { grid-template-columns: 1fr; }
+}
