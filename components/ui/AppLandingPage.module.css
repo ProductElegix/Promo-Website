@@ -104,9 +104,8 @@
 /* example situations: paper cards with a small caption */
 .scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .scenarios li { display: grid; gap: 8px; align-content: start; padding: 10px 10px 24px; border-radius: var(--radius-m); background: var(--paper); }
-.scenarios .caption { color: var(--muted); }
 .scenarios li > :not(.scenarioPhoto) { padding-inline: 12px; }
-.scenarios h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 4px; }
+.scenarios h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 8px; }
 .scenarios p { color: var(--muted); line-height: 1.5; }
 
 /* tips: a numbered list with hairlines */

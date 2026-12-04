@@ -45,9 +45,8 @@ const T = {
     faq: "Questions people *ask*",
     explainerLabel: "In short",
     compareLabel: "Compared",
-    scenariosLabel: "Examples",
+    scenariosLabel: "Real life",
     scenarios: "How it fits *different lives*.",
-    example: "Example",
     tipsLabel: "Tips",
     breakLine: "Work is one part of life. *Elegix* keeps the other five in view.",
   },
@@ -68,9 +67,8 @@ const T = {
     faq: "Питання, які *ставлять*",
     explainerLabel: "Коротко",
     compareLabel: "Порівняння",
-    scenariosLabel: "Приклади",
+    scenariosLabel: "У житті",
     scenarios: "Як це вписується в *різні життя*.",
-    example: "Приклад",
     tipsLabel: "Поради",
     breakLine: "Робота лише одна частина життя. *Elegix* тримає в полі зору решту п'ять.",
   },
@@ -259,7 +257,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
         </div>
       </section>
 
-      {/* 4b · three example situations */}
+      {/* 4b · three situations */}
       <section className={`section ${styles.tight}`} aria-labelledby="scenarios-title">
         <div className="container">
           <div className="section-head" data-reveal>
@@ -272,7 +270,6 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
                 <div className={`${styles.scenarioPhoto} zoom`}>
                   <Image src={breaks.scenarios[i].src} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" />
                 </div>
-                <span className="caption">{t.example}</span>
                 <h3>{sc.who}</h3>
                 <p>{sc.text}</p>
               </li>
