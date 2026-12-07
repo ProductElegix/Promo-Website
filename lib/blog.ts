@@ -284,7 +284,6 @@ export const POSTS: BlogPost[] = [
           { p: "There's one place almost everyone forgets: the gallery. Next to holiday photos it usually holds a photo of a passport \"for a form\", a screenshot of a bank card, medical results, contracts, someone's private message. It's the most personal archive in your life, and it opens with the same swipe as everything else." },
           { p: "Start with the simple part: delete what you no longer need. Then put the rest away from the main feed. On iPhone there's a built-in Hidden album that locks with Face ID. It's a good first step, but the photos stay in your main library and in iCloud Photos, just out of sight." },
           { p: "If you'd rather keep these files out of the camera roll entirely, you need a separate vault. Here's the one I use." },
-          { todo: "Edward: if you know the Lockveil team or are involved in any way, say so here in one plain sentence. It builds trust instead of taking it away." },
         ],
       },
       {
