@@ -271,6 +271,7 @@ export const POSTS: BlogPost[] = [
             "**Two-factor login with an app.** For email, bank and social media, use an authenticator app like 2FAS or Ente Auth instead of SMS codes. SMS is better than nothing, but a number can be moved to someone else's SIM card.",
             "**A backup you don't have to remember.** Automatic iCloud or Google backup, so a lost phone means a new phone, not lost years. On iPhone, Advanced Data Protection encrypts most of that backup end to end, where it's available.",
             "**Automatic updates.** Most security fixes reach you this way. Turn them on and forget about them.",
+            "**A vault for private files.** Photos of documents, private photos and notes shouldn't sit in the same camera roll as everything else. I use [Lockveil](https://www.lockveil.app/) for this: it encrypts them on the iPhone, needs no account, and has its own free encrypted iCloud backup. More on it below.",
           ] },
           { todo: "Edward: which of these do you actually use? Name your own password manager and 2FA app in one line, so the list reads as your setup and not a catalogue." },
         ],
@@ -320,7 +321,7 @@ export const POSTS: BlogPost[] = [
             { title: "Move passwords out of your head", text: "Install a password manager and start with three accounts: email, bank, and the one you use most." },
             { title: "Add a second factor", text: "Turn on two-factor login with an authenticator app for the same three accounts." },
             { title: "Check the backup", text: "Make sure automatic backup is on and that the last one happened recently." },
-            { title: "Clean the gallery", text: "Delete old screenshots of documents and move what you need out of the main feed." },
+            { title: "Clean the gallery", text: "Delete old screenshots of documents. Move what you need into a vault like [Lockveil](https://www.lockveil.app/): import from Photos, and it offers to delete the originals once the encrypted copies are saved. Write the recovery phrase on paper." },
             { title: "Give your nights back", text: "Set a sleep focus and decide where the phone sleeps." },
           ] },
           { p: "To me, balance isn't only about hours at work and hours at home. It's also about what you carry in your head. Every worry you close once and for all frees a bit of attention for the things that matter. If you want to see where else your attention goes, look at all 6 areas on the [Wheel of Life](/guides/wheel-of-life)." },
@@ -330,7 +331,8 @@ export const POSTS: BlogPost[] = [
     faq: [
       { q: "Does digital security really affect stress?", a: "It can. Surveys show that most people feel they have little control over their data, and people whose identity was misused often report anxiety and trouble sleeping. Setting up a few protections once gives back a sense of control, which is what lowers that background worry." },
       { q: "What is the most important thing to set up first?", a: "A strong screen lock and two-factor login on your email. Email is the key to resetting almost every other account, so protecting it protects the rest." },
-      { q: "Is the iPhone Hidden album enough for private photos?", a: "For keeping photos out of sight, often yes: it locks with Face ID. But the photos stay in your main library and iCloud Photos. If you want them kept separately and encrypted, a dedicated vault app is the next step." },
+      { q: "What is Lockveil?", a: "Lockveil is a private vault for iPhone for photos, videos, documents and notes. Everything is encrypted on the phone before it's saved, there's no account and no ads, and each code opens its own separate vault. Encrypted iCloud backup is free, and a recovery phrase brings everything back on a new iPhone. The free plan includes up to 3 vaults. It's in beta now, with a waitlist on lockveil.app." },
+      { q: "Is the iPhone Hidden album enough for private photos?", a: "For keeping photos out of sight, often yes: it locks with Face ID. But the photos stay in your main library and iCloud Photos. If you want them kept separately and encrypted, a dedicated vault app such as Lockveil is the next step." },
     ],
     related: ["decision-fatigue", "work-life-balance", "wheel-of-life"],
     cta: {
