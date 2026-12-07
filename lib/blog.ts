@@ -222,6 +222,100 @@ export const POSTS: BlogPost[] = [
       text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    slug: "digital-security-peace-of-mind",
+    person: "Edward Korytskyi",
+    title: "Peace of mind is a skill: how digital security affects stress and sleep",
+    metaTitle: "How digital security affects stress and sleep",
+    description: "Elegix founder Edward Korytskyi on the quiet worry a phone creates, why more security rules don't make you calmer, and the few settings you make once so you can stop thinking about it.",
+    label: "Blog",
+    lede: "Not paranoia and not ten new apps. A few boring settings that take one worry off your mind for good.",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    minutes: 7,
+    // TODO(Edward): swap for a real photo (ideally 2400×1600): a phone face down on a bedside table, an evening without a screen.
+    media: { src: "/images/area-meaning.jpg", alt: "A woman looking out of a window at a pink evening sky", brief: "Blog cover · an evening without a screen", ratio: "3 / 2", position: "50% 65%" } satisfies MediaSlot,
+    intro: [
+      { p: "At Elegix we talk a lot about the 6 areas of life: health, relationships, spirituality, leisure, growth, and finance and career. There's one thing that quietly touches all six at once, and we almost never think of it as part of balance. It's the phone in your pocket." },
+      { todo: "Edward: one or two sentences from your own life. A moment when you lost your phone, got a strange login alert or a scam call, and how it felt that evening." },
+      { p: "Your bank is on it, your messages, photos of your passport, your work. When something goes wrong with it, it's not an IT problem. It's a sleepless night, money, and weeks of sorting things out. So this post isn't about fear. It's about how to stop carrying this worry around in the background." },
+    ],
+    sections: [
+      {
+        h2: "Background worry is still worry",
+        blocks: [
+          { p: "Most of us don't think about security every day. But somewhere in the back of the head there's a quiet \"what if\": what if someone gets into my email, what if I lose my phone, what if that link was a scam." },
+          { p: "This feeling is very common. In a 2023 Pew Research Center survey, 73% of Americans said they have little or no control over what companies do with their data, and 61% doubted that anything they do will make much difference ([Pew Research Center](https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/)). That's exactly the mix that feeds anxiety: something feels important, and you feel you can't influence it." },
+          { p: "And when something does go wrong, it hits more than your wallet. Among people who contacted the Identity Theft Resource Center after their identity was misused, 87% reported anxiety or worry and 67% reported trouble sleeping ([ITRC, 2023](https://www.idtheftcenter.org/wp-content/uploads/2023/08/ITRC_2023-Consumer-Impact-Report_Final-1.pdf)). Sleep is health, and health is the first area of life that pays for everything else." },
+        ],
+      },
+      {
+        h2: "Why more rules don't make you calmer",
+        blocks: [
+          { p: "The obvious answer is to be more careful: longer passwords, more checks, more apps. But that's not how it works for most people." },
+          { p: "Researchers at the US National Institute of Standards and Technology named it **security fatigue**: when people are asked to make too many security decisions, they get tired, pick the easiest option and start ignoring the rules altogether ([NIST](https://www.nist.gov/news-events/news/2016/10/security-fatigue-can-cause-computer-users-feel-hopeless-and-act-recklessly)). It's the same [decision fatigue](/guides/decision-fatigue) that wears us out at work, just on a phone." },
+          { p: "So the way to calm isn't more vigilance. It's fewer decisions. You set things up once, properly, and then you don't have to think about them every day. That's what I mean when I say peace of mind is a skill: not a trait you have or don't, but a few things you do once." },
+        ],
+      },
+      {
+        h2: "What to set up once",
+        blocks: [
+          { p: "Here's the short list. None of it needs special knowledge, and most of it is already built into your phone." },
+          { list: [
+            "**A real screen lock.** A code longer than 6 digits and Face ID or a fingerprint. On iPhone, also turn on Stolen Device Protection: away from familiar places, the most sensitive settings then need Face ID, even if someone knows your code.",
+            "**Find My on.** If the phone is lost, you can see where it is and lock or erase it from any browser.",
+            "**A password manager.** Apple Passwords, Bitwarden or 1Password. You remember one strong password, and the rest are long, random and different everywhere. Where a site offers passkeys, use them.",
+            "**Two-factor login with an app.** For email, bank and social media, use an authenticator app like 2FAS or Ente Auth instead of SMS codes. SMS is better than nothing, but a number can be moved to someone else's SIM card.",
+            "**A backup you don't have to remember.** Automatic iCloud or Google backup, so a lost phone means a new phone, not lost years. On iPhone, Advanced Data Protection encrypts most of that backup end to end, where it's available.",
+            "**Automatic updates.** Most security fixes reach you this way. Turn them on and forget about them.",
+          ] },
+          { todo: "Edward: which of these do you actually use? Name your own password manager and 2FA app in one line, so the list reads as your setup and not a catalogue." },
+        ],
+      },
+      {
+        h2: "The camera roll nobody thinks about",
+        blocks: [
+          { p: "There's one place almost everyone forgets: the gallery. Next to holiday photos it usually holds a photo of a passport \"for a form\", a screenshot of a bank card, medical results, contracts, someone's private message. It's the most personal archive in your life, and it opens with the same swipe as everything else." },
+          { p: "Start with the simple part: delete what you no longer need. Then put the rest away from the main feed. On iPhone there's a built-in Hidden album that locks with Face ID. It's a good first step, but the photos stay in your main library and in iCloud Photos, just out of sight." },
+          { p: "If you'd rather keep these files out of the camera roll entirely, there are separate vault apps for that. One I like the approach of is [Lockveil](https://www.lockveil.app/), a private vault for iPhone. Photos, videos, documents and notes are encrypted on the phone before they're saved, there's no account and no ads, and each code opens its own separate vault, so documents and family photos can live apart. It has a private camera whose shots never reach the camera roll, and a scanner for paper documents. It's in beta right now, and you can join the waitlist on their site." },
+          { todo: "Edward: if you know the Lockveil team or are involved in any way, say so here in one plain sentence. It builds trust instead of taking it away." },
+        ],
+      },
+      {
+        h2: "Calm also means fewer alarms",
+        blocks: [
+          { p: "A big part of the stress doesn't come from real attacks. It comes from messages that try to look like them: \"your account is blocked\", \"confirm the payment\", \"your parcel is waiting\". Their whole goal is to make you act fast, before you think." },
+          { p: "One rule takes most of that pressure away: **urgency is the warning sign.** A bank won't ask you for a code from an SMS, and a real problem will still be there in ten minutes. Don't follow the link, open the app or call the number from the back of your card." },
+          { p: "And one more thing for sleep. A phone that's set up properly doesn't need to be watched at night. Turn on Do Not Disturb or a sleep focus, and leave it outside the bedroom if you can. The CDC recommends at least 7 hours of sleep for adults ([CDC](https://archive.cdc.gov/www_cdc_gov/media/releases/2016/p0215-enough-sleep.html)), and an alert at 2 a.m. rarely needs you before morning." },
+        ],
+      },
+      {
+        h2: "A plan for one evening",
+        blocks: [
+          { p: "If you want to do it all at once, it takes about an hour. Make it one evening, not a new hobby." },
+          { steps: [
+            { title: "Lock the door", text: "Set a longer screen code, Face ID, Stolen Device Protection and Find My." },
+            { title: "Move passwords out of your head", text: "Install a password manager and start with three accounts: email, bank, and the one you use most." },
+            { title: "Add a second factor", text: "Turn on two-factor login with an authenticator app for the same three accounts." },
+            { title: "Check the backup", text: "Make sure automatic backup is on and that the last one happened recently." },
+            { title: "Clean the gallery", text: "Delete old screenshots of documents and move what you need out of the main feed." },
+            { title: "Give your nights back", text: "Set a sleep focus and decide where the phone sleeps." },
+          ] },
+          { p: "To me, balance isn't only about hours at work and hours at home. It's also about what you carry in your head. Every worry you close once and for all frees a bit of attention for the things that matter. If you want to see where else your attention goes, look at all 6 areas on the [Wheel of Life](/guides/wheel-of-life)." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Does digital security really affect stress?", a: "It can. Surveys show that most people feel they have little control over their data, and people whose identity was misused often report anxiety and trouble sleeping. Setting up a few protections once gives back a sense of control, which is what lowers that background worry." },
+      { q: "What is the most important thing to set up first?", a: "A strong screen lock and two-factor login on your email. Email is the key to resetting almost every other account, so protecting it protects the rest." },
+      { q: "Is the iPhone Hidden album enough for private photos?", a: "For keeping photos out of sight, often yes: it locks with Face ID. But the photos stay in your main library and iCloud Photos. If you want them kept separately and encrypted, a dedicated vault app is the next step." },
+    ],
+    related: ["decision-fatigue", "work-life-balance", "wheel-of-life"],
+    cta: {
+      title: "See which area is slipping, *before* it costs you sleep",
+      text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
 
 export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}`;
