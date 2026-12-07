@@ -14,6 +14,8 @@
 .layout.layout { max-width: calc(44rem + 2 * var(--gutter)); display: grid; gap: clamp(36px, 5vw, 56px); }
 .body { display: grid; gap: clamp(36px, 5vw, 56px); min-width: 0; }
 .body section { display: grid; gap: 18px; }
+/* the paragraphs before the first heading sit as close together as a section's */
+.intro { display: grid; gap: 18px; }
 .body section { scroll-margin-top: calc(var(--header-h) + 24px); }
 .body h2 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
 .body p, .body li { font-size: 1.06rem; line-height: 1.7; color: var(--ink-2); }

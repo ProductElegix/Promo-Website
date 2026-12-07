@@ -233,7 +233,7 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
               <ul className={styles.list}>{takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
             </section>
           )}
-          {g.intro?.map((b, i) => <BlockView key={`intro-${i}`} b={b} />)}
+          {g.intro?.length ? <div className={styles.intro}>{g.intro.map((b, i) => <BlockView key={`intro-${i}`} b={b} />)}</div> : null}
           {g.sections.map((s, si) => (
             <Fragment key={s.h2}>
               <section id={anchor(s.h2)}>
