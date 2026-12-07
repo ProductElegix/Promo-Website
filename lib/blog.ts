@@ -269,7 +269,7 @@ export const POSTS: BlogPost[] = [
           { list: [
             "**A real screen lock.** A code longer than 6 digits and Face ID or a fingerprint. On iPhone, also turn on Stolen Device Protection: away from familiar places, the most sensitive settings then need Face ID, even if someone knows your code.",
             "**Find My on.** If the phone is lost, you can see where it is and lock or erase it from any browser.",
-            "**A password manager.** Apple Passwords, Bitwarden or 1Password. You remember one strong password, and the rest are long, random and different everywhere. Where a site offers passkeys, use them.",
+            "**A password manager.** Apple Passwords, Bitwarden or 1Password. You remember one strong password, and the rest are long, random and different everywhere. Where a site offers passkeys, use them. What shouldn't live only inside the password manager, like 2FA backup codes and recovery keys, I keep in an encrypted note in [Lockveil](https://www.lockveil.app/), away from the camera roll. If I ever lose access to one, the other still opens.",
             "**Two-factor login with an app.** For email, bank and social media, use an authenticator app like 2FAS or Ente Auth instead of SMS codes. SMS is better than nothing, but a number can be moved to someone else's SIM card.",
             "**A backup you don't have to remember.** Automatic iCloud or Google backup, so a lost phone means a new phone, not lost years. On iPhone, Advanced Data Protection encrypts most of that backup end to end, where it's available.",
             "**Automatic updates.** Most security fixes reach you this way. Turn them on and forget about them.",
