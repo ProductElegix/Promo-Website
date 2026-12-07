@@ -117,6 +117,19 @@ export function BlockView({ b }: { b: Block }) {
       </figure>
     );
   }
+  if ("screens" in b) {
+    return (
+      <figure className={styles.screens}>
+        <div>
+          {b.screens.map((sc) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={sc.src} src={sc.src} alt={sc.alt} loading="lazy" />
+          ))}
+        </div>
+        {b.caption ? <figcaption><Inline text={b.caption} /></figcaption> : null}
+      </figure>
+    );
+  }
   if ("todo" in b) return SHOW_DRAFTS ? <p className={styles.todo}><strong>TODO</strong> {b.todo}</p> : null;
   return <p><Inline text={b.p} /></p>;
 }

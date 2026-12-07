@@ -22,7 +22,9 @@ export type Block =
   /** blog posts: a note for the author where a real fact belongs; shown on previews only (lib/drafts.ts), never in production */
   | { todo: string }
   /** a photo inside the text, full width of the column, with an optional caption */
-  | { img: { src: string; alt: string; caption?: string; ratio?: string } };
+  | { img: { src: string; alt: string; caption?: string; ratio?: string } }
+  /** app screens side by side (2 to 4 tall phone images), with an optional caption under the row */
+  | { screens: { src: string; alt: string }[]; caption?: string };
 
 /** Interactive tools (components/ui/GuideTool.tsx). They live on the Tools page (/tools), never inside a guide:
  *  a guide links to one in a sentence, like [free hours calculator](/tools#hours-calculator). */
