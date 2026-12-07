@@ -275,7 +275,6 @@ export const POSTS: BlogPost[] = [
             "**Automatic updates.** Most security fixes reach you this way. Turn them on and forget about them.",
             "**A vault for private files.** Photos of documents, private photos and notes shouldn't sit in the same camera roll as everything else. I use [Lockveil](https://www.lockveil.app/) for this: it encrypts them on the iPhone, needs no account, and has its own free encrypted iCloud backup. More on it below.",
           ] },
-          { todo: "Edward: which of these do you actually use? Name your own password manager and 2FA app in one line, so the list reads as your setup and not a catalogue." },
         ],
       },
       {
