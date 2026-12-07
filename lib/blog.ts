@@ -256,12 +256,14 @@ export const POSTS: BlogPost[] = [
           { p: "The obvious answer is to be more careful: longer passwords, more checks, more apps. But that's not how it works for most people." },
           { p: "Researchers at the US National Institute of Standards and Technology named it **security fatigue**: when people are asked to make too many security decisions, they get tired, pick the easiest option and start ignoring the rules altogether ([NIST](https://www.nist.gov/news-events/news/2016/10/security-fatigue-can-cause-computer-users-feel-hopeless-and-act-recklessly)). It's the same [decision fatigue](/guides/decision-fatigue) that wears us out at work, just on a phone." },
           { p: "So the way to calm isn't more vigilance. It's fewer decisions. You set things up once, properly, and then you don't have to think about them every day. That's what I mean when I say peace of mind is a skill: not a trait you have or don't, but a few things you do once." },
+          { img: { src: "/images/about-hero.jpg", alt: "A man sitting calmly on a cliff above a misty valley", ratio: "3 / 2" } },
         ],
       },
       {
         h2: "What to set up once",
         blocks: [
           { p: "Here's the short list. None of it needs special knowledge, and most of it is already built into your phone." },
+          { img: { src: "/images/how-next.jpg", alt: "A notebook, a pen, a laptop and earbuds on a wooden desk", ratio: "3 / 2" } },
           { list: [
             "**A real screen lock.** A code longer than 6 digits and Face ID or a fingerprint. On iPhone, also turn on Stolen Device Protection: away from familiar places, the most sensitive settings then need Face ID, even if someone knows your code.",
             "**Find My on.** If the phone is lost, you can see where it is and lock or erase it from any browser.",
@@ -286,12 +288,14 @@ export const POSTS: BlogPost[] = [
         h2: "Why I keep the private part in Lockveil",
         blocks: [
           { p: "[Lockveil](https://www.lockveil.app/) is a private vault for iPhone: photos, videos, documents and notes in one place. What I care about most is that it closes exactly the gaps I ran into the evening I lost my phone." },
+          { todo: "Lockveil screens go here: 2 or 3 phone images from the Lockveil site (the sign-in screen with a pattern, a vault with folders, the private camera). Waiting for the files." },
           { p: "**It's encrypted on the phone, before it's saved.** Not only the files, but also their names, thumbnails, folders and notes. A file is opened only in memory while you look at it. There's no account to create, no ads and no analytics, and the team runs no servers that hold your keys. So there's no extra login to remember and no extra service that has your data." },
           { p: "**Every code opens its own vault.** You choose a pattern, a PIN or a password, and can add Face ID. I keep documents behind one code and family photos behind another, and they never see each other's files. The sign-in screen looks the same with one vault or ten." },
           { p: "**The gallery cleans itself up.** You import from Photos or Files, and after the encrypted copy is saved and checked, the app offers to delete the originals from the camera roll. There's a private camera whose shots never reach the camera roll, and a scanner that turns paper into one PDF straight inside the vault." },
           { p: "**Losing the phone isn't losing the files.** Encrypted iCloud backup is free and on by default, and the data is encrypted before it's uploaded. On a new iPhone, your recovery phrase brings everything back. That's the part I was missing most back then." },
           { p: "**It locks itself.** When you leave the app it locks, right away or after a delay you choose, and it stays hidden in the app switcher and in screen recordings." },
           { p: "The free plan is free forever: up to 3 vaults, and you can always view and export your files. Pro adds unlimited photos, videos and vaults, and a few extras for tougher situations, like a decoy vault with harmless photos for when someone insists on a look, or an icon that makes the app look like a calculator. The app is iPhone only, on iOS 17 or later. It's in beta right now, and you can join the waitlist on [the Lockveil site](https://www.lockveil.app/)." },
+          { img: { src: "/images/ready/growth.jpg", alt: "A notebook with handwritten notes and a pen", ratio: "16 / 9" } },
           { tip: "A vault only helps if you remember how to open it. Write down the recovery phrase on paper when you create a vault, and keep it somewhere safe at home." },
         ],
       },
@@ -300,6 +304,7 @@ export const POSTS: BlogPost[] = [
         blocks: [
           { p: "A big part of the stress doesn't come from real attacks. It comes from messages that try to look like them: \"your account is blocked\", \"confirm the payment\", \"your parcel is waiting\". Their whole goal is to make you act fast, before you think." },
           { p: "One rule takes most of that pressure away: **urgency is the warning sign.** A bank won't ask you for a code from an SMS, and a real problem will still be there in ten minutes. Don't follow the link, open the app or call the number from the back of your card." },
+          { img: { src: "/images/ready/meaning.jpg", alt: "Two candles glowing on a wooden table in the evening", ratio: "3 / 2" } },
           { p: "And one more thing for sleep. A phone that's set up properly doesn't need to be watched at night. Turn on Do Not Disturb or a sleep focus, and leave it outside the bedroom if you can. The CDC recommends at least 7 hours of sleep for adults ([CDC](https://archive.cdc.gov/www_cdc_gov/media/releases/2016/p0215-enough-sleep.html)), and an alert at 2 a.m. rarely needs you before morning." },
         ],
       },

@@ -33,6 +33,9 @@
 .takeaways.takeaways { background: var(--paper); border-radius: var(--radius-m); padding: clamp(20px, 3vw, 28px); gap: 12px; }
 .takeaways h2 { font-size: 1.25rem; }
 
+.figure { margin: 8px 0; display: grid; gap: 10px; }
+.figure img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius-m); }
+.figure figcaption { font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
 .tip { background: var(--mint); border-radius: var(--radius-m); padding: 18px 20px; }
 
 .faq { display: grid; gap: 8px; }
