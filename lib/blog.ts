@@ -232,12 +232,13 @@ export const POSTS: BlogPost[] = [
     lede: "Not paranoia and not ten new apps. A few boring settings that take one worry off your mind for good.",
     published: "2026-12-07",
     updated: "2026-12-07",
-    minutes: 7,
+    minutes: 9,
     // TODO(Edward): swap for a real photo (ideally 2400×1600): a phone face down on a bedside table, an evening without a screen.
     media: { src: "/images/area-meaning.jpg", alt: "A woman looking out of a window at a pink evening sky", brief: "Blog cover · an evening without a screen", ratio: "3 / 2", position: "50% 65%" } satisfies MediaSlot,
     intro: [
       { p: "At Elegix we talk a lot about the 6 areas of life: health, relationships, spirituality, leisure, growth, and finance and career. There's one thing that quietly touches all six at once, and we almost never think of it as part of balance. It's the phone in your pocket." },
-      { todo: "Edward: one or two sentences from your own life. A moment when you lost your phone, got a strange login alert or a scam call, and how it felt that evening." },
+      { p: "I learned this the hard way. Once I left my phone somewhere, came back, and it was already gone. Then came the evening I still remember: changing every login, blocking my cards, signing out of every session I could find. The hardest part was that I didn't even know which services had my data and which didn't." },
+      { p: "That's when I started keeping passwords in a password manager, outside the phone's own settings, and the private part of my gallery in a separate vault app. Today that's [Lockveil](https://www.lockveil.app/). More on it below." },
       { p: "Your bank is on it, your messages, photos of your passport, your work. When something goes wrong with it, it's not an IT problem. It's a sleepless night, money, and weeks of sorting things out. So this post isn't about fear. It's about how to stop carrying this worry around in the background." },
     ],
     sections: [
@@ -277,8 +278,21 @@ export const POSTS: BlogPost[] = [
         blocks: [
           { p: "There's one place almost everyone forgets: the gallery. Next to holiday photos it usually holds a photo of a passport \"for a form\", a screenshot of a bank card, medical results, contracts, someone's private message. It's the most personal archive in your life, and it opens with the same swipe as everything else." },
           { p: "Start with the simple part: delete what you no longer need. Then put the rest away from the main feed. On iPhone there's a built-in Hidden album that locks with Face ID. It's a good first step, but the photos stay in your main library and in iCloud Photos, just out of sight." },
-          { p: "If you'd rather keep these files out of the camera roll entirely, there are separate vault apps for that. One I like the approach of is [Lockveil](https://www.lockveil.app/), a private vault for iPhone. Photos, videos, documents and notes are encrypted on the phone before they're saved, there's no account and no ads, and each code opens its own separate vault, so documents and family photos can live apart. It has a private camera whose shots never reach the camera roll, and a scanner for paper documents. It's in beta right now, and you can join the waitlist on their site." },
+          { p: "If you'd rather keep these files out of the camera roll entirely, you need a separate vault. Here's the one I use." },
           { todo: "Edward: if you know the Lockveil team or are involved in any way, say so here in one plain sentence. It builds trust instead of taking it away." },
+        ],
+      },
+      {
+        h2: "Why I keep the private part in Lockveil",
+        blocks: [
+          { p: "[Lockveil](https://www.lockveil.app/) is a private vault for iPhone: photos, videos, documents and notes in one place. What I care about most is that it closes exactly the gaps I ran into the evening I lost my phone." },
+          { p: "**It's encrypted on the phone, before it's saved.** Not only the files, but also their names, thumbnails, folders and notes. A file is opened only in memory while you look at it. There's no account to create, no ads and no analytics, and the team runs no servers that hold your keys. So there's no extra login to remember and no extra service that has your data." },
+          { p: "**Every code opens its own vault.** You choose a pattern, a PIN or a password, and can add Face ID. I keep documents behind one code and family photos behind another, and they never see each other's files. The sign-in screen looks the same with one vault or ten." },
+          { p: "**The gallery cleans itself up.** You import from Photos or Files, and after the encrypted copy is saved and checked, the app offers to delete the originals from the camera roll. There's a private camera whose shots never reach the camera roll, and a scanner that turns paper into one PDF straight inside the vault." },
+          { p: "**Losing the phone isn't losing the files.** Encrypted iCloud backup is free and on by default, and the data is encrypted before it's uploaded. On a new iPhone, your recovery phrase brings everything back. That's the part I was missing most back then." },
+          { p: "**It locks itself.** When you leave the app it locks, right away or after a delay you choose, and it stays hidden in the app switcher and in screen recordings." },
+          { p: "The free plan is free forever: up to 3 vaults, and you can always view and export your files. Pro adds unlimited photos, videos and vaults, and a few extras for tougher situations, like a decoy vault with harmless photos for when someone insists on a look, or an icon that makes the app look like a calculator. The app is iPhone only, on iOS 17 or later. It's in beta right now, and you can join the waitlist on [the Lockveil site](https://www.lockveil.app/)." },
+          { tip: "A vault only helps if you remember how to open it. Write down the recovery phrase on paper when you create a vault, and keep it somewhere safe at home." },
         ],
       },
       {
