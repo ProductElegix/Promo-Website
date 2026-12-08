@@ -108,6 +108,28 @@ export function BlockView({ b }: { b: Block }) {
     );
   }
   if ("tip" in b) return <p className={styles.tip}><Inline text={b.tip} /></p>;
+  if ("img" in b) {
+    return (
+      <figure className={styles.figure}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={b.img.src} alt={b.img.alt} loading="lazy" style={b.img.ratio ? { aspectRatio: b.img.ratio } : undefined} />
+        {b.img.caption ? <figcaption><Inline text={b.img.caption} /></figcaption> : null}
+      </figure>
+    );
+  }
+  if ("screens" in b) {
+    return (
+      <figure className={styles.screens}>
+        <div>
+          {b.screens.map((sc) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={sc.src} src={sc.src} alt={sc.alt} loading="lazy" />
+          ))}
+        </div>
+        {b.caption ? <figcaption><Inline text={b.caption} /></figcaption> : null}
+      </figure>
+    );
+  }
   if ("todo" in b) return SHOW_DRAFTS ? <p className={styles.todo}><strong>TODO</strong> {b.todo}</p> : null;
   return <p><Inline text={b.p} /></p>;
 }
@@ -224,7 +246,7 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
               <ul className={styles.list}>{takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
             </section>
           )}
-          {g.intro?.map((b, i) => <BlockView key={`intro-${i}`} b={b} />)}
+          {g.intro?.length ? <div className={styles.intro}>{g.intro.map((b, i) => <BlockView key={`intro-${i}`} b={b} />)}</div> : null}
           {g.sections.map((s, si) => (
             <Fragment key={s.h2}>
               <section id={anchor(s.h2)}>

@@ -222,6 +222,123 @@ export const POSTS: BlogPost[] = [
       text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    slug: "digital-security-peace-of-mind",
+    person: "Edward Korytskyi",
+    title: "Peace of mind is a skill: how digital security affects stress and sleep",
+    metaTitle: "How digital security affects stress and sleep",
+    description: "Elegix founder Edward Korytskyi on the quiet worry a phone creates, why more security rules don't make you calmer, and the few settings you make once so you can stop thinking about it.",
+    label: "Blog",
+    lede: "Not paranoia and not ten new apps. A few boring settings that take one worry off your mind for good.",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    minutes: 9,
+    media: { src: "/images/blog/security-cover.jpg", alt: "A woman in a white sweater reading a book on a window seat", brief: "Blog cover · a quiet hour without a screen", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    intro: [
+      { p: "At Elegix we talk a lot about the 6 areas of life: health, relationships, spirituality, leisure, growth, and finance and career. There's one thing that quietly touches all six at once, and we almost never think of it as part of balance. It's the phone in your pocket." },
+      { p: "I learned this the hard way. Once I left my phone somewhere, came back, and it was already gone. Then came the evening I still remember: changing every login, blocking my cards, signing out of every session I could find. The hardest part was that I didn't even know which services had my data and which didn't." },
+      { p: "That's when I started keeping passwords in a password manager, outside the phone's own settings, and the private part of my gallery in a separate vault app. Today that's [Lockveil](https://www.lockveil.app/). More on it below." },
+      { p: "The password manager changed one more thing: every password is now unique and long, not one I remember and repeat everywhere. That matters more than it sounds. When passwords are the same, one leak from one site opens all the others. When each is different and random, a leaked password is useless anywhere else, and guessing one becomes practically hopeless." },
+      { p: "If you run a business, it's even more useful. You share access to a service from a shared vault instead of sending the password in a chat, you take it back in one click when someone leaves, and you change a password once without telling everyone the new one." },
+      { p: "Your bank is on it, your messages, photos of your passport, your work. When something goes wrong with it, it's not an IT problem. It's a sleepless night, money, and weeks of sorting things out. So this post isn't about fear. It's about how to stop carrying this worry around in the background." },
+    ],
+    sections: [
+      {
+        h2: "Background worry is still worry",
+        blocks: [
+          { p: "Most of us don't think about security every day. But somewhere in the back of the head there's a quiet \"what if\": what if someone gets into my email, what if I lose my phone, what if that link was a scam." },
+          { p: "This feeling is very common. In a 2023 Pew Research Center survey, 73% of Americans said they have little or no control over what companies do with their data, and 61% doubted that anything they do will make much difference ([Pew Research Center](https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/)). That's exactly the mix that feeds anxiety: something feels important, and you feel you can't influence it." },
+          { p: "And when something does go wrong, it hits more than your wallet. Among people who contacted the Identity Theft Resource Center after their identity was misused, 87% reported anxiety or worry and 67% reported trouble sleeping ([ITRC, 2023](https://www.idtheftcenter.org/wp-content/uploads/2023/08/ITRC_2023-Consumer-Impact-Report_Final-1.pdf)). Sleep is health, and health is the first area of life that pays for everything else." },
+        ],
+      },
+      {
+        h2: "Why more rules don't make you calmer",
+        blocks: [
+          { p: "The obvious answer is to be more careful: longer passwords, more checks, more apps. But that's not how it works for most people." },
+          { p: "Researchers at the US National Institute of Standards and Technology named it **security fatigue**: when people are asked to make too many security decisions, they get tired, pick the easiest option and start ignoring the rules altogether ([NIST](https://www.nist.gov/news-events/news/2016/10/security-fatigue-can-cause-computer-users-feel-hopeless-and-act-recklessly)). It's the same [decision fatigue](/guides/decision-fatigue) that wears us out at work, just on a phone." },
+          { p: "So the way to calm isn't more vigilance. It's fewer decisions. You set things up once, properly, and then you don't have to think about them every day. That's what I mean when I say peace of mind is a skill: not a trait you have or don't, but a few things you do once." },
+          { img: { src: "/images/blog/security-evening.jpg", alt: "A warm evening room with a glowing table lamp and an orange sky through the window", ratio: "3 / 2" } },
+        ],
+      },
+      {
+        h2: "What to set up once",
+        blocks: [
+          { p: "Here's the short list. None of it needs special knowledge, and most of it is already built into your phone." },
+          { img: { src: "/images/blog/security-lock.jpg", alt: "A smartphone showing a lock icon on a desk next to a plant, earbuds and glasses", ratio: "16 / 9" } },
+          { list: [
+            "**A real screen lock.** A code longer than 6 digits and Face ID or a fingerprint. On iPhone, also turn on Stolen Device Protection: away from familiar places, the most sensitive settings then need Face ID, even if someone knows your code.",
+            "**Find My on.** If the phone is lost, you can see where it is and lock or erase it from any browser.",
+            "**A password manager.** Apple Passwords, Bitwarden or 1Password. You remember one strong password, and the rest are long, random and different everywhere. Where a site offers passkeys, use them. What shouldn't live only inside the password manager, like 2FA backup codes and recovery keys, I keep in an encrypted note in [Lockveil](https://www.lockveil.app/), away from the camera roll. If I ever lose access to one, the other still opens.",
+            "**Two-factor login with an app.** For email, bank and social media, use an authenticator app like 2FAS or Ente Auth instead of SMS codes. SMS is better than nothing, but a number can be moved to someone else's SIM card.",
+            "**A backup you don't have to remember.** Automatic iCloud or Google backup, so a lost phone means a new phone, not lost years. On iPhone, Advanced Data Protection encrypts most of that backup end to end, where it's available.",
+            "**Automatic updates.** Most security fixes reach you this way. Turn them on and forget about them.",
+            "**A vault for private files.** Photos of documents, private photos and notes shouldn't sit in the same camera roll as everything else. I use [Lockveil](https://www.lockveil.app/) for this: it encrypts them on the iPhone, needs no account, and has its own free encrypted iCloud backup. More on it below.",
+          ] },
+        ],
+      },
+      {
+        h2: "The camera roll nobody thinks about",
+        blocks: [
+          { p: "There's one place almost everyone forgets: the gallery. Next to holiday photos it usually holds a photo of a passport \"for a form\", a screenshot of a bank card, medical results, contracts, someone's private message. It's the most personal archive in your life, and it opens with the same swipe as everything else." },
+          { p: "Start with the simple part: delete what you no longer need. Then put the rest away from the main feed. On iPhone there's a built-in Hidden album that locks with Face ID. It's a good first step, but the photos stay in your main library and in iCloud Photos, just out of sight." },
+          { p: "If you'd rather keep these files out of the camera roll entirely, you need a separate vault. Here's the one I use." },
+        ],
+      },
+      {
+        h2: "Why I keep the private part in Lockveil",
+        blocks: [
+          { p: "[Lockveil](https://www.lockveil.app/) is a private vault for iPhone: photos, videos, documents and notes in one place. What I care about most is that it closes exactly the gaps I ran into the evening I lost my phone." },
+          { screens: [
+            { src: "/images/blog/lockveil-unlock.webp", alt: "Lockveil sign-in screen: draw your pattern, or switch to a PIN or a password" },
+            { src: "/images/blog/lockveil-library.webp", alt: "Lockveil library with photos and videos, everything locked and backed up today" },
+            { src: "/images/blog/lockveil-phrase.webp", alt: "Choosing a recovery phrase in Lockveil: 12 words or your own phrase" },
+          ], caption: "Lockveil: the sign-in screen, the library and the recovery phrase. Design renders from the Lockveil site." },
+          { p: "**It's encrypted on the phone, before it's saved.** Not only the files, but also their names, thumbnails, folders and notes. A file is opened only in memory while you look at it. There's no account to create, no ads and no analytics, and the team runs no servers that hold your keys. So there's no extra login to remember and no extra service that has your data." },
+          { p: "**Every code opens its own vault.** You choose a pattern, a PIN or a password, and can add Face ID. I keep documents behind one code and family photos behind another, and they never see each other's files. The sign-in screen looks the same with one vault or ten." },
+          { p: "**The gallery cleans itself up.** You import from Photos or Files, and after the encrypted copy is saved and checked, the app offers to delete the originals from the camera roll. There's a private camera whose shots never reach the camera roll, and a scanner that turns paper into one PDF straight inside the vault." },
+          { p: "**Losing the phone isn't losing the files.** Encrypted iCloud backup is free and on by default, and the data is encrypted before it's uploaded. On a new iPhone, your recovery phrase brings everything back. That's the part I was missing most back then." },
+          { p: "**It locks itself.** When you leave the app it locks, right away or after a delay you choose, and it stays hidden in the app switcher and in screen recordings." },
+          { p: "The free plan is free forever: up to 3 vaults, and you can always view and export your files. Pro adds unlimited photos, videos and vaults, and a few extras for tougher situations, like a decoy vault with harmless photos for when someone insists on a look, or an icon that makes the app look like a calculator. The app is iPhone only, on iOS 17 or later. It's in beta right now, and you can join the waitlist on [the Lockveil site](https://www.lockveil.app/)." },
+          { tip: "A vault only helps if you remember how to open it. Write down the recovery phrase on paper when you create a vault, and keep it somewhere safe at home." },
+        ],
+      },
+      {
+        h2: "Calm also means fewer alarms",
+        blocks: [
+          { p: "A big part of the stress doesn't come from real attacks. It comes from messages that try to look like them: \"your account is blocked\", \"confirm the payment\", \"your parcel is waiting\". Their whole goal is to make you act fast, before you think." },
+          { p: "One rule takes most of that pressure away: **urgency is the warning sign.** A bank won't ask you for a code from an SMS, and a real problem will still be there in ten minutes. Don't follow the link, open the app or call the number from the back of your card." },
+          { img: { src: "/images/blog/security-nightstand.jpg", alt: "A nightstand with a glowing globe lamp, a small clock and no phone", ratio: "3 / 2" } },
+          { p: "And one more thing for sleep. A phone that's set up properly doesn't need to be watched at night. Turn on Do Not Disturb or a sleep focus, and leave it outside the bedroom if you can. The CDC recommends at least 7 hours of sleep for adults ([CDC](https://archive.cdc.gov/www_cdc_gov/media/releases/2016/p0215-enough-sleep.html)), and an alert at 2 a.m. rarely needs you before morning." },
+        ],
+      },
+      {
+        h2: "A plan for one evening",
+        blocks: [
+          { p: "If you want to do it all at once, it takes about an hour. Make it one evening, not a new hobby." },
+          { steps: [
+            { title: "Lock the door", text: "Set a longer screen code, Face ID, Stolen Device Protection and Find My." },
+            { title: "Move passwords out of your head", text: "Install a password manager and start with three accounts: email, bank, and the one you use most." },
+            { title: "Add a second factor", text: "Turn on two-factor login with an authenticator app for the same three accounts." },
+            { title: "Check the backup", text: "Make sure automatic backup is on and that the last one happened recently." },
+            { title: "Clean the gallery", text: "Delete old screenshots of documents. Move what you need into a vault like [Lockveil](https://www.lockveil.app/): import from Photos, and it offers to delete the originals once the encrypted copies are saved. Write the recovery phrase on paper." },
+            { title: "Give your nights back", text: "Set a sleep focus and decide where the phone sleeps." },
+          ] },
+          { p: "To me, balance isn't only about hours at work and hours at home. It's also about what you carry in your head. Every worry you close once and for all frees a bit of attention for the things that matter. If you want to see where else your attention goes, look at all 6 areas on the [Wheel of Life](/guides/wheel-of-life)." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Does digital security really affect stress?", a: "It can. Surveys show that most people feel they have little control over their data, and people whose identity was misused often report anxiety and trouble sleeping. Setting up a few protections once gives back a sense of control, which is what lowers that background worry." },
+      { q: "What is the most important thing to set up first?", a: "A strong screen lock and two-factor login on your email. Email is the key to resetting almost every other account, so protecting it protects the rest." },
+      { q: "What is Lockveil?", a: "Lockveil is a private vault for iPhone for photos, videos, documents and notes. Everything is encrypted on the phone before it's saved, there's no account and no ads, and each code opens its own separate vault. Encrypted iCloud backup is free, and a recovery phrase brings everything back on a new iPhone. The free plan includes up to 3 vaults. It's in beta now, with a waitlist on lockveil.app." },
+      { q: "Is the iPhone Hidden album enough for private photos?", a: "For keeping photos out of sight, often yes: it locks with Face ID. But the photos stay in your main library and iCloud Photos. If you want them kept separately and encrypted, a dedicated vault app such as Lockveil is the next step." },
+    ],
+    related: ["decision-fatigue", "work-life-balance", "wheel-of-life"],
+    cta: {
+      title: "See which area is slipping, *before* it costs you sleep",
+      text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
 
 export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}`;
