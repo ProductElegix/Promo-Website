@@ -32,3 +32,9 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | blog/security-lock.jpg | [danny144](https://unsplash.com/@danny144) | https://unsplash.com/photos/smartphone-with-security-lock-icon-ah-HeguOe9k |
 | blog/security-nightstand.jpg | [beazy](https://unsplash.com/@beazy) | https://unsplash.com/photos/nightstand-with-lamp-and-wooden-house-toX2sYnycCw |
 | blog/lockveil-*.webp | Lockveil design renders, from lockveil.app (sent by Edward) | — |
+| blog/fourday-late-night.jpg | [avtar9w](https://unsplash.com/@avtar9w) | https://unsplash.com/photos/nighttime-desk-setup-with-laptop-lamp-and-city-view-odyglVvZv18 |
+| blog/fourday-empty-gym.jpg | [Jelmer Assink](https://unsplash.com/@jelmerassink) | https://unsplash.com/photos/barbell-on-rack-gzeTjGu3b_k |
+| blog/fourday-calendar.jpg | [Estée Janssens](https://unsplash.com/@esteejanssens) | https://unsplash.com/photos/black-marker-on-notebook-zni0zgb3bkQ |
+| blog/burnout-head-on-desk.jpg | [humanbahluli](https://unsplash.com/@humanbahluli) | https://unsplash.com/photos/man-resting-head-on-desk-in-dark-room-wyYBjhmPTvw |
+| blog/burnout-pull-up.jpg | [Lawrence Crayton](https://unsplash.com/@lawrencecrayton) | https://unsplash.com/photos/man-in-gray-tank-top-holding-gray-metal-bar-ICwuKvw9QJk |
+| blog/burnout-forest-walk.jpg | [Jan Huber](https://unsplash.com/@jan_huber) | https://unsplash.com/photos/person-in-black-jacket-walking-on-pathway-between-green-trees-during-daytime-EWzWAuS1WYs |
