@@ -345,6 +345,106 @@ export const POSTS: BlogPost[] = [
       text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    slug: "nothing-to-hide-privacy-myths",
+    person: "Edward Korytskyi",
+    title: "Privacy for people with \"nothing to hide\": 6 myths we only notice after a leak",
+    metaTitle: "\"I have nothing to hide\": 6 privacy myths, explained",
+    description: "Elegix founder Edward Korytskyi on why \"I have nothing to hide\" misses the point of privacy, six common myths about personal data, and a 15-minute check you can do tonight.",
+    label: "Blog",
+    lede: "Privacy isn't about secrets. It's about who decides what happens to your life when you're not looking.",
+    published: "2026-12-08",
+    updated: "2026-12-08",
+    minutes: 8,
+    media: { src: "/images/blog/privacy-cover.jpg", alt: "Sunlight coming through sheer curtains in a dark room", brief: "Blog cover · a curtain, not a wall", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    intro: [
+      { p: "Whenever privacy comes up, someone says the same thing: \"I have nothing to hide.\" For a long time I thought so too. I'm not a politician or a celebrity, I don't do anything illegal, so who cares about my data?" },
+      { p: "That changed the evening I lost my phone, which I wrote about in [the previous post](/blog/digital-security-peace-of-mind). I had nothing to hide. But I suddenly had a lot to lose: my email, my cards, my photos, every account I had forgotten about. And I couldn't even list which services held my data." },
+      { p: "Since then I see \"nothing to hide\" differently. It's not a wrong answer, it's an answer to the wrong question. Below are six myths I believed myself, what's behind them, and what to do instead." },
+    ],
+    sections: [
+      {
+        h2: "Myth 1: privacy is for people with secrets",
+        blocks: [
+          { p: "You close the bathroom door. You cover the keypad when you type your PIN. You have curtains. None of this means you're hiding a crime. It means some things are yours, and you decide who sees them." },
+          { p: "Law professor Daniel Solove made this point in his well-known essay on the \"nothing to hide\" argument: it treats privacy as hiding something bad, while most privacy problems are about something else entirely. Data being collected, combined, used for things you never agreed to, or shown to the wrong people ([Solove, 2007](https://papers.ssrn.com/abstract=998565))." },
+          { p: "So the real question isn't \"do I have anything to hide?\". It's \"who can do what with my life without asking me?\". That's a question about control, and control is exactly what lowers stress." },
+        ],
+      },
+      {
+        h2: "Myth 2: nobody is interested in me",
+        blocks: [
+          { p: "That's true. Nobody is interested in you personally. And that's the problem: most attacks don't pick a person, they pick everyone at once. A bot tries a leaked password on a thousand sites. A scam text goes to a million numbers. You don't have to be interesting, you only have to be on the list." },
+          { img: { src: "/images/blog/privacy-mailboxes.jpg", alt: "A long wall of numbered metal mailboxes in a hallway", ratio: "3 / 2" } },
+          { p: "And almost everyone is on the list. The breach-checking service Have I Been Pwned has collected more than 18 billion email addresses from leaked databases ([Have I Been Pwned](https://haveibeenpwned.com/)). In the US alone, people reported losing more than $12.5 billion to fraud in 2024, and the FTC received over 1.1 million identity theft reports in that year ([FTC](https://www.ftc.gov/news-events/news/press-releases/2025/03/new-ftc-data-show-big-jump-reported-losses-fraud-125-billion-2024))." },
+          { p: "Ordinary people aren't the exception in these numbers. They are the numbers." },
+        ],
+      },
+      {
+        h2: "Myth 3: my data is already everywhere, so why bother",
+        blocks: [
+          { p: "Partly true, and that's what makes it convincing. Back in 2014 the US Federal Trade Commission looked at data brokers, companies that buy and sell information about people. One of them held information on more than 1.4 billion consumer transactions and 700 billion data elements, and some brokers sorted people by things like pregnancy or diabetes ([FTC](https://www.ftc.gov/news-events/news/press-releases/2014/05/ftc-recommends-congress-require-data-broker-industry-be-more-transparent-give-consumers-greater))." },
+          { p: "But \"it already leaked\" is not the same as \"it no longer matters\". An old leak is the past. What matters is whether it opens anything new. If your password from a leaked site is the same as your email password, one old leak becomes a new problem. If every password is unique and your email has a second factor, the same leak is just noise." },
+          { p: "You can't undo what's out there. You can make sure it doesn't work as a key." },
+        ],
+      },
+      {
+        h2: "Myth 4: it's just a photo",
+        blocks: [
+          { p: "Data that looks harmless on its own adds up quickly. Researcher Latanya Sweeney showed that three ordinary facts, a ZIP code, gender and date of birth, are enough to likely identify 87% of people in the US by name ([Sweeney, 2000](https://dataprivacylab.org/projects/identifiability/paper1.pdf))." },
+          { img: { src: "/images/blog/privacy-street-photo.jpg", alt: "A person taking a photo of a bright city street at night with a phone", ratio: "3 / 2" } },
+          { p: "Photos work the same way. A picture from your balcony can show your street. A phone photo usually stores where it was taken, and that location can travel with the file when you send it. On iPhone, tap Options at the top of the share sheet and turn off Location before sending." },
+          { p: "And then there's the gallery itself. Next to holiday photos it usually holds a photo of a passport \"for a form\", a bank card, medical results, a contract. It's not \"just photos\". It's the most complete file on you that exists, and it opens with the same swipe as everything else." },
+        ],
+      },
+      {
+        h2: "Myth 5: if something leaks, I'll just change the password",
+        blocks: [
+          { p: "A password you can change in a minute. Your face, your passport number, your date of birth, your medical history and your private photos you can't. Once they're out, they stay out." },
+          { p: "That's why I split things in two. What can be changed lives behind unique passwords and two-factor login. What can't be changed doesn't sit in the camera roll at all. I keep that part in [Lockveil](https://www.lockveil.app/), a private vault for iPhone." },
+          { screens: [
+            { src: "/images/blog/lockveil-library.webp", alt: "Lockveil library with photos and videos, everything locked and backed up today" },
+            { src: "/images/blog/lockveil-unlock.webp", alt: "Lockveil sign-in screen: draw your pattern, or switch to a PIN or a password" },
+          ], caption: "Lockveil: the library and the sign-in screen. Design renders from the Lockveil site." },
+          { p: "Files are encrypted on the phone before they're saved, together with their names, thumbnails and notes. There's no account, no ads and no analytics. Every code opens its own separate vault, so documents and family photos don't have to share one. When you import from Photos, it offers to delete the originals from the camera roll once the encrypted copy is saved and checked." },
+          { p: "The free plan includes up to 3 vaults and a free encrypted iCloud backup, with a recovery phrase to bring everything back on a new phone. It's iPhone only, on iOS 17 or later, and in beta now, with a waitlist on [the Lockveil site](https://www.lockveil.app/)." },
+          { tip: "Whatever you use, write the recovery phrase on paper and keep it at home. A vault you can't open is just another thing to lose." },
+        ],
+      },
+      {
+        h2: "Myth 6: privacy is complicated",
+        blocks: [
+          { p: "It only feels complicated because it's usually presented as a hundred rules. You don't need a hundred. You need a short check once, and then a habit or two. Here's the one I'd do tonight. It takes about 15 minutes." },
+          { steps: [
+            { title: "Check your email", text: "Enter your address on [Have I Been Pwned](https://haveibeenpwned.com/) and see which leaks it was in. Don't panic at the list: it's normal. It tells you where to start." },
+            { title: "Close the shared doors", text: "If a leaked site used the same password as anything else, change it there first. Start with email: it resets every other account." },
+            { title: "Add a second factor", text: "Turn on two-factor login for email and bank, ideally with an authenticator app instead of SMS." },
+            { title: "Look at app permissions", text: "On iPhone, open Settings, then Privacy & Security, and check which apps see your location, photos and contacts. Take back what an app doesn't need." },
+            { title: "Clean the camera roll", text: "Delete old screenshots of documents and cards. Move what you still need out of the gallery, into a vault like [Lockveil](https://www.lockveil.app/)." },
+          ] },
+          { p: "That's it. Not a new lifestyle, one evening. The rest is two habits: a unique password for every new account, and a second look at any message that's in a hurry." },
+        ],
+      },
+      {
+        h2: "So what is privacy, then",
+        blocks: [
+          { p: "For me it's simple: it's the right to decide. Who sees my photos, who can reset my email, what a stranger can learn about me from one picture. I still have nothing to hide. But I have a family, money, work and a calm evening to protect, and that's more than enough reason." },
+          { p: "At Elegix we look at life as 6 areas: health, relationships, spirituality, leisure, growth, and finance and career. Privacy quietly sits under all of them. If you want to see which area needs attention right now, start with the [Wheel of Life](/guides/wheel-of-life)." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What's wrong with \"I have nothing to hide\"?", a: "It treats privacy as hiding something bad. Most privacy problems are about control instead: your data being collected, combined, sold or used to get into your accounts. You don't need secrets for that to hurt you." },
+      { q: "How do I check if my data has leaked?", a: "Enter your email on Have I Been Pwned. It shows which known breaches included your address. If a leaked site shared a password with other accounts, change those passwords first, starting with your email." },
+      { q: "Does a photo show where it was taken?", a: "Often, yes. Phone photos usually store their location, and it can be sent along with the file. On iPhone, tap Options in the share sheet and turn off Location before sending a photo." },
+      { q: "What is Lockveil?", a: "Lockveil is a private vault for iPhone for photos, videos, documents and notes. Everything is encrypted on the phone before it's saved, there's no account and no ads, and each code opens its own separate vault. The free plan includes up to 3 vaults and a free encrypted iCloud backup. It's in beta now, with a waitlist on lockveil.app." },
+    ],
+    related: ["wheel-of-life", "decision-fatigue", "work-life-balance"],
+    cta: {
+      title: "Privacy is one area. *See all six* at once",
+      text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
 
 export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}`;

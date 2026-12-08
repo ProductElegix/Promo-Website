@@ -38,3 +38,6 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | blog/burnout-head-on-desk.jpg | [humanbahluli](https://unsplash.com/@humanbahluli) | https://unsplash.com/photos/man-resting-head-on-desk-in-dark-room-wyYBjhmPTvw |
 | blog/burnout-pull-up.jpg | [Lawrence Crayton](https://unsplash.com/@lawrencecrayton) | https://unsplash.com/photos/man-in-gray-tank-top-holding-gray-metal-bar-ICwuKvw9QJk |
 | blog/burnout-forest-walk.jpg | [Jan Huber](https://unsplash.com/@jan_huber) | https://unsplash.com/photos/person-in-black-jacket-walking-on-pathway-between-green-trees-during-daytime-EWzWAuS1WYs |
+| blog/privacy-cover.jpg | [王 大洪](https://unsplash.com/@mr_wdh) | https://unsplash.com/photos/sunlight-streams-through-sheer-curtains-on-a-window-ninCiZ_k6jI |
+| blog/privacy-mailboxes.jpg | [KC Shum](https://unsplash.com/@kcshum) | https://unsplash.com/photos/row-of-dark-metal-mailboxes-with-numbers-gSHHRgFnf2w |
+| blog/privacy-street-photo.jpg | [Juan Di Nella](https://unsplash.com/@juandinella) | https://unsplash.com/photos/man-taking-photo-of-street-using-smartphone-tWHK9gaKnTw |
