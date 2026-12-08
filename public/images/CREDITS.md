@@ -27,3 +27,8 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | ready/meaning.jpg | [Roy Tanck](https://www.roytanck.com) | https://wordpress.org/photos/photo/718636f685/ (CC0, WordPress Photo Directory) |
 | ready/hobby.jpg | [Nilo Velez](https://www.nilovelez.com) | https://wordpress.org/photos/photo/18766603c1/ (CC0, WordPress Photo Directory) |
 | ready/career.jpg | [Mashfik Upal Aumy](https://wpsocialninja.com/) | https://wordpress.org/photos/photo/1536645973/ (CC0, WordPress Photo Directory) |
+| blog/security-cover.jpg | [Kelly Sikkema](https://unsplash.com/@kellysikkema) | https://unsplash.com/photos/woman-reading-book-in-cozy-nook-FzvVv0G3hgQ |
+| blog/security-evening.jpg | [mrgreatheart](https://unsplash.com/@mrgreatheart) | https://unsplash.com/photos/warm-orange-sky-through-window-at-night-v0QjUpGrVzY |
+| blog/security-lock.jpg | [danny144](https://unsplash.com/@danny144) | https://unsplash.com/photos/smartphone-with-security-lock-icon-ah-HeguOe9k |
+| blog/security-nightstand.jpg | [beazy](https://unsplash.com/@beazy) | https://unsplash.com/photos/nightstand-with-lamp-and-wooden-house-toX2sYnycCw |
+| blog/lockveil-*.webp | Lockveil design renders, from lockveil.app (sent by Edward) | — |

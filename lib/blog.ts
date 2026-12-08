@@ -233,8 +233,7 @@ export const POSTS: BlogPost[] = [
     published: "2026-12-07",
     updated: "2026-12-07",
     minutes: 9,
-    // TODO(Edward): swap for a real photo (ideally 2400×1600): a phone face down on a bedside table, an evening without a screen.
-    media: { src: "/images/area-meaning.jpg", alt: "A woman looking out of a window at a pink evening sky", brief: "Blog cover · an evening without a screen", ratio: "3 / 2", position: "50% 65%" } satisfies MediaSlot,
+    media: { src: "/images/blog/security-cover.jpg", alt: "A woman in a white sweater reading a book on a window seat", brief: "Blog cover · a quiet hour without a screen", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
     intro: [
       { p: "At Elegix we talk a lot about the 6 areas of life: health, relationships, spirituality, leisure, growth, and finance and career. There's one thing that quietly touches all six at once, and we almost never think of it as part of balance. It's the phone in your pocket." },
       { p: "I learned this the hard way. Once I left my phone somewhere, came back, and it was already gone. Then came the evening I still remember: changing every login, blocking my cards, signing out of every session I could find. The hardest part was that I didn't even know which services had my data and which didn't." },
@@ -258,14 +257,14 @@ export const POSTS: BlogPost[] = [
           { p: "The obvious answer is to be more careful: longer passwords, more checks, more apps. But that's not how it works for most people." },
           { p: "Researchers at the US National Institute of Standards and Technology named it **security fatigue**: when people are asked to make too many security decisions, they get tired, pick the easiest option and start ignoring the rules altogether ([NIST](https://www.nist.gov/news-events/news/2016/10/security-fatigue-can-cause-computer-users-feel-hopeless-and-act-recklessly)). It's the same [decision fatigue](/guides/decision-fatigue) that wears us out at work, just on a phone." },
           { p: "So the way to calm isn't more vigilance. It's fewer decisions. You set things up once, properly, and then you don't have to think about them every day. That's what I mean when I say peace of mind is a skill: not a trait you have or don't, but a few things you do once." },
-          { img: { src: "/images/about-hero.jpg", alt: "A man sitting calmly on a cliff above a misty valley", ratio: "3 / 2" } },
+          { img: { src: "/images/blog/security-evening.jpg", alt: "A warm evening room with a glowing table lamp and an orange sky through the window", ratio: "3 / 2" } },
         ],
       },
       {
         h2: "What to set up once",
         blocks: [
           { p: "Here's the short list. None of it needs special knowledge, and most of it is already built into your phone." },
-          { img: { src: "/images/how-next.jpg", alt: "A notebook, a pen, a laptop and earbuds on a wooden desk", ratio: "3 / 2" } },
+          { img: { src: "/images/blog/security-lock.jpg", alt: "A smartphone showing a lock icon on a desk next to a plant, earbuds and glasses", ratio: "16 / 9" } },
           { list: [
             "**A real screen lock.** A code longer than 6 digits and Face ID or a fingerprint. On iPhone, also turn on Stolen Device Protection: away from familiar places, the most sensitive settings then need Face ID, even if someone knows your code.",
             "**Find My on.** If the phone is lost, you can see where it is and lock or erase it from any browser.",
@@ -308,7 +307,7 @@ export const POSTS: BlogPost[] = [
         blocks: [
           { p: "A big part of the stress doesn't come from real attacks. It comes from messages that try to look like them: \"your account is blocked\", \"confirm the payment\", \"your parcel is waiting\". Their whole goal is to make you act fast, before you think." },
           { p: "One rule takes most of that pressure away: **urgency is the warning sign.** A bank won't ask you for a code from an SMS, and a real problem will still be there in ten minutes. Don't follow the link, open the app or call the number from the back of your card." },
-          { img: { src: "/images/ready/meaning.jpg", alt: "Two candles glowing on a wooden table in the evening", ratio: "3 / 2" } },
+          { img: { src: "/images/blog/security-nightstand.jpg", alt: "A nightstand with a glowing globe lamp, a small clock and no phone", ratio: "3 / 2" } },
           { p: "And one more thing for sleep. A phone that's set up properly doesn't need to be watched at night. Turn on Do Not Disturb or a sleep focus, and leave it outside the bedroom if you can. The CDC recommends at least 7 hours of sleep for adults ([CDC](https://archive.cdc.gov/www_cdc_gov/media/releases/2016/p0215-enough-sleep.html)), and an alert at 2 a.m. rarely needs you before morning." },
         ],
       },
