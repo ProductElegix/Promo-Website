@@ -73,7 +73,7 @@ export default async function AreasOfLife() {
               <div className={styles.faq}>
                 {HUB.faq.map((f) => (
                   <details key={f.q}>
-                    <summary>{f.q}<span className={styles.plus} aria-hidden="true" /></summary>
+                    <summary><h3 className="faq-q">{f.q}</h3><span className={styles.plus} aria-hidden="true" /></summary>
                     <p><Inline text={f.a} /></p>
                   </details>
                 ))}

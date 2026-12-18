@@ -253,3 +253,6 @@ a.area-tag:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .lang-switch > * + *::before { content: ""; display: inline-block; width: 1px; height: .9em; margin: 0 8px 0 -6px; vertical-align: -.1em; background: currentColor; opacity: .35; }
 .lang-switch > a { opacity: .5; transition: opacity .3s; }
 .lang-switch > a:hover { opacity: 1; }
+
+/* FAQ questions are h3s (so answer engines read them as headings) that look like the plain summary text */
+summary h3.faq-q { font: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; margin: 0; text-transform: none; }
