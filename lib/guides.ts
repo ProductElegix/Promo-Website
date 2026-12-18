@@ -24,7 +24,9 @@ export type Block =
   /** a photo inside the text, full width of the column, with an optional caption */
   | { img: { src: string; alt: string; caption?: string; ratio?: string } }
   /** app screens side by side (2 to 4 tall phone images), with an optional caption under the row */
-  | { screens: { src: string; alt: string }[]; caption?: string };
+  | { screens: { src: string; alt: string }[]; caption?: string }
+  /** a published quote from an outside expert: their exact words, who they are and where they said it (shown and listed under Sources) */
+  | { quote: { text: string; by: string; role: string; source: string; url: string } };
 
 /** Interactive tools (components/ui/GuideTool.tsx). They live on the Tools page (/tools), never inside a guide:
  *  a guide links to one in a sentence, like [free hours calculator](/tools#hours-calculator). */
@@ -239,6 +241,7 @@ const BASE_GUIDES: Guide[] = [
         h2: "Why it happens to people who are doing well",
         blocks: [
           { p: "In a Gallup survey of nearly 7,500 full-time employees, 23% said they felt burned out at work very often or always, and another 44% sometimes. The factors most linked to it were unfair treatment at work, an unmanageable workload, unclear expectations, a lack of support from a manager, and unreasonable time pressure ([Gallup, 2018](https://www.gallup.com/workplace/237059/employee-burnout-part-main-causes.aspx))." },
+          { quote: { text: "A dysfunctional workplace is not something for people to endure. It is something to change.", by: "Christina Maslach and Michael P. Leiter", role: "psychologists and burnout researchers, authors of The Burnout Challenge", source: "The Burnout Challenge, quoted in Greater Good Magazine (2023)", url: "https://greatergood.berkeley.edu/article/item/where_to_start_if_you_feel_burned_out_at_work" } },
           { p: "Notice that most of these are about the job, not the person. That matters, because the usual advice, more yoga and a better morning routine, can't fix an impossible workload. It can help you notice it sooner, and give you the energy to change what can be changed." },
           { p: "People who love their work are not protected. If anything, caring about the job makes it easier to give it every hour while the rest of life quietly empties." },
         ],
@@ -292,6 +295,7 @@ const BASE_GUIDES: Guide[] = [
         h2: "What long hours actually cost",
         blocks: [
           { p: "The clearest evidence is about very long weeks. A joint WHO and ILO analysis found that working 55 hours or more a week was linked to an estimated 35% higher risk of stroke and a 17% higher risk of dying from heart disease, compared with a 35 to 40 hour week. They linked about 745,000 deaths in 2016 to long working hours ([WHO, 2021](https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo))." },
+          { quote: { text: "We don't pay people for their stamina; we pay them for their judgment.", by: "Arianna Huffington", role: "founder of The Huffington Post and Thrive Global", source: "Knowledge at Wharton (2014)", url: "https://knowledge.wharton.upenn.edu/article/third-metric-success-arianna-huffington/" } },
           { p: "Those are numbers about whole populations, not a forecast for you, and most people's problem isn't a 60-hour week. It's a 45-hour week plus email at night, plus a phone on the table at dinner, until there are no hours left that work doesn't touch." },
           { p: "It helps to count. A week has 168 hours. Take away the hours you really work (not the ones in your contract), commuting, sleep and the basics like cooking and cleaning, and what's left is usually less than people expect. The [free hours calculator](/tools#hours-calculator) on our Tools page does the sum. The point isn't guilt. It's to see the hours you can actually choose." },
         ],
@@ -401,6 +405,7 @@ const BASE_GUIDES: Guide[] = [
         h2: "Keep them alive",
         blocks: [
           { p: "Goals die in a notes app. Look at them once a week in a [10-minute weekly review](/guides/weekly-review) and re-score your areas once a month. If a goal hasn't moved for a month, make the habit smaller rather than the goal bigger. A ten-minute walk you take beats an hour at the gym you skip." },
+          { quote: { text: "It's not a function of repetition, it's a function of emotion.", by: "BJ Fogg", role: "behavior scientist at Stanford, author of Tiny Habits", source: "Stanford Graduate School of Business (2023)", url: "https://www.gsb.stanford.edu/insights/building-habits-key-lasting-behavior-change" } },
           { p: "[Elegix](/about) is built on this method: every goal, habit and task belongs to one of 6 life areas, each goal carries your reason, and the weekly check-in shows whether your goals are changing anything." },
         ],
       },
@@ -460,6 +465,7 @@ const BASE_GUIDES: Guide[] = [
       {
         h2: "Why people stop, and how to keep going",
         blocks: [
+          { quote: { text: "Habits are easier to form than most people think, if you do it in the right way.", by: "BJ Fogg", role: "behavior scientist at Stanford, author of Tiny Habits", source: "Stanford Graduate School of Business (2023)", url: "https://www.gsb.stanford.edu/insights/building-habits-key-lasting-behavior-change" } },
           { list: [
             "**It grows.** Ten minutes turns into an hour of planning, and an hour is easy to skip. Keep a timer on it.",
             "**It becomes a verdict.** If every review ends with a list of failures, you'll avoid it. Start with the win.",
@@ -580,6 +586,7 @@ const BASE_GUIDES: Guide[] = [
         h2: "Step 2. Ask what matters, not what's urgent",
         blocks: [
           { p: "For each area, answer two questions in one line each:" },
+          { quote: { text: "If you don't prioritize your life, someone else will.", by: "Greg McKeown", role: "author of Essentialism", source: "The Tim Ferriss Show (2019)", url: "https://tim.blog/2019/01/12/the-tim-ferriss-show-transcripts-greg-mckeown/" } },
           { list: [
             "**How important is this area to me right now, from 1 to 10?** Not how important it should be. How important it is to you.",
             "**If nothing changes here for a year, how will I feel?** Some low scores you can live with. Others hurt to imagine.",
@@ -640,6 +647,7 @@ const BASE_GUIDES: Guide[] = [
         h2: "Why it feels like either-or",
         blocks: [
           { p: "Work sends clear signals: deadlines, reviews, money, people waiting for you. Family's signals are quieter, until they're very loud. So on any single day, work looks more urgent and family gets what's left. After a year of that it feels like you chose your career, even though you never decided anything." },
+          { quote: { text: "There's actually nothing intrinsically wrong with being a finite human with finite control.", by: "Oliver Burkeman", role: "journalist, author of Four Thousand Weeks", source: "Dropbox Blog (2023)", url: "https://blog.dropbox.com/topics/work-culture/oliver-burkeman-on-rejecting-productivity-hacks-to-regain-focus" } },
           { p: "If it feels hard, you're far from alone. In a Pew Research Center survey of 2,242 working parents in the US in March 2026, 54% of those working full time said balancing work and family is difficult. About half said their job makes it harder to be a good parent, and 45% said being a parent makes it harder to get ahead at work. The strain isn't shared equally: 62% of mothers working full time said balancing was difficult, compared with 47% of fathers ([Pew Research Center, 2026](https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/))." },
           { p: "So the real question is rarely “career or family”. It's “how much of each, for this stretch of time, and who carries what”." },
         ],
@@ -741,6 +749,7 @@ const BASE_GUIDES: Guide[] = [
       {
         h2: "How to choose less",
         blocks: [
+          { quote: { text: "Because in a finite situation, focusing on something means not focusing on other things.", by: "Oliver Burkeman", role: "journalist, author of Four Thousand Weeks", source: "Dropbox Blog (2023)", url: "https://blog.dropbox.com/topics/work-culture/oliver-burkeman-on-rejecting-productivity-hacks-to-regain-focus" } },
           { steps: [
             { title: "Decide once, not daily", text: "Turn repeated choices into rules: the same breakfast on weekdays, the gym on Monday and Thursday, no meetings before 10. A rule is a choice you only make once." },
             { title: "Put the important choices where your head is clear", text: "For most people that's earlier in the day. Leave the evening for things that don't need deciding." },
@@ -796,6 +805,7 @@ const BASE_GUIDES: Guide[] = [
       {
         h2: "Why saved time goes back to work",
         blocks: [
+          { quote: { text: "We do what I call pseudo productivity, which uses activity as our main proxy for useful effort.", by: "Cal Newport", role: "computer science professor at Georgetown, author of Slow Productivity", source: "RNZ (2024)", url: "https://www.rnz.co.nz/news/national/518097/our-definition-of-productivity-is-broken-academic-cal-newport-says" } },
           { list: [
             "**Work has a queue, your life doesn't.** There's always a next task waiting at work. Nothing in your calendar is waiting to claim a free hour for sleep, friends or a hobby.",
             "**The minutes are scattered.** Ten minutes here, twenty there. Small gaps get filled with email, not with a walk.",
@@ -1018,6 +1028,7 @@ const BASE_AREA_GUIDES: AreaGuide[] = [
     sections: [
       { h2: "Why health slips first", blocks: [
         { p: "Health pays later. Skipping a workout or staying up late costs nothing today, so it's the easiest trade to make when a deadline is close. A few months of easy trades add up to low energy, poor sleep and a body that complains at every holiday." },
+        { quote: { text: "Many people walk through their lives in an underslept state, not realizing it.", by: "Matthew Walker", role: "sleep scientist at UC Berkeley, author of Why We Sleep", source: "NPR Fresh Air (2017)", url: "https://www.mprnews.org/story/2017/10/16/npr-books-why-we-sleep" } },
         { p: "Health also lifts everything else. When you sleep well and move regularly, you're more patient with people, better at your job and more likely to have energy left for fun." },
       ] },
       { h2: "Signs your health score is low", blocks: [
@@ -1230,6 +1241,13 @@ export function sourcesOf(g: Pick<Guide, "sections" | "faq">): { label: string; 
     if (seen.has(key)) continue;
     seen.add(key);
     out.push({ label: m[1], url: m[2] });
+  }
+  for (const b of g.sections.flatMap((s) => s.blocks)) {
+    if (!("quote" in b)) continue;
+    const key = b.quote.url.replace(/\/$/, "");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ label: `${b.quote.by}, ${b.quote.source}`, url: b.quote.url });
   }
   return out;
 }
