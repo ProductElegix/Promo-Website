@@ -130,6 +130,14 @@ export function BlockView({ b }: { b: Block }) {
       </figure>
     );
   }
+  if ("quote" in b) {
+    return (
+      <figure className={styles.quote}>
+        <blockquote cite={b.quote.url}><p>“{b.quote.text}”</p></blockquote>
+        <figcaption><strong>{b.quote.by}</strong>, {b.quote.role}. <a href={b.quote.url} target="_blank" rel="noopener">{b.quote.source}</a></figcaption>
+      </figure>
+    );
+  }
   if ("todo" in b) return SHOW_DRAFTS ? <p className={styles.todo}><strong>TODO</strong> {b.todo}</p> : null;
   return <p><Inline text={b.p} /></p>;
 }
@@ -154,6 +162,7 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
   const takeaways = g.takeaways ?? (lang === "uk" ? (hasUk(g.slug) ? UK_TAKEAWAYS[g.slug] : TAKEAWAYS[g.slug]) : TAKEAWAYS[g.slug]);
   const storyLink = TRUST.founder.storyLink.href !== plainPath ? TRUST.founder.storyLink : null;
   const sources = sourcesOf(g);
+  const quotes = [...(g.intro ?? []), ...g.sections.flatMap((s) => s.blocks)].flatMap((b) => ("quote" in b ? [b.quote] : []));
   const toc = [
     ...g.sections.map((s) => ({ id: anchor(s.h2), label: s.h2 })),
     ...(commentsToc ? [commentsToc] : []),
@@ -187,6 +196,18 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
           url,
           lastReviewed: g.updated,
           reviewedBy: { "@type": "Person", name: g.reviewer.name, description: g.reviewer.credentials, ...(g.reviewer.url ? { sameAs: [g.reviewer.url] } : {}) },
+        }} />
+      )}
+      {quotes.length > 0 && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@graph": quotes.map((q) => ({
+            "@type": "Quotation",
+            text: q.text,
+            creator: q.by.split(/ (?:and|і) /).map((name) => ({ "@type": "Person", name, description: q.role })),
+            isBasedOn: q.url,
+            isPartOf: { "@id": url },
+          })),
         }} />
       )}
       {g.faq && (

@@ -184,6 +184,7 @@ export const POSTS: BlogPost[] = [
         h2: "Fewer projects, not better time management",
         blocks: [
           { p: "My first instinct was to plan better: tighter schedules, more apps, a smarter to-do list. It didn't help, because the problem wasn't how I used my hours. There were simply too many things in them." },
+          { quote: { text: "In general, we are really good at adding, but we are bad at subtracting.", by: "Christina Maslach", role: "psychologist at UC Berkeley, creator of the Maslach Burnout Inventory", source: "Greater Good Magazine (2023)", url: "https://greatergood.berkeley.edu/article/item/where_to_start_if_you_feel_burned_out_at_work" } },
           { p: "What helped was the opposite: **I stopped taking projects I didn't need.** If time is already short, there's no point giving it to things that are someone else's or just unnecessary. The first push came from the book Essentialism by Greg McKeown." },
           { p: "Research points the same way. In a Gallup survey of nearly 7,500 employees, the factors most linked to burnout were about the job itself: unfair treatment, an unmanageable workload, unclear expectations, little support from a manager and unreasonable time pressure ([Gallup](https://www.gallup.com/workplace/237059/employee-burnout-part-main-causes.aspx)). A better morning routine doesn't fix any of these. Removing work does." },
         ],
