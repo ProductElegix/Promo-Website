@@ -29,7 +29,7 @@ import { RollText } from "@/components/ui/RollText";
 
 type Parent = { name: string; path: string };
 type Props = {
-  guide: Omit<Guide, "related" | "areas"> & { area?: AreaKey; intro?: Block[] };
+  guide: Omit<Guide, "related" | "areas"> & { area?: AreaKey; intro?: Block[]; takeaways?: string[] };
   path: string;
   parent: Parent;
   related: { href: string; label: string; title: string; media?: MediaSlot; areas?: AreaKey[] }[];
@@ -112,7 +112,7 @@ export function BlockView({ b }: { b: Block }) {
     return (
       <figure className={styles.figure}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={b.img.src} alt={b.img.alt} loading="lazy" style={b.img.ratio ? { aspectRatio: b.img.ratio } : undefined} />
+        <img src={b.img.src} alt={b.img.alt} loading="lazy" decoding="async" style={b.img.ratio ? { aspectRatio: b.img.ratio } : undefined} />
         {b.img.caption ? <figcaption><Inline text={b.img.caption} /></figcaption> : null}
       </figure>
     );
@@ -123,7 +123,7 @@ export function BlockView({ b }: { b: Block }) {
         <div>
           {b.screens.map((sc) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={sc.src} src={sc.src} alt={sc.alt} loading="lazy" />
+            <img key={sc.src} src={sc.src} alt={sc.alt} loading="lazy" decoding="async" />
           ))}
         </div>
         {b.caption ? <figcaption><Inline text={b.caption} /></figcaption> : null}
@@ -151,7 +151,7 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
   const path = langMeta(lang, plainPath).url;
   const url = `${SITE_URL}${path}`;
   const isFounder = author.name === TRUST.founder.name;
-  const takeaways = lang === "uk" ? (hasUk(g.slug) ? UK_TAKEAWAYS[g.slug] : TAKEAWAYS[g.slug]) : TAKEAWAYS[g.slug];
+  const takeaways = g.takeaways ?? (lang === "uk" ? (hasUk(g.slug) ? UK_TAKEAWAYS[g.slug] : TAKEAWAYS[g.slug]) : TAKEAWAYS[g.slug]);
   const storyLink = TRUST.founder.storyLink.href !== plainPath ? TRUST.founder.storyLink : null;
   const sources = sourcesOf(g);
   const toc = [
@@ -271,7 +271,7 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
               <div className={styles.faq}>
                 {g.faq.map((f) => (
                   <details key={f.q}>
-                    <summary>{f.q}<span className={styles.plus} aria-hidden="true" /></summary>
+                    <summary><h3 className="faq-q">{f.q}</h3><span className={styles.plus} aria-hidden="true" /></summary>
                     <p><Inline text={f.a} /></p>
                   </details>
                 ))}

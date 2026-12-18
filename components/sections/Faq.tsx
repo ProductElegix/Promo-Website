@@ -23,7 +23,7 @@ export async function Faq({ only, items: own, title: ownTitle }: { only?: string
         <div className={styles.list} data-reveal>
           {items.map((f) => (
             <details key={f.q} className={styles.item}>
-              <summary>{f.q}<span className={styles.plus} aria-hidden="true" /></summary>
+              <summary><h3 className="faq-q">{f.q}</h3><span className={styles.plus} aria-hidden="true" /></summary>
               <p><Inline text={f.a} /></p>
             </details>
           ))}

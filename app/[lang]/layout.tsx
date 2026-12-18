@@ -79,6 +79,21 @@ function organization(lang: Lang) {
         inLanguage: lang,
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
+      {
+        // the app itself, so search and AI answers know Elegix is a free iOS and Android app, still in early access
+        "@type": "MobileApplication",
+        "@id": `${SITE_URL}/#app`,
+        name: "Elegix",
+        description: META.description,
+        url: SITE_URL,
+        image: `${SITE_URL}/apple-icon.png`,
+        operatingSystem: "iOS, Android",
+        applicationCategory: "LifestyleApplication",
+        inLanguage: ["en", "uk"],
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        creator: { "@id": `${SITE_URL}/#organization` },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/PreOrder", url: `${SITE_URL}/#join` },
+      },
     ],
   };
 }

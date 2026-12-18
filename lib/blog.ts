@@ -33,6 +33,8 @@ export type BlogPost = Omit<Guide, "related" | "areas"> & {
   /** paragraphs between the cover and the first heading */
   intro: Block[];
   comments?: TeamComment[];
+  /** "Key takeaways" at the top: the short answer for skimmers and AI search, like the guides */
+  takeaways?: string[];
   /** slugs of guides to link at the end */
   related: string[];
 };
@@ -51,6 +53,12 @@ export const POSTS: BlogPost[] = [
     minutes: 5,
     // TODO(Edward): swap for a real photo of the team or of your own Wednesday (ideally 2400×1600), see the PR.
     media: { src: "/images/area-health.jpg", alt: "A man running on a track at sunrise", brief: "Blog cover · a real midweek morning", ratio: "3 / 2", position: "50% 60%" } satisfies MediaSlot,
+    takeaways: [
+      "The Elegix team has worked four days a week from day one. It's a founding rule, not a perk or an experiment.",
+      "The day off is Wednesday, not Friday: it splits the week into two short halves instead of making one long weekend.",
+      "What we see: less burnout, more done in personal life, and less busywork, because four days show what's unnecessary.",
+      "To try it, start with one month, pick the day on purpose and agree in advance what happens with urgent things.",
+    ],
     intro: [
       { p: "At Elegix we work four days a week. Our day off isn't Friday, like most people expect, but Wednesday. Whenever I tell someone this, they ask twice: first about the four days, then about Wednesday. So I decided to write it all down once, honestly and in detail." },
     ],
@@ -142,6 +150,12 @@ export const POSTS: BlogPost[] = [
     updated: "2026-11-30",
     minutes: 7,
     media: { src: "/images/founder.jpg", alt: "Edward Korytskyi, founder of Elegix, smiling in a white T-shirt in front of tropical greenery", brief: "Blog cover · Edward today", ratio: "3 / 2", position: "50% 30%" } satisfies MediaSlot,
+    takeaways: [
+      "Recovery started with the body: regular sleep and meals for two weeks, before changing anything else.",
+      "Fewer projects helped more than better time management. The problem was too many things, not how the hours were used.",
+      "Rest that restores means switching off from work. Scrolling felt like rest but left me just as tired.",
+      "There's no fixed timeline. See a doctor if the signs last more than a few weeks or rest no longer helps.",
+    ],
     intro: [
       { p: "At 20 I weighed 48 kilograms, about 106 pounds, and after weeks of 20-hour workdays I couldn't get down anything but soup broth. When I tell this story, the next question is almost always the same: how did you get out of it?" },
       { p: "Here's an honest answer. I'm not a doctor, and this isn't medical advice. It's what helped me, what didn't, and what I'd do first if I burned out again." },
@@ -240,6 +254,12 @@ export const POSTS: BlogPost[] = [
     updated: "2026-12-07",
     minutes: 9,
     media: { src: "/images/blog/security-cover.jpg", alt: "A woman in a white sweater reading a book on a window seat", brief: "Blog cover · a quiet hour without a screen", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    takeaways: [
+      "Background worry about your phone and data is common, and when something goes wrong it costs sleep, not just money.",
+      "More security rules don't make people calmer. Too many decisions lead to security fatigue.",
+      "Set things up once instead: screen lock, Find My, a password manager, app-based two-factor login, backups and updates.",
+      "Keep private files like document photos out of the camera roll, and treat any urgent message as a warning sign.",
+    ],
     intro: [
       { p: "At Elegix we talk a lot about the 6 areas of life: health, relationships, spirituality, leisure, growth, and finance and career. There's one thing that quietly touches all six at once, and we almost never think of it as part of balance. It's the phone in your pocket." },
       { p: "I learned this the hard way. Once I left my phone somewhere, came back, and it was already gone. Then came the evening I still remember: changing every login, blocking my cards, signing out of every session I could find. The hardest part was that I didn't even know which services had my data and which didn't." },
@@ -357,6 +377,12 @@ export const POSTS: BlogPost[] = [
     updated: "2026-12-08",
     minutes: 8,
     media: { src: "/images/blog/privacy-cover.jpg", alt: "Sunlight coming through sheer curtains in a dark room", brief: "Blog cover · a curtain, not a wall", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    takeaways: [
+      "Privacy isn't about hiding something bad. It's about who controls what happens to your data and accounts.",
+      "Most attacks aren't personal: leaked passwords and scam messages are tried on everyone at once.",
+      "Harmless facts add up: a ZIP code, gender and date of birth are enough to likely identify most people in the US.",
+      "A 15-minute check covers most of it: look up your email in known leaks, fix reused passwords, add a second factor and clean the camera roll.",
+    ],
     intro: [
       { p: "Whenever privacy comes up, someone says the same thing: \"I have nothing to hide.\" For a long time I thought so too. I'm not a politician or a celebrity, I don't do anything illegal, so who cares about my data?" },
       { p: "That changed the evening I lost my phone, which I wrote about in [the previous post](/blog/digital-security-peace-of-mind). I had nothing to hide. But I suddenly had a lot to lose: my email, my cards, my photos, every account I had forgotten about. And I couldn't even list which services held my data." },
