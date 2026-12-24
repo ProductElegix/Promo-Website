@@ -476,6 +476,25 @@ export const EMAIL = {
       button: { label: "Download the PDF", href: "https://www.elegix.net/downloads/wheel-of-life-template.pdf" },
     },
   },
+  /** the burnout test's result email (/tools/burnout-test); {n} is the number of signs ticked */
+  burnout: {
+    subject: "Your burnout check: {n} of 12 warning signs",
+    title: "Your burnout check: {n} of 12",
+    bands: {
+      few: "Few warning signs. Keep an eye on them with a short weekly check-in.",
+      several: "Several warning signs. This week, make them visible and protect your sleep.",
+      many: "Many warning signs. Please take this seriously and talk to a doctor or a mental health professional.",
+    },
+    stepsTitle: "Three steps for this week",
+    steps: [
+      "Write down the signs you ticked. Seeing them on paper makes it easier to talk about them and to notice when they change.",
+      "Protect your sleep first: a fixed wake-up time, and bed 7.5 to 8 hours before it.",
+      "Drop one thing this week: one meeting, one commitment, one evening task.",
+    ],
+    note: "This is a self-check, not a diagnosis. If you feel hopeless or can't get through the day, please talk to a doctor or a mental health professional now.",
+    button: { label: "Check your 6 areas of life", href: "https://www.elegix.net/tools/wheel-of-life-calculator" },
+    reply: "Want to talk about your result? Just hit reply, I read every answer.",
+  },
   belief: { title: "At Elegix, we believe", text: "A good life isn't the most productive one. It's a balanced one." },
   wait: { title: "While you wait", name: "Edward Korytskyi, Founder", note: "Coming soon to iOS & Android" },
   footer: {

@@ -13,6 +13,8 @@ export type Signup = {
   source: string;
   start: string | null;
   scores?: Record<string, number>;
+  /** burnout test (/tools/burnout-test): how many of the 12 signs were ticked */
+  burnout?: number;
   joinedAt: string;
   /** what the person agreed to: the consent line under the form links to this policy version */
   consent?: { at: string; page: string; policyVersion: string };
@@ -30,6 +32,8 @@ type MemberVars = {
   start?: string | null;
   scores?: Record<string, number> | null;
   scoresHistory?: { scores: Record<string, number>; at: string }[];
+  /** latest burnout test result (0–12) */
+  burnout?: number | null;
   consentAt?: string;
   consentPage?: string;
   policyVersion?: string;
@@ -91,6 +95,7 @@ export function mergeVars(old: MemberVars, s: Signup): MemberVars {
     start: s.start ?? old.start ?? null,
     scores: s.scores ?? old.scores ?? null,
     scoresHistory,
+    burnout: s.burnout ?? old.burnout ?? null,
     consentAt: s.consent?.at ?? old.consentAt,
     consentPage: s.consent?.page ?? old.consentPage,
     policyVersion: s.consent?.policyVersion ?? old.policyVersion,
@@ -143,7 +148,7 @@ export async function sendConfirmation(cfg: Config, s: Signup, testMode = false)
   form.append("text", mail.text);
   form.append("html", mail.html);
   form.append("h:Reply-To", "hello@elegix.net");
-  form.append("o:tag", s.source === "balance-check" ? "balance-check" : "waitlist");
+  form.append("o:tag", s.source === "balance-check" || s.source === "burnout-test" ? s.source : "waitlist");
   // Click tracking off for now: the tracking domain email.mail.elegix.net only serves http, so tracked
   // links fail in Chrome. Remove this line once HTTPS tracking is enabled for mail.elegix.net in Mailgun.
   form.append("o:tracking-clicks", "no");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLang } from "./Lang";
 import type { GuideToolName } from "@/lib/guides";
 import { CheckBand } from "@/components/sections/BalanceCheck";
@@ -88,7 +88,8 @@ const TEXT = {
 };
 const useText = () => TEXT[useLang()];
 
-function BurnoutCheck() {
+/** The 12-sign check; `after` adds something under the result that depends on the count (the burnout test page's email form). */
+export function BurnoutCheck({ after }: { after?: (count: number) => ReactNode } = {}) {
   const t = useText();
   const BURNOUT_SIGNS = t.signs;
   const [checked, setChecked] = useState<boolean[]>(() => BURNOUT_SIGNS.map(() => false));
@@ -113,6 +114,7 @@ function BurnoutCheck() {
         ))}
       </ul>
       <p className={styles.score} role="status" aria-live="polite"><b>{t.of12(count)}</b> {band}</p>
+      {after?.(count)}
       <figcaption className={styles.note}>{t.burnoutNote}</figcaption>
     </figure>
   );

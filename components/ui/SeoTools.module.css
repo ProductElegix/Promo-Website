@@ -1,0 +1,17 @@
+/* burnout test: the optional email form under the result */
+.email { display: grid; gap: 8px; width: 100%; padding-top: 8px; border-top: 1px solid var(--line); }
+.emailTitle { font-size: 1.05rem !important; font-weight: 500; color: var(--ink) !important; }
+
+/* year planner: one card per area, the area's colour on the left edge */
+.planner { width: 100%; }
+.areas { display: grid; gap: 10px; width: 100%; }
+.area { background: #fff; border-radius: var(--radius-m); padding: 14px 16px; border-left: 4px solid var(--area); display: grid; gap: 10px; }
+.areaName { font-size: 1rem !important; font-weight: 500; color: var(--ink) !important; }
+.row { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr) 130px; gap: 10px; align-items: end; }
+.field { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); min-width: 0; }
+.field input, .field select { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--line, #d9dcd6); border-radius: 10px; font: inherit; font-size: 0.95rem; color: var(--ink); background: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr 1fr; }
+  .wide { grid-column: 1 / -1; }
+}

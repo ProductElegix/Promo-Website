@@ -3,6 +3,7 @@ import { ui } from "@/lib/ui";
 import { LogoMark } from "@/components/ui/Logo";
 import { NavLink } from "@/components/ui/NavLink";
 import { appLandingsOf } from "@/lib/app-landings";
+import { SEO_PAGE_PATHS, seoPage } from "@/lib/seo-pages";
 import styles from "./Footer.module.css";
 
 /** Black footer: four small caption columns, the logo mark, and a giant wordmark with a faded echo above it. */
@@ -38,6 +39,11 @@ export async function Footer() {
       <nav aria-label={t.elegixFor} className={`${styles.apps} caption`}>
         <h2 className={styles.head}>{t.elegixFor}</h2>
         <ul>{appLandingsOf(lang).map((p) => <li key={p.slug}><NavLink href={`/${p.slug}`}>{p.label}</NavLink></li>)}</ul>
+      </nav>
+
+      <nav aria-label={t.toolsAndCompare} className={`${styles.apps} caption`}>
+        <h2 className={styles.head}>{t.toolsAndCompare}</h2>
+        <ul>{SEO_PAGE_PATHS.map((path) => <li key={path}><NavLink href={path}>{seoPage(lang, path).short}</NavLink></li>)}</ul>
       </nav>
 
       <div className={styles.mark} aria-hidden="true"><LogoMark /></div>

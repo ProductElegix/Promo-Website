@@ -15,11 +15,13 @@ type Props = {
   start?: string;
   placeholder?: string;
   buttonLabel?: string;
+  /** extra fields sent with the signup, e.g. the burnout test result */
+  extra?: Record<string, string | number>;
 };
 
 type Status = { kind: "idle" | "ok" | "err"; text: string };
 
-export function WaitlistForm({ source, variant = "underline", start, placeholder: ownPlaceholder, buttonLabel: ownLabel }: Props) {
+export function WaitlistForm({ source, variant = "underline", start, placeholder: ownPlaceholder, buttonLabel: ownLabel, extra }: Props) {
   const { CONSENT } = useContent();
   const t = useUi();
   const lang = useLang();
@@ -44,7 +46,7 @@ export function WaitlistForm({ source, variant = "underline", start, placeholder
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: value, source, start, lang, company, consent: true, page: window.location.pathname, attribution: readAttribution() }),
+        body: JSON.stringify({ ...extra, email: value, source, start, lang, company, consent: true, page: window.location.pathname, attribution: readAttribution() }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; emailed?: boolean; invited?: boolean };
       if (!res.ok) throw new Error(data.error || t.saveFailed);
