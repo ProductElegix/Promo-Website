@@ -82,7 +82,7 @@ export async function Opening() {
             <p className={styles.cardText}>{OPENING.card.text}</p>
           </div>
           <WaitlistForm source="hero" variant="bar" placeholder={ui(lang).yourEmail} buttonLabel={HERO.cta} />
-          <ul className={`${styles.trust} caption`}>{HERO.trust.map((t) => <li key={t}>{t}</li>)}</ul>
+          <ul className={`${styles.trust} caption`}>{OPENING.trust.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
       </div>
 

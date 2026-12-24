@@ -89,7 +89,7 @@ export const HERO = {
   /** Start of the page's h1 for Google and screen readers (not shown; the eyebrow above says it visually). */
   h1Prefix: "Elegix, the life balance tracker",
   lede: "Elegix tracks your goals, habits and tasks across 6 life areas and shows which part of your life you're neglecting, before it turns into burnout.",
-  cta: "Get early access",
+  cta: "I want to try it",
   trust: ["Free app", "iOS & Android", "No spam"],
   media: { src: "/images/hero.jpg", alt: "A woman sitting on a grassy cliff, looking out over the sea in soft morning light", brief: "Hero photo · person outdoors at golden hour, calm · full-bleed 2400×1600", ratio: "3 / 2" } as MediaSlot,
   card: {
@@ -107,10 +107,12 @@ export const HERO = {
 /** Home opening (black, Duna style): two caption lines under the headline and the facts row next to the form. */
 export const OPENING = {
   // two caption lines at the top of the first screen
-  captions: [["Life balance tracker.", "6 areas, one score."], ["Goals, habits and tasks.", "iOS & Android."]],
+  captions: [["Life balance tracker.", "6 areas. One whole picture."], ["Goals, habits and tasks.", "Your path to change in one place."]],
+  // the three points under the hero form (the app landings keep HERO.trust)
+  trust: ["Small steps. Real change", "iOS & Android", "No spam"],
   // statement under the first screen: the first part bright, the rest muted
   // *word* = lime accent; the lead is bright, the rest muted
-  statement: { label: "What is Elegix", lead: "Elegix tracks your goals, habits and tasks across *6 life areas*", rest: " and shows which part of your life you're *neglecting*, before it turns into *burnout*." },
+  statement: { label: "How will Elegix help you find time to live?", lead: "Elegix helps you keep your goals, habits and important tasks in view across *six life areas*.", rest: " And notice in time where you're *putting yourself off for later*, before it turns into *burnout*." },
   // photo strip under the statement (the middle one is larger), then a short text under the middle photo
   strip: [
     { src: "/images/ready/hobby.jpg", alt: "Hands playing a guitar" },
@@ -120,10 +122,10 @@ export const OPENING = {
     { src: "/images/ready/career.jpg", alt: "A laptop on a desk" },
   ],
   about: {
-    title: "Not another planner. A *mirror* for your whole life.",
-    text: "Most apps reward you for doing more. Elegix shows what doing more is costing you: a 1-minute weekly check-in, one Life Balance score and one small next step for the area that needs you most.",
+    title: "More than a planner. A *view* of your whole life.",
+    text: "Apps push you to get more done. Elegix helps you see what that “more” is costing you. Once a week, a few minutes to rate your life balance, spot the area that's missing attention and pick one small next step for it.",
   },
-  card: { title: "Ready to get started?", text: "Join the early access list." },
+  card: { title: "Ready to get started?", text: "Leave your email to be the first to get access to Elegix." },
 };
 
 /**
@@ -134,9 +136,9 @@ export const OPENING = {
 export const PRODUCT = {
   screen: "Life Area",
   callouts: [
-    { title: "6 areas, one radar", text: "Where your energy went this week, at a glance." },
-    { title: "Week over week", text: "Health up 50%. What grew and what dropped since last week." },
-    { title: "One Life Balance score", text: "5.0 out of 10, up 24%. One number for your whole life." },
+    { title: "Your week, across six areas", text: "One radar shows at once where your energy went and where it ran short." },
+    { title: "Your changes, in numbers", text: "Health +50%. See how your results changed compared with last week." },
+    { title: "Your Life Balance: 5.0 out of 10", text: "+24%. One number that shows how things are overall." },
   ],
 };
 
