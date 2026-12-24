@@ -1,12 +1,50 @@
-.hero { padding-bottom: 0; }
-.heroInner { max-width: 760px; }
-.group + .group { margin-top: clamp(48px, 6vw, 80px); }
-.groupTitle { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 24px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
-.card { height: 100%; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; background: var(--paper); border-radius: var(--radius-l); padding: clamp(20px, 2.4vw, 24px); }
-.photo { border-radius: var(--radius-m); }
-.name { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
-.role { font-size: var(--fs-small); color: var(--muted); margin-top: 2px; }
-.credentials { font-size: var(--fs-small); margin-top: 6px; }
-.bio { font-size: var(--fs-small); line-height: 1.5; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.link { display: inline-block; margin-top: 12px; font-size: var(--fs-small); font-weight: 500; }
+/* hero: dark, centred, with the team's faces stacked under the lede */
+.hero { background: #000; padding: calc(var(--header-h) + clamp(56px, 9vw, 128px)) 0 clamp(64px, 9vw, 120px); text-align: center; border-radius: 0 0 var(--radius-l) var(--radius-l); }
+.heroInner { display: grid; justify-items: center; gap: 24px; max-width: 52rem; margin-inline: auto; }
+.heroInner :global(.lede) { margin-inline: auto; }
+.faces { display: flex; justify-content: center; margin-top: 8px; }
+.faces > * { margin-left: -14px; border: 3px solid #000; border-radius: 50% !important; }
+.faces > *:first-child { margin-left: 0; }
+
+.head { display: grid; justify-items: center; gap: 18px; text-align: center; max-width: 46rem; margin: 0 auto clamp(36px, 5vw, 64px); }
+.head :global(.lede) { margin-inline: auto; }
+
+/* team: tall portraits, like the team on /about */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.card { background: var(--paper); border-radius: var(--radius-l); padding: 14px 14px 22px; display: grid; gap: 16px; align-content: start; transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -32px rgba(20, 26, 23, .5); }
+.photo { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5; border-radius: 16px; font-size: clamp(2.4rem, 5vw, 3.6rem) !important; }
+.body { display: grid; gap: 6px; padding-inline: 8px; }
+.name { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
+.name a { color: inherit; text-decoration: none; }
+.name a:hover { text-decoration: underline; }
+.role { font-size: var(--fs-small); color: var(--muted); }
+.credentials { font-size: var(--fs-small); color: var(--ink-2); }
+.bio { font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
+.links a { color: var(--green); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+.links a:hover { text-decoration: underline; }
+.group + .group { margin-top: clamp(64px, 8vw, 112px); }
+
+/* how we check: three numbered cards */
+.checkSection { padding-top: 0; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.step { background: var(--paper); border-radius: var(--radius-l); padding: clamp(24px, 3vw, 36px); display: grid; gap: 12px; align-content: start; text-align: center; justify-items: center; }
+.step h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.02em; }
+.step p { color: var(--ink-2); font-size: 0.95rem; line-height: 1.5; max-width: 22rem; }
+.stepNum { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--green); font-weight: 500; }
+.more { text-align: center; margin-top: clamp(28px, 4vw, 44px); }
+
+/* call for psychologists */
+.join { background: #000; color: var(--paper); border-radius: var(--radius-l); margin-inline: 8px; padding: clamp(56px, 8vw, 104px) clamp(24px, 5vw, 64px); display: grid; justify-items: center; gap: 22px; text-align: center; }
+.join :global(.lede) { margin-inline: auto; max-width: 38rem; }
+
+@media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } .join { margin-inline: 6px; border-radius: 16px; } }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+  .card { grid-template-columns: 104px 1fr; align-items: start; gap: 14px; padding: 12px; }
+  .photo { aspect-ratio: 1; border-radius: 14px; font-size: 1.8rem !important; }
+  .body { padding-inline: 0; }
+  .bio { -webkit-line-clamp: 3; }
+}
