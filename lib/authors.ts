@@ -51,7 +51,7 @@ function build(lang: Lang): AuthorPage[] {
       ? [...GUIDES, ...AREA_GUIDES].map((g) => ({ href: guideHref(g), title: g.title, text: g.description, label: cardMeta(g, lang), areas: areasOf(g), media: g.media, date: g.updated }))
       : [];
     const posts = postsOf(lang).POSTS.filter((p) => teamMember(lang, p.person)?.name === a.name)
-      .map((p) => ({ href: postHref(p), title: p.title, text: p.description, label: `${t.blog} · ${t.minRead(p.minutes)}`, date: p.updated }));
+      .map((p) => ({ href: postHref(p), title: p.title, text: p.description, label: `${t.blog} · ${t.minRead(p.minutes)}`, media: p.media, date: p.updated }));
     return { ...a, slug: slugOf(a.name), story: stories[0]?.href, writes: [...stories, ...posts, ...guides].sort((x, y) => y.date.localeCompare(x.date)) };
   });
 }
