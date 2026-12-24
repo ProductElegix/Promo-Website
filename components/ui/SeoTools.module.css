@@ -55,3 +55,18 @@
 .result .band, .result .bars li { color: rgba(255, 255, 255, .78); }
 .result .barTop.barTop { color: #fff; }
 .result .resultTitle, .result .total { color: rgba(255, 255, 255, .6); }
+
+/* burnout test, polished: a sticky progress meter, groups as white cards with a number */
+.test.test { gap: 18px; padding: clamp(20px, 3vw, 40px); }
+.head { position: sticky; top: calc(var(--header-h) + 8px); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 16px; border-radius: var(--radius-m); background: rgba(242, 242, 240, .92); backdrop-filter: blur(8px); border: 1px solid var(--line); }
+.meter { display: flex; align-items: center; gap: 12px; }
+.meterBar { width: 140px; height: 6px; border-radius: 3px; background: var(--cream-2); overflow: hidden; }
+.meterBar > span { display: block; height: 100%; background: var(--green); transition: width .3s var(--ease); }
+.meterText { font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
+.group.group { padding: 6px clamp(16px, 2vw, 24px) 10px; border-radius: var(--radius-m); background: #fff; margin: 0; }
+.group .item:first-of-type { border-top: 0; }
+.groupName.groupName { display: flex; align-items: center; gap: 10px; float: left; width: 100%; padding: 14px 0 6px; margin: 0; color: var(--ink); }
+.groupNum { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--black); color: var(--lime); font-size: 11px; letter-spacing: 0; }
+.group .dot > span[aria-hidden] { background: var(--paper); border-color: transparent; }
+.group .dot input:checked + span { background: var(--ink); color: var(--lime); }
+@media (max-width: 760px) { .head { position: static; } .meterBar { width: 90px; } }

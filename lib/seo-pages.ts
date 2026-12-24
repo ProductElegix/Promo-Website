@@ -42,6 +42,8 @@ export type SeoPage = {
   lede: string;
   /** blocks right under the lede, before the first heading (usually the tool) */
   top: SeoBlock[];
+  /** tool pages: three short facts shown as chips under the lede */
+  facts?: [string, string, string];
   sections: { h2: string; blocks: SeoBlock[] }[];
   faq: { q: string; a: string }[];
   /** pages and sites the facts come from */
@@ -74,6 +76,7 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
     label: "Free tool",
     h1: "Wheel of Life calculator",
     lede: "Rate 6 areas of your life from 1 to 10 and see your wheel, your Life Balance score and your weakest area in about 2 minutes. Your result shows on screen. Leave your email only if you want the result and a first step sent to you.",
+    facts: ["6 areas of life", "2 minutes", "Printable template"],
     top: [{ tool: "wheel-calculator" }],
     sections: [
       {
@@ -137,6 +140,7 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
     label: "Free tool",
     h1: "Burnout test: 12 questions, one score",
     lede: "Rate how often each statement has been true for you over the last month, from 1 (never) to 5 (always). You'll see your score out of 60 and which part of life gives the strongest signals. It's a self-check for reflection, not a diagnosis.",
+    facts: ["12 questions", "2 minutes", "No sign-up"],
     top: [{ tool: "burnout-test" }],
     sections: [
       {
@@ -199,6 +203,7 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
     label: "Free tool",
     h1: "Plan 2027 by area of life",
     lede: "A year plan that isn't only about work. For each of the 6 areas, rate how 2026 went, choose one goal and one small habit for 2027, then print your plan on one page. It saves in your browser as you type.",
+    facts: ["6 areas of life", "One goal and one habit each", "One-page PDF"],
     top: [{ tool: "year-planner" }],
     sections: [
       {

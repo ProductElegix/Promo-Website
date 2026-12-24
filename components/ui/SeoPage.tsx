@@ -30,8 +30,35 @@ export function seoPageMetadata(path: SeoPagePath) {
   };
 }
 
-function Piece({ b }: { b: SeoBlock }) {
+function Piece({ b, wide = false, tones = false }: { b: SeoBlock; wide?: boolean; tones?: boolean }) {
   if ("tool" in b) return <div data-tool={b.tool}><SeoTool name={b.tool} /></div>;
+  if (wide && "table" in b && b.table.head.length === 3) {
+    const [, h2, h3] = b.table.head;
+    return (
+      <div className={styles.bands}>
+        {b.table.rows.map((row, i) => (
+          <div key={row[0]} className={`${styles.bandCard} ${tones ? styles[`tone${i}`] : ""}`}>
+            <p className={styles.bandRange}><Inline text={row[0]} /></p>
+            <p className={styles.bandWhat}><span className="visually-hidden">{h2}: </span><Inline text={row[1]} /></p>
+            <p className={styles.bandNext}><span className={styles.bandLabel}>{h3}</span><Inline text={row[2]} /></p>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (wide && "steps" in b) {
+    return (
+      <ol className={styles.stepGrid}>
+        {b.steps.map((st, i) => (
+          <li key={st.title} className={styles.stepCard}>
+            <span className={styles.stepNum}>{String(i + 1).padStart(2, "0")}</span>
+            <p className={styles.stepTitle}>{st.title}</p>
+            <p className={styles.stepText}><Inline text={st.text} /></p>
+          </li>
+        ))}
+      </ol>
+    );
+  }
   if ("table" in b) {
     return (
       <figure className={styles.tableWrap}>
@@ -122,6 +149,7 @@ export async function SeoPage({ path }: { path: SeoPagePath }) {
   const p = seoPage(lang, path);
   const kind = SEO_PAGE_KIND[path];
   const cmp = path.startsWith("/compare/") ? compareLayout(p) : null;
+  const tool = kind === "tools";
   const url = `${SITE_URL}${langMeta(lang, path).url}`;
   const parents = kind === "tools"
     ? [{ name: u.guides, path: langMeta(lang, "/guides").url }, { name: u.tools, path: langMeta(lang, "/tools").url }]
@@ -139,7 +167,7 @@ export async function SeoPage({ path }: { path: SeoPagePath }) {
         mainEntity: p.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
       }} />
       <article className={`section ${a.article}`} aria-labelledby="article-title">
-        <header className={`container ${a.head} ${cmp ? styles.wide : ""}`}>
+        <header className={`container ${a.head} ${cmp || tool ? styles.wide : ""}`}>
           <nav aria-label={u.breadcrumb} className={a.crumbs}>
             <Link href="/">Elegix</Link>
             {kind === "tools" && <><span aria-hidden="true">/</span><Link href="/guides">{u.guides}</Link><span aria-hidden="true">/</span><Link href="/tools">{u.tools}</Link></>}
@@ -147,8 +175,28 @@ export async function SeoPage({ path }: { path: SeoPagePath }) {
           <span className="label">{p.label}</span>
           <h1 id="article-title" className={`display ${a.title}`}>{p.h1}</h1>
           <p className={a.lede}><Inline text={p.lede} /></p>
+          {p.facts && <ul className={styles.facts}>{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>}
           <p className={a.meta}>{t.updated} <time dateTime={SEO_PAGE_UPDATED}>{t.date(SEO_PAGE_UPDATED)}</time></p>
         </header>
+        {tool && (
+          <>
+            <div className={`container ${styles.wide} ${styles.toolTop}`}>{p.top.map((b, i) => <Piece key={i} b={b} />)}</div>
+            <div className={`container ${styles.wide} ${styles.toolBody}`}>
+              {p.sections.map((s) => (
+                <section key={s.h2} className={styles.toolRow}>
+                  <h2 className={styles.sectionTitle}>{s.h2}</h2>
+                  <div className={`${a.body} ${styles.toolCol}`}>{s.blocks.map((b, i) => <Piece key={i} b={b} wide tones={path === "/tools/burnout-test"} />)}</div>
+                </section>
+              ))}
+              {p.sources && p.sources.length > 0 && (
+                <section className={styles.toolRow}>
+                  <h2 className={styles.sectionTitle}>{t.sources}</h2>
+                  <ul className={`${a.list} ${styles.toolCol} ${a.body}`}>{p.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+                </section>
+              )}
+            </div>
+          </>
+        )}
         {cmp && (
           <div className={`container ${styles.wide}`}>
             <div className={styles.banner} aria-hidden="true">
@@ -181,7 +229,7 @@ export async function SeoPage({ path }: { path: SeoPagePath }) {
             </div>
           </>
         )}
-        <div className={`container ${a.head} ${styles.wrap} ${cmp ? styles.wide : ""}`}>
+        {!tool && <div className={`container ${a.head} ${styles.wrap} ${cmp ? styles.wide : ""}`}>
           <div className={a.body}>
             {!cmp && p.top.length > 0 && <div className={a.intro}>{p.top.map((b, i) => <Piece key={i} b={b} />)}</div>}
             {(cmp ? cmp.rest : p.sections).map((s) => (
@@ -197,7 +245,7 @@ export async function SeoPage({ path }: { path: SeoPagePath }) {
               </section>
             )}
           </div>
-        </div>
+        </div>}
       </article>
       <Faq items={p.faq} />
       <Join source={`seo-${path.split("/").pop()}`} />

@@ -62,3 +62,34 @@
 .tileMark { width: 54%; height: auto; color: var(--lime); }
 .vs { font-size: clamp(14px, 1.4vw, 20px); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
 @media (max-width: 860px) { .banner { aspect-ratio: 4 / 3; min-height: 0; } }
+
+/* tool pages: facts chips, the tool at full width, then sections as rows (title left, text right) */
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts li { padding: 8px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: var(--fs-small); color: var(--ink); }
+.facts li:first-child { background: var(--black); border-color: var(--black); color: var(--lime); }
+.toolTop { margin-top: clamp(32px, 4vw, 56px); }
+.toolBody { display: grid; margin-top: clamp(48px, 6vw, 96px); }
+.toolRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(20px, 4vw, 64px); padding-block: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--line); }
+.toolRow > .sectionTitle { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; }
+.toolCol.toolCol { gap: 18px; }
+.bands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bandCard { display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--radius-m); background: var(--paper); border: 1px solid var(--line); }
+.bandCard p { margin: 0; }
+.bandRange.bandRange { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); }
+.bandWhat.bandWhat { font-size: 1rem; line-height: 1.45; color: var(--ink); font-weight: 500; }
+.bandNext.bandNext { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
+.bandLabel { display: block; margin-bottom: 4px; font-size: var(--fs-xs); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tone0 { background: var(--mint); border-color: transparent; }
+.tone1 { background: #fff4b8; border-color: transparent; }
+.tone2 { background: #ffd9d0; border-color: transparent; }
+.stepGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.stepCard { display: grid; align-content: start; gap: 8px; padding: 22px; border-radius: var(--radius-m); background: var(--paper); }
+.stepCard p { margin: 0; }
+.stepNum { font-size: var(--fs-xs); font-weight: 500; letter-spacing: .08em; color: var(--green); }
+.stepTitle.stepTitle { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.stepText.stepText { font-size: 1rem; line-height: 1.6; }
+@media (max-width: 860px) {
+  .toolRow { grid-template-columns: 1fr; }
+  .toolRow > .sectionTitle { position: static; }
+  .bands, .stepGrid { grid-template-columns: 1fr; }
+}

@@ -135,10 +135,16 @@ function BurnoutTest() {
     <figure className={`${g.tool} ${styles.test}`} aria-labelledby="burnout-test-title">
       <p id="burnout-test-title" className={g.title}>{t.title}</p>
       <p className={g.hint}>{t.hint}</p>
-      <ol className={styles.legend} aria-hidden="true">{t.options.map((o, i) => <li key={o}><b>{i + 1}</b> {o}</li>)}</ol>
+      <div className={styles.head}>
+        <ol className={styles.legend} aria-hidden="true">{t.options.map((o, i) => <li key={o}><b>{i + 1}</b> {o}</li>)}</ol>
+        <div className={styles.meter}>
+          <span className={styles.meterBar}><span style={{ width: `${(done / 12) * 100}%` }} /></span>
+          <span className={styles.meterText} role="status" aria-live="polite">{t.answered(done)}</span>
+        </div>
+      </div>
       {GROUPS.map((group, gi) => (
         <fieldset key={group} className={styles.group}>
-          <legend className={styles.groupName}>{t.groups[group].name}</legend>
+          <legend className={styles.groupName}><span className={styles.groupNum}>{String(gi + 1).padStart(2, "0")}</span>{t.groups[group].name}</legend>
           {t.groups[group].items.map((item, k) => {
             const i = gi * 4 + k;
             return (
@@ -158,7 +164,6 @@ function BurnoutTest() {
           })}
         </fieldset>
       ))}
-      {!complete && <p className={styles.progress} role="status" aria-live="polite">{t.answered(done)}</p>}
       {complete && (
         <div className={styles.result} role="status" aria-live="polite">
           <p className={styles.resultTitle}>{t.resultTitle}</p>
