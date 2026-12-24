@@ -238,12 +238,6 @@ export async function SeoPage({ path }: { path: SeoPagePath }) {
                 {s.blocks.map((b, i) => <Piece key={i} b={b} />)}
               </section>
             ))}
-            {p.sources && p.sources.length > 0 && (
-              <section className={styles.sources}>
-                <h2>{t.sources}</h2>
-                <ul className={a.list}>{p.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
-              </section>
-            )}
           </div>
         </div>}
       </article>
