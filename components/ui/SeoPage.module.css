@@ -53,7 +53,7 @@
 }
 
 /* comparison banner: a wide dark card in the brand style (a giant faded logo mark, a soft green glow), with our mark and
-   the other product's initial as two tiles in the middle; their initial, not their trademarked logo */
+   the other product's mark as two tiles in the middle */
 .banner { position: relative; overflow: hidden; display: grid; place-items: center; aspect-ratio: 21 / 8; min-height: 260px; margin-top: clamp(32px, 4vw, 56px); border-radius: var(--radius-l); background: radial-gradient(60% 90% at 50% 110%, rgba(0, 154, 68, .55), transparent 70%), radial-gradient(40% 60% at 85% 0%, rgba(213, 244, 94, .18), transparent 70%), #000; }
 .bannerArt { position: absolute; width: 78%; max-width: 980px; height: auto; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); color: rgba(255, 255, 255, .06); }
 .versus { position: relative; display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); }
@@ -93,3 +93,8 @@
   .toolRow > .sectionTitle { position: static; }
   .bands, .stepGrid { grid-template-columns: 1fr; }
 }
+
+/* the other product's mark: inside the small chip (on a white square) and in the banner tile */
+.initial:has(svg) { background: #fff; }
+.initialMark { width: 16px; height: 16px; display: block; }
+.tileBrand { width: 52%; height: auto; display: block; }

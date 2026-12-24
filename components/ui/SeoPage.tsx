@@ -99,8 +99,23 @@ function compareLayout(p: SeoPageData) {
   return { table, answer, verdict, themBetter, usBetter, rest };
 }
 
+/**
+ * Other products' marks, from Simple Icons (CC0, simpleicons.org), shown only to name the product being compared.
+ * The trademarks stay their owners'. A product without one here gets its initial.
+ */
+const BRANDS: Record<string, { path: string; color: string }> = {
+  Notion: { color: "#000000", path: "M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z" },
+  Todoist: { color: "#E44332", path: "M21 0H3C1.35 0 0 1.35 0 3v3.858s3.854 2.24 4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.608 8.136-4.675.279-.161.58-.107.748-.01.164.097.606.348.84.48.232.134.221.502.013.622l-9.712 5.59c-.346.2-.69.204-1.048.002C3.478 10.907.998 9.463 0 8.882v2.02l4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.609 8.136-4.676.279-.16.58-.106.748-.008.164.096.606.347.84.48.232.133.221.5.013.62-.208.121-9.288 5.346-9.712 5.59-.346.2-.69.205-1.048.002C3.478 14.951.998 13.506 0 12.926v2.02l4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.609 8.136-4.676.279-.16.58-.106.748-.009.164.097.606.348.84.48.232.133.221.502.013.622l-9.712 5.59c-.346.199-.69.204-1.048.001C3.478 18.994.998 17.55 0 16.97V21c0 1.65 1.35 3 3 3h18c1.65 0 3-1.35 3-3V3c0-1.65-1.35-3-3-3z" },
+};
+
+function BrandMark({ name, className }: { name: string; className?: string }) {
+  const b = BRANDS[name];
+  if (!b) return <span className={className} aria-hidden="true">{name[0]}</span>;
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true" style={{ color: b.color }}><path fill="currentColor" d={b.path} /></svg>;
+}
+
 function Name({ name, us }: { name: string; us: boolean }) {
-  return <span className={`${styles.name} ${us ? styles.nameUs : ""}`}>{us ? <LogoMark className={styles.mark} /> : <span className={styles.initial} aria-hidden="true">{name[0]}</span>}{name}</span>;
+  return <span className={`${styles.name} ${us ? styles.nameUs : ""}`}>{us ? <LogoMark className={styles.mark} /> : <span className={styles.initial}><BrandMark name={name} className={styles.initialMark} /></span>}{name}</span>;
 }
 
 function CompareBand({ table }: { table: Table }) {
@@ -204,7 +219,7 @@ export async function SeoPage({ path }: { path: SeoPagePath }) {
               <div className={styles.versus}>
                 <span className={`${styles.tile} ${styles.tileUs}`}><LogoMark className={styles.tileMark} /></span>
                 <span className={styles.vs}>vs</span>
-                <span className={styles.tile}>{cmp.table.head[1][0]}</span>
+                <span className={styles.tile}><BrandMark name={cmp.table.head[1]} className={styles.tileBrand} /></span>
               </div>
             </div>
           </div>
