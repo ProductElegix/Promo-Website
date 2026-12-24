@@ -52,15 +52,15 @@
 
 .tight.tight { padding-top: 0; }
 
-/* 5 · the week as a timeline */
+/* 5 · the week as a timeline: the line runs through the middle of each moment, the text centred under its dot */
 .timeline { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 48px); }
-.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 1px; background: var(--line); }
-.timeline li { position: relative; display: grid; gap: 10px; align-content: start; padding-top: 40px; }
-.node { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--ink); }
+.timeline::before { content: ""; position: absolute; left: calc(100% / 6); right: calc(100% / 6); top: 9px; height: 1px; background: var(--line); }
+.timeline li { position: relative; display: grid; gap: 10px; align-content: start; justify-items: center; text-align: center; padding-top: 40px; }
+.node { position: absolute; top: 0; left: 50%; translate: -50% 0; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--ink); }
 .node::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
 .when { color: var(--muted); }
 .timeline h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
-.timeline p { color: var(--ink-2); line-height: 1.5; max-width: 26rem; }
+.timeline p { color: var(--ink-2); line-height: 1.5; max-width: 26rem; text-wrap: balance; }
 
 /* 7 · tester quote */
 .quote.quote { display: grid; justify-items: center; gap: 22px; text-align: center; max-width: 64rem; }
@@ -84,22 +84,26 @@
 
 @media (max-width: 860px) {
   .cards, .read, .timeline { grid-template-columns: 1fr; }
-  .timeline::before { left: 9px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
-  .timeline li { padding: 0 0 0 40px; }
+  .timeline { gap: 48px; }
+  .timeline::before { display: none; }
+  .timeline li { padding-top: 36px; }
   .cards li { min-height: 0; }
   .cards h3 { margin-top: 8px; }
 }
 
-/* explainer and tips: heading on the left, text on the right (like the FAQ) */
+/* explainer: centred head, then the text in one narrow centred column under it */
 .explainerSection.explainerSection { padding-bottom: 0; }
-.explainer.explainer { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
-.explainerHead { display: grid; gap: 18px; justify-items: start; position: sticky; top: calc(var(--header-h) + 40px); }
-.explainerTitle { font-size: var(--fs-h3-l); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; }
-.explainerBody { display: grid; gap: 20px; }
+.explainer.explainer { display: grid; justify-items: center; gap: clamp(32px, 4vw, 56px); }
+.explainerHead { display: grid; gap: 18px; justify-items: center; text-align: center; max-width: 52rem; }
+.explainerTitle { font-size: var(--fs-h3-l); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; text-wrap: balance; }
+.explainerBody { display: grid; gap: 20px; max-width: 52rem; text-align: center; }
 .explainerBody p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-2); }
-.explainerBody p.explainerLead { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.18; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; }
+.explainerBody p.explainerLead { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.18; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; text-wrap: balance; }
 .explainerLead [data-word] { display: inline-block; }
-.tipsPhoto { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 52vh; margin-top: 12px; border-radius: var(--radius-l); overflow: hidden; }
+/* tips: centred head across the page, then the photo and the numbered list side by side */
+.tipsGrid.tipsGrid { grid-template-columns: 1fr 1.3fr; justify-items: stretch; align-items: start; column-gap: clamp(32px, 5vw, 72px); max-width: 76rem; }
+.tipsGrid > .explainerHead { grid-column: 1 / -1; justify-self: center; margin-bottom: clamp(8px, 2vw, 24px); }
+.tipsPhoto { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; border-radius: var(--radius-l); overflow: hidden; position: sticky; top: calc(var(--header-h) + 40px); }
 
 /* example situations: paper cards with a small caption */
 .scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -117,16 +121,15 @@
 .tips a { color: var(--green); text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
-  .explainer.explainer { grid-template-columns: 1fr; }
-  .explainerHead { position: static; }
-  .tipsPhoto { aspect-ratio: 16 / 10; }
+  .tipsGrid.tipsGrid { grid-template-columns: 1fr; }
+  .tipsPhoto { position: relative; top: auto; aspect-ratio: 16 / 10; }
   .scenarios { grid-template-columns: 1fr; }
 }
 
 /* big photo break: edge to edge, a dark gradient under one line of text */
-.photoBreak { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(460px, 78vh, 820px); margin-top: calc(var(--section-y) / 2); color: #fff; background: #000; }
+.photoBreak { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; text-align: center; min-height: clamp(460px, 78vh, 820px); margin-top: calc(var(--section-y) / 2); color: #fff; background: #000; }
 .photoBreakImg { position: absolute; inset: -8% 0; z-index: -2; will-change: transform; }
 .photoBreakImg img { object-fit: cover; }
 .photoBreak::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .65) 100%); }
-.photoBreakLine { max-width: 20ch; padding: var(--gutter); padding-bottom: clamp(36px, 5vw, 80px); }
+.photoBreakLine { max-width: 20ch; text-wrap: balance; padding: var(--gutter); padding-bottom: clamp(36px, 5vw, 80px); }
 .photoBreakLine em { font-style: normal; color: var(--lime); }

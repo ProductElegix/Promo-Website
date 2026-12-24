@@ -198,7 +198,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
       {/* 3 · who it's for: 6 numbered cards like the home page principles, the last one dark */}
       <section className="section" aria-labelledby="for-you-title">
         <div className="container">
-          <div className="section-head" data-reveal>
+          <div className="section-head centered" data-reveal>
             <span className="label">{t.forYouLabel}</span>
             <h2 id="for-you-title" className="display h2"><Rich text={t.forYou} /></h2>
           </div>
@@ -231,7 +231,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
       {/* 4 · how it works: the home page's tall cards with the app, this page's own steps */}
       <section className={`section ${styles.tight}`} aria-labelledby="how-title">
         <div className="container">
-          <div className="section-head" data-reveal>
+          <div className="section-head centered" data-reveal>
             <span className="label">{t.howLabel}</span>
             <h2 id="how-title" className="display h2"><Rich text={t.how} /></h2>
           </div>
@@ -260,7 +260,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
       {/* 4b · three situations */}
       <section className={`section ${styles.tight}`} aria-labelledby="scenarios-title">
         <div className="container">
-          <div className="section-head" data-reveal>
+          <div className="section-head centered" data-reveal>
             <span className="label">{t.scenariosLabel}</span>
             <h2 id="scenarios-title" className="display h2"><Rich text={t.scenarios} /></h2>
           </div>
@@ -281,7 +281,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
       {/* 5 · a week: three moments on one line */}
       <section className={`section ${styles.tight}`} aria-labelledby="week-title">
         <div className="container">
-          <div className="section-head" data-reveal>
+          <div className="section-head centered" data-reveal>
             <span className="label">{t.weekLabel}</span>
             <h2 id="week-title" className="display h2"><Rich text={t.week} /></h2>
           </div>
@@ -305,13 +305,13 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
 
       {/* 5b · five tips */}
       <section className="section" aria-labelledby="tips-title">
-        <div className={`container ${styles.explainer}`}>
+        <div className={`container ${styles.explainer} ${styles.tipsGrid}`}>
           <div className={styles.explainerHead} data-reveal>
             <span className="label">{t.tipsLabel}</span>
             <h2 id="tips-title" className={styles.explainerTitle}>{x.tips.h2}</h2>
-            <div className={styles.tipsPhoto}>
-              <Image src={breaks.tips.src} alt={breaks.tips.alt[lang]} fill sizes="(max-width: 860px) 100vw, 35vw" />
-            </div>
+          </div>
+          <div className={styles.tipsPhoto}>
+            <Image src={breaks.tips.src} alt={breaks.tips.alt[lang]} fill sizes="(max-width: 860px) 100vw, 35vw" />
           </div>
           <ol className={styles.tips}>
             {x.tips.items.map((tip, i) => (
@@ -344,7 +344,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
       {/* 8 · read next */}
       <section className={`section ${styles.tight}`} aria-labelledby="read-title">
         <div className="container">
-          <div className="section-head" data-reveal>
+          <div className="section-head centered" data-reveal>
             <span className="label">{t.readLabel}</span>
             <h2 id="read-title" className="display h2"><Rich text={t.read} /></h2>
           </div>
