@@ -52,6 +52,7 @@ export function GET() {
     ...POSTS.map((p) => line(postHref(p), p.title, p.description)),
     "",
     "## Authors",
+    line("/authors", "Authors and experts", "The Elegix team, the psychologists and experts who review the guides, and people who shared a story"),
     ...AUTHORS.map((a) => line(`/authors/${a.slug}`, a.name, a.role)),
     "",
     "## Guides",

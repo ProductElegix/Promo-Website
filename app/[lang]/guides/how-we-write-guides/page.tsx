@@ -24,7 +24,7 @@ function page(lang: Lang): Page {
     lede: "Гайди на цьому сайті мають бути корисними, чесними й легкими для перевірки. Ось як ми їх пишемо.",
     back: "До всіх гайдів",
     sections: [
-      { h2: "Хто пише гайди", body: <p>Кожен гайд пише {founder}, засновник Elegix. {TRUST.founder.experience} Під заголовком кожного гайду вказано, хто його написав і коли його востаннє оновили.</p> },
+      { h2: "Хто пише гайди", body: <p>Кожен гайд пише {founder}, засновник Elegix. {TRUST.founder.experience} Під заголовком кожного гайду вказано, хто його написав і коли його востаннє оновили. Усі, хто пише та перевіряє матеріали, зібрані на сторінці <Link href="/authors">«Автори та експерти»</Link>.</p> },
       { h2: "Про що ми пишемо", body: <p>Ми пишемо про питання, які виникають, коли одна частина життя починає витісняти інші: вигорання, баланс роботи й життя, цілі, пріоритети та 6 сфер життя (здоров’я, стосунки, духовність, відпочинок, особистий розвиток, фінанси й кар’єра). Після кожного гайду в тебе має лишитися одна річ, яку можна зробити вже цього тижня.</p> },
       {
         h2: "Як ми працюємо з джерелами",
@@ -40,7 +40,7 @@ function page(lang: Lang): Page {
           </>
         ),
       },
-      { h2: "Експертна перевірка", body: <p>Найбільше зовнішня перевірка потрібна гайдам про здоров’я: вигорання, сон і стрес. Коли гайд перевірив кваліфікований експерт, його ім’я та кваліфікація з’являються під заголовком у рядку «Перевірено», разом із датою перевірки. Ми показуємо лише того експерта, який справді прочитав і схвалив саме цей гайд.</p> },
+      { h2: "Експертна перевірка", body: <p>Найбільше зовнішня перевірка потрібна гайдам про здоров’я: вигорання, сон і стрес. Коли гайд перевірив кваліфікований експерт, його ім’я та кваліфікація з’являються під заголовком у рядку «Перевірено», разом із датою перевірки. Ми показуємо лише того експерта, який справді прочитав і схвалив саме цей гайд. Кожен експерт має сторінку з освітою, кваліфікацією та списком гайдів, які він перевірив.</p> },
       { h2: "Не медична порада", body: <p>Гайди — це загальна інформація, яка допомагає помітити дисбаланс і повернути рівновагу. Це не медична, психологічна чи фінансова порада. Якщо ти більшість днів почуваєшся виснаженим, понад два тижні маєш пригнічений настрій або відчуваєш небезпеку, звернися до лікаря чи ліцензованого терапевта.</p> },
       { h2: "Оновлення та виправлення", body: <p>Ми оновлюємо гайд, коли змінюються його поради чи джерела, а дата «Оновлено» показує останню справжню зміну, а не косметичну. Якщо помітиш помилку чи застаріле джерело, напиши на {mail}, і ми перевіримо та виправимо.</p> },
       { h2: "Про Elegix у гайдах", body: <p>Elegix — наш власний застосунок, і гайди про це прямо кажуть: більшість закінчується короткою приміткою про те, як застосунок допомагає з темою. Ми не беремо гроші за згадки інших продуктів, і в гайдах немає партнерських посилань.</p> },
@@ -53,7 +53,7 @@ function page(lang: Lang): Page {
     lede: "The guides on this site are meant to be useful, honest and easy to check. Here is how we write them.",
     back: "Back to all guides",
     sections: [
-      { h2: "Who writes the guides", body: <p>Every guide is written by {founder}, founder of Elegix. {TRUST.founder.experience} The byline on each guide says who wrote it and when it was last updated.</p> },
+      { h2: "Who writes the guides", body: <p>Every guide is written by {founder}, founder of Elegix. {TRUST.founder.experience} The byline on each guide says who wrote it and when it was last updated. Everyone who writes or checks our pieces is on the <Link href="/authors">Authors and experts</Link> page.</p> },
       { h2: "What we write about", body: <p>We write about the questions people ask when one part of life starts taking over the others: burnout, work-life balance, goals, priorities and the 6 areas of life (health, relationships, spirituality, leisure, personal growth, and finance and career). Each guide should leave you with one thing you can do this week.</p> },
       {
         h2: "How we use sources",
@@ -69,7 +69,7 @@ function page(lang: Lang): Page {
           </>
         ),
       },
-      { h2: "Expert review", body: <p>Guides that touch on health, such as burnout, sleep and stress, are the ones where an outside check matters most. When a qualified expert has reviewed a guide, their name and credentials appear under its title as &ldquo;Reviewed by&rdquo;, with the date of the review. We only show a reviewer who has actually read and approved that guide.</p> },
+      { h2: "Expert review", body: <p>Guides that touch on health, such as burnout, sleep and stress, are the ones where an outside check matters most. When a qualified expert has reviewed a guide, their name and credentials appear under its title as &ldquo;Reviewed by&rdquo;, with the date of the review. We only show a reviewer who has actually read and approved that guide. Each expert has a page with their training, credentials and the guides they reviewed.</p> },
       { h2: "Not medical advice", body: <p>The guides are general information to help you notice and rebalance your life. They are not medical, psychological or financial advice. If you feel exhausted most days, low for more than two weeks, or unsafe, please talk to a doctor or a licensed therapist.</p> },
       { h2: "Updates and corrections", body: <p>We update a guide when its advice or its sources change, and the &ldquo;Updated&rdquo; date shows the last real change, not a cosmetic one. If you spot a mistake or an outdated source, email {mail} and we will check it and fix it.</p> },
       { h2: "About Elegix in the guides", body: <p>Elegix is our own app, and the guides say so: most end with a short note on how the app helps with the topic. We don&apos;t take payment for mentioning other products, and the guides have no affiliate links.</p> },

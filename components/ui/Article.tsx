@@ -12,7 +12,7 @@ import { getLang } from "@/lib/lang";
 import { langMeta } from "@/lib/meta";
 import { ui } from "@/lib/ui";
 import type { Lang } from "@/lib/i18n";
-import { authorHref } from "@/lib/authors";
+import { authorHref, expertHref } from "@/lib/authors";
 import { OG_IMAGE, SITE_URL, founderPerson } from "@/lib/site";
 import { Breadcrumbs, JsonLd } from "./JsonLd";
 import { Inline, plainText } from "./Inline";
@@ -195,7 +195,7 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
           "@type": "WebPage",
           url,
           lastReviewed: g.updated,
-          reviewedBy: { "@type": "Person", name: g.reviewer.name, description: g.reviewer.credentials, ...(g.reviewer.url ? { sameAs: [g.reviewer.url] } : {}) },
+          reviewedBy: { "@type": "Person", name: g.reviewer.name, description: g.reviewer.credentials, ...(expertHref(g.reviewer.name, lang) ? { url: `${SITE_URL}${langMeta(lang, expertHref(g.reviewer.name, lang)!).url}` } : {}), ...(g.reviewer.url ? { sameAs: [g.reviewer.url] } : {}) },
         }} />
       )}
       {quotes.length > 0 && (
@@ -236,7 +236,7 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
           </p>
           {(g.reviewer || (promote && sources.length > 0)) && (
             <p className={styles.trust}>
-              {g.reviewer && <span>{t.reviewedBy} {g.reviewer.url ? <a href={g.reviewer.url} target="_blank" rel="noopener">{g.reviewer.name}</a> : g.reviewer.name}, {g.reviewer.credentials}</span>}
+              {g.reviewer && <span>{t.reviewedBy} {expertHref(g.reviewer.name, lang) ? <Link href={expertHref(g.reviewer.name, lang)!}>{g.reviewer.name}</Link> : g.reviewer.url ? <a href={g.reviewer.url} target="_blank" rel="noopener">{g.reviewer.name}</a> : g.reviewer.name}, {g.reviewer.credentials}</span>}
               {promote && sources.length > 0 && <a href="#sources">{t.nSources(sources.length)}</a>}
               {promote && <Link href={EDITORIAL_PATH}>{t.howWeWrite}</Link>}
             </p>

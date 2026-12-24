@@ -192,3 +192,4 @@ ul.principles { grid-template-columns: repeat(4, 1fr); }
   .factA { transform: translateX(28%); top: 10%; }
   .factB { transform: translateX(-28%); bottom: 8%; }
 }
+.teamMore { margin-top: clamp(32px, 4vw, 48px); text-align: center; }
