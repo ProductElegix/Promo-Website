@@ -139,7 +139,7 @@ const BASE_GUIDES: Guide[] = [
             { title: "Shade the slices", text: "Colour each slice from the centre out to its score, then look at the shape." },
             { title: "Write one sentence for each low score", text: "For every area under 6, finish the sentence “It's low because…”. A number on its own doesn't tell you what to do. The sentence often does." },
           ] },
-          { p: "If you'd rather not draw, there is an online [Wheel of Life calculator](/tools#wheel-calculator) and a [printable template](/tools#wheel-template) on our Tools page. Nothing you enter there leaves your browser." },
+          { p: "If you'd rather not draw, there is a free online [Wheel of Life calculator with a printable template](/tools/wheel-of-life-calculator). You don't need an account." },
         ],
       },
       {
@@ -227,7 +227,7 @@ const BASE_GUIDES: Guide[] = [
             "**You're short with the people closest to you.** Your patience is gone by the time you get home.",
             "**You numb instead of rest.** Scrolling, snacks, another episode: things that pass the time but don't refill you.",
           ] },
-          { p: "Most of these don't show up in your work results at first, which is exactly why people who are good at their jobs miss them. If you want to count them, there's a short private [burnout self-check](/tools#burnout-check) on our Tools page. Doing it again in two weeks tells you more than doing it once: the direction matters more than the number." },
+          { p: "Most of these don't show up in your work results at first, which is exactly why people who are good at their jobs miss them. If you want to count them, there's a short private [burnout self-check](/tools/burnout-test) on our Tools page. Doing it again in two weeks tells you more than doing it once: the direction matters more than the number." },
         ],
       },
       {
@@ -425,12 +425,12 @@ const BASE_GUIDES: Guide[] = [
     slug: "weekly-review",
     areas: [],
     title: "The 10-minute weekly review that keeps your life in balance",
-    metaTitle: "Weekly review: a 10-minute template for life balance",
-    description: "A short weekly review for your whole life, not just your task list: re-score 6 areas, note one win and one slip, choose one step. Why weekly, and how it differs from GTD.",
+    metaTitle: "Weekly review template: 10 minutes and 12 questions",
+    description: "A free weekly review template for your whole life: re-score 6 areas, note one win and one slip, choose one step, plus 12 weekly reflection questions. How it differs from GTD.",
     label: "Guide · Weekly review",
     lede: "Most parts of life don't fall apart in a day. They slide, a little each week, and you notice months later. A weekly review is the smallest habit that catches the slide early: ten minutes, once a week, looking at all of your life instead of only at work.",
     published: "2026-10-22",
-    updated: "2026-11-25",
+    updated: "2026-12-24",
     minutes: 5,
     media: PHOTO("/images/area-home.jpg", "A bright, tidy living room with plants and an orange armchair"),
     sections: [
@@ -453,6 +453,35 @@ const BASE_GUIDES: Guide[] = [
           ] },
           { p: "A few questions help when you're stuck: Where did my time go that I didn't choose? Who did I not see that I wanted to? What am I postponing “until after”? You don't need all of them every week. One honest answer is enough." },
           { tip: "Do it at the same time each week, for example Sunday evening with a coffee. A fixed slot is what turns it into a habit you don't have to think about." },
+        ],
+      },
+      {
+        h2: "Weekly reflection questions for each area",
+        blocks: [
+          { p: "When a score feels off and you don't know why, one of these questions usually finds it. Pick the two for your lowest area, not all twelve." },
+          { list: [
+            "**Health:** How many nights did I sleep 7 hours or more? What did my body ask for that I ignored?",
+            "**Relationships:** Who did I really spend time with, not just message? Who do I miss?",
+            "**Spirituality:** When did I feel calm or grateful this week? What did I do that went against what I value?",
+            "**Leisure:** What did I do just for fun? What did I postpone “until after”?",
+            "**Personal growth:** What did I learn or practise? What am I curious about that I keep putting off?",
+            "**Finance & career:** What work moved something that matters? Where did work take time I didn't choose to give?",
+          ] },
+        ],
+      },
+      {
+        h2: "Copy the template",
+        blocks: [
+          { p: "Paste this into your notes app or calendar event and fill it in each week:" },
+          { list: [
+            "**Scores (1–10):** Health … · Relationships … · Spirituality … · Leisure … · Personal growth … · Finance & career …",
+            "**Lowest area and what changed since last week:** …",
+            "**One win:** …",
+            "**One slip, and why:** It slipped because …",
+            "**One step for next week, with a day and time:** …",
+            "**What gives, if the week is full:** …",
+          ] },
+          { p: "Prefer a picture to numbers? Re-rate your areas with the free [Wheel of Life calculator](/tools/wheel-of-life-calculator) and compare the shape with last week." },
         ],
       },
       {
@@ -490,6 +519,7 @@ const BASE_GUIDES: Guide[] = [
     ],
     related: ["wheel-of-life", "decision-fatigue", "signs-of-burnout"],
     changes: [
+      { date: "2026-12-24", text: "Added 12 weekly reflection questions, two for each area, and a template to copy." },
       { date: "2026-11-25", text: "Rewritten and shortened. The reflection study is now cited from Harvard Business School, with what it does and doesn't show." },
     ],
     cta: CTA,

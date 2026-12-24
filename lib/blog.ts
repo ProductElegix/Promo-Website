@@ -221,7 +221,7 @@ export const POSTS: BlogPost[] = [
         blocks: [
           { p: "If I burned out again tomorrow, this is the order I'd go in." },
           { steps: [
-            { title: "Name it", text: "Check the [signs of burnout](/guides/signs-of-burnout) or take the short [burnout self-check](/tools#burnout-check). It's easier to treat something you've named." },
+            { title: "Name it", text: "Check the [signs of burnout](/guides/signs-of-burnout) or take the short [burnout self-check](/tools/burnout-test). It's easier to treat something you've named." },
             { title: "Sleep and food first", text: "For two weeks, change nothing else. Go to bed at the same time and eat at normal times. Everything else works better on top of this." },
             { title: "Drop one thing", text: "One project, one commitment, one meeting a week. Not \"manage it better\": remove it." },
             { title: "Move a little every day", text: "A 20-minute walk counts. Don't build a perfect program, build a habit you won't skip." },

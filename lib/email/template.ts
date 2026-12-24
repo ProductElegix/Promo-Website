@@ -12,7 +12,7 @@ import { unsubscribeUrl } from "../unsubscribe";
  * Email-client safe: table layout, inline styles, PNG images attached inline (cid:), bulletproof button.
  */
 
-export type EmailInput = { email: string; source: string; scores?: Record<string, number> };
+export type EmailInput = { email: string; source: string; scores?: Record<string, number>; burnout?: number; burnoutArea?: "body" | "mind" | "life" };
 export type BuiltEmail = { subject: string; text: string; html: string; inline: string[] };
 
 // Area colours from the brand book (same as --{area}-s in app/globals.css).
@@ -110,6 +110,19 @@ function pdf() {
   return card(h(k.title, 20, 28, C.brand, "left") + p(k.text, C.text, "left", "padding-top:8px") + btn);
 }
 
+/** The burnout test result: three steps for this week as a numbered list, then the note. */
+function burnoutSteps() {
+  const b = EMAIL.burnout;
+  const rows = b.steps.map((step, i) =>
+    `<tr><td valign="top" width="32" style="padding:8px 12px 8px 0;font-family:${FONT};font-size:16px;line-height:24px;font-weight:600;color:${C.brand}">${i + 1}</td>` +
+    `<td style="padding:8px 0;font-family:${FONT};font-size:16px;line-height:24px;color:${C.text}">${esc(step)}</td></tr>`).join("");
+  return card(h(b.stepsTitle, 20, 28, C.brand, "left") + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px">${rows}</table>` +
+    p(b.note, C.muted, "left", "padding-top:16px;font-size:14px;line-height:22px"));
+}
+
+/** Same bands as the test page: 12–24 low, 25–36 moderate, 37–60 high. */
+const burnoutBand = (n: number) => (n <= 24 ? "few" : n <= 36 ? "several" : "many") as "few" | "several" | "many";
+
 /** Invite link to the private Telegram group: a server-only env var, never shipped to the site. */
 export const communityUrl = () => process.env.TELEGRAM_COMMUNITY_URL?.trim() || "";
 
@@ -197,6 +210,26 @@ export function buildEmail(input: EmailInput, lang: Lang = "en"): BuiltEmail {
       `${c.button.label}: ${c.button.href}`,
       communityText(),
       waitText(c.reply),
+      `--\n${foot}`,
+    ].filter(Boolean).join("\n\n");
+    return { subject, text, html, inline: ["logo-white.png", "logo-green.png"] };
+  }
+
+  if (input.source === "burnout-test" && typeof input.burnout === "number") {
+    const b = EMAIL.burnout;
+    const vars = { n: String(input.burnout) };
+    const subject = fill(b.subject, vars);
+    const band = [b.bands[burnoutBand(input.burnout)], input.burnoutArea ? fill(b.strongest, { area: b.areas[input.burnoutArea] }) : ""].filter(Boolean).join(" ");
+    const html = page(subject, [header(), hero(fill(b.title, vars), band, false), burnoutSteps(), belief(b.button), community(), wait(b.reply), footer(input.email, unsub)].join(""));
+    const text = [
+      fill(b.title, vars),
+      band,
+      `${b.stepsTitle}:\n${b.steps.map((x, i) => `${i + 1}. ${x}`).join("\n")}`,
+      b.note,
+      `${EMAIL.belief.title}: ${EMAIL.belief.text}`,
+      `${b.button.label}: ${b.button.href}`,
+      communityText(),
+      waitText(b.reply),
       `--\n${foot}`,
     ].filter(Boolean).join("\n\n");
     return { subject, text, html, inline: ["logo-white.png", "logo-green.png"] };
