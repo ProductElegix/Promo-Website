@@ -131,40 +131,40 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
 
   "/tools/burnout-test": {
     short: "Burnout test",
-    title: "Burnout test: a free 12-question self-check",
-    description: "Free burnout test: 12 warning signs, a result in 2 minutes and what to do next. A private self-check, not a diagnosis. Get your result and a 3-step plan by email if you like.",
+    title: "Burnout test: a free 12-question self-check with a score",
+    description: "Free burnout test: rate 12 statements from 1 to 5 and get a score out of 60 in 2 minutes, with what to do next. A private self-check, not a diagnosis. Get your result and a 3-step plan by email if you like.",
     crumb: "Burnout test",
     label: "Free tool",
-    h1: "Burnout test: 12 warning signs",
-    lede: "Tick the statements that have been true for you most weeks over the last month. You'll see your result right away. It's a self-check for reflection, not a diagnosis.",
+    h1: "Burnout test: 12 questions, one score",
+    lede: "Rate how often each statement has been true for you over the last month, from 1 (never) to 5 (always). You'll see your score out of 60 and which part of life gives the strongest signals. It's a self-check for reflection, not a diagnosis.",
     top: [{ tool: "burnout-test" }],
     sections: [
       {
         h2: "What the test looks at",
         blocks: [
           { p: "The World Health Organization describes burnout as a result of chronic workplace stress that hasn't been managed, with three signs: exhaustion, growing mental distance or cynicism about your job, and reduced professional efficacy ([WHO, 2019](https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases)). It's an occupational phenomenon, not a medical condition." },
-          { p: "The 12 statements cover those three signs and the places where they show up first in everyday life: sleep, exercise, friends, hobbies and how you rest. That's why the test asks about your whole week, not only about work." },
+          { p: "The 12 statements cover those three signs and the places where they show up first in everyday life. They come in three groups of four: body and energy, mind and work, life and people. That's why the test asks about your whole week, not only about work." },
         ],
       },
       {
         h2: "How to read your result",
         blocks: [
           { table: {
-            head: ["Signs ticked", "What it suggests", "Next step"],
+            head: ["Score", "What it suggests", "Next step"],
             rows: [
-              ["0 to 3", "Few warning signs", "Keep an eye on them with a short weekly check-in"],
-              ["4 to 7", "Several warning signs", "Make it visible: rate your 6 areas of life and protect your sleep this week"],
-              ["8 to 12", "Many warning signs", "Take it seriously: protect sleep, ask for one change at work, talk to a doctor or therapist"],
+              ["12 to 24", "Low: most answers are “never” or “rarely”", "Keep an eye on it with a short weekly check-in"],
+              ["25 to 36", "Moderate: several signs show up regularly", "Make it visible: rate your 6 areas of life and protect your sleep this week"],
+              ["37 to 60", "High: many signs show up often", "Take it seriously: protect sleep, ask for one change at work, talk to a doctor or therapist"],
             ],
           } },
-          { p: "The number matters less than the direction. If you tick more signs this month than last, that's the moment to act, even if the total is still low." },
+          { p: "Look at the group bars too. The group with the highest score is where to start: sleep and energy, the way you work, or the people and things you've let go of. And the direction matters more than the number: if your score is higher this month than last, act now, even if it's still low." },
         ],
       },
       {
         h2: "What to do this week",
         blocks: [
           { steps: [
-            { title: "Name it", text: "Write down the signs you ticked. Seeing them on paper makes it easier to talk about them and to notice when they change." },
+            { title: "Name it", text: "Write down the statements you rated 4 or 5. Seeing them on paper makes it easier to talk about them and to notice when they change." },
             { title: "Protect sleep first", text: "Sleep is usually the first thing cut and the first thing that brings energy back. Pick a fixed wake-up time and count back 7.5 to 8 hours." },
             { title: "Drop one thing", text: "One meeting, one commitment, one evening task. Make room before adding anything new." },
             { title: "See the whole picture", text: "Burnout rarely starts at work alone. Rate your 6 areas with the free [Wheel of Life calculator](/tools/wheel-of-life-calculator) to see which part of life has been quietly giving way." },
@@ -182,7 +182,7 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
     ],
     faq: [
       { q: "Is this burnout test a diagnosis?", a: "No. It's a short self-check to help you notice warning signs. Only a doctor or mental health professional can assess your health." },
-      { q: "Are my answers stored?", a: "No. Your ticks stay in your browser. If you choose to get your result by email, we keep your email and the number of signs you ticked so we can send it." },
+      { q: "Are my answers stored?", a: "No. Your answers stay in your browser. If you choose to get your result by email, we keep your email, your score and the group with the strongest signals so we can send it." },
       { q: "How often should I take it?", a: "Once a month is enough. Comparing this month with last month tells you more than a single result." },
       { q: "What's the difference between stress and burnout?", a: "Stress is usually too much: too many demands, too much urgency. Burnout feels more like too little: too little energy, too little care, too little sense that your effort matters. Stress can lead to burnout when it goes on for months without recovery." },
     ],

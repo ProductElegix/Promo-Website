@@ -15,3 +15,43 @@
   .row { grid-template-columns: 1fr 1fr; }
   .wide { grid-column: 1 / -1; }
 }
+
+/* burnout test: 1–5 scale per statement, grouped, then the result card */
+.test { justify-items: stretch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-small); color: var(--muted); }
+.legend b { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 4px; border-radius: 50%; background: var(--cream-2); color: var(--ink); font-weight: 500; font-size: 12px; }
+.group { border: 0; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; min-width: 0; }
+.groupName { padding: 0; margin-bottom: 6px; font-size: var(--fs-xs); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.itemText { font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+.scale { display: flex; gap: 6px; }
+.dot { position: relative; cursor: pointer; }
+.dot input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.dot > span[aria-hidden] { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 15px; font-weight: 500; color: var(--ink-2); transition: background .15s, color .15s, border-color .15s; }
+.dot:hover > span[aria-hidden] { border-color: var(--ink); }
+.dot input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+.dot input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
+.progress { font-size: var(--fs-small); color: var(--muted); }
+.result { display: grid; gap: 12px; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--radius-m); background: var(--black); color: rgba(255, 255, 255, .78); }
+.resultTitle { font-size: var(--fs-xs); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.total { font-size: 1.1rem; color: rgba(255, 255, 255, .6); }
+.total b { font-size: clamp(48px, 6vw, 72px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--lime); margin-right: 6px; }
+.band { font-size: 1rem; line-height: 1.55; }
+.bars { display: grid; gap: 10px; margin-top: 4px; }
+.bars li { display: grid; grid-template-columns: 9rem 1fr 3rem; gap: 12px; align-items: center; font-size: var(--fs-small); }
+.bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: 4px; background: rgba(255, 255, 255, .55); }
+.barTop .bar > span { background: var(--lime); }
+.barTop { color: #fff; }
+.barNum { text-align: right; }
+@media (max-width: 760px) {
+  .item { grid-template-columns: 1fr; gap: 10px; }
+  .scale { justify-content: space-between; }
+  .dot > span[aria-hidden] { width: 44px; height: 44px; }
+  .bars li { grid-template-columns: 1fr 3rem; }
+  .bar { grid-column: 1 / -1; grid-row: 2; }
+}
+/* the article styles colour every p and li dark; inside the black result card they need light text */
+.result .band, .result .bars li { color: rgba(255, 255, 255, .78); }
+.result .barTop.barTop { color: #fff; }
+.result .resultTitle, .result .total { color: rgba(255, 255, 255, .6); }

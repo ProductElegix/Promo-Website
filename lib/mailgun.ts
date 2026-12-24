@@ -13,8 +13,10 @@ export type Signup = {
   source: string;
   start: string | null;
   scores?: Record<string, number>;
-  /** burnout test (/tools/burnout-test): how many of the 12 signs were ticked */
+  /** burnout test (/tools/burnout-test): the total of 12 answers from 1 to 5 (12–60) */
   burnout?: number;
+  /** burnout test: the group with the strongest signals */
+  burnoutArea?: "body" | "mind" | "life";
   joinedAt: string;
   /** what the person agreed to: the consent line under the form links to this policy version */
   consent?: { at: string; page: string; policyVersion: string };
@@ -32,8 +34,9 @@ type MemberVars = {
   start?: string | null;
   scores?: Record<string, number> | null;
   scoresHistory?: { scores: Record<string, number>; at: string }[];
-  /** latest burnout test result (0–12) */
+  /** latest burnout test result (12–60) and its strongest group */
   burnout?: number | null;
+  burnoutArea?: string | null;
   consentAt?: string;
   consentPage?: string;
   policyVersion?: string;
@@ -96,6 +99,7 @@ export function mergeVars(old: MemberVars, s: Signup): MemberVars {
     scores: s.scores ?? old.scores ?? null,
     scoresHistory,
     burnout: s.burnout ?? old.burnout ?? null,
+    burnoutArea: s.burnoutArea ?? old.burnoutArea ?? null,
     consentAt: s.consent?.at ?? old.consentAt,
     consentPage: s.consent?.page ?? old.consentPage,
     policyVersion: s.consent?.policyVersion ?? old.policyVersion,

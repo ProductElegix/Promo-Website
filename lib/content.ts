@@ -478,16 +478,18 @@ export const EMAIL = {
   },
   /** the burnout test's result email (/tools/burnout-test); {n} is the number of signs ticked */
   burnout: {
-    subject: "Your burnout check: {n} of 12 warning signs",
-    title: "Your burnout check: {n} of 12",
+    subject: "Your burnout test: {n} out of 60",
+    title: "Your burnout test: {n} out of 60",
     bands: {
-      few: "Few warning signs. Keep an eye on them with a short weekly check-in.",
-      several: "Several warning signs. This week, make them visible and protect your sleep.",
-      many: "Many warning signs. Please take this seriously and talk to a doctor or a mental health professional.",
+      few: "Low. Few signs of burnout right now. Keep an eye on them with a short weekly check-in.",
+      several: "Moderate. Several signs show up regularly. This week, make them visible and protect your sleep.",
+      many: "High. Many signs show up often. Please take this seriously and talk to a doctor or a mental health professional.",
     },
+    strongest: "Your strongest signals were in {area}.",
+    areas: { body: "body and energy", mind: "mind and work", life: "life and people" },
     stepsTitle: "Three steps for this week",
     steps: [
-      "Write down the signs you ticked. Seeing them on paper makes it easier to talk about them and to notice when they change.",
+      "Write down the statements you rated 4 or 5. Seeing them on paper makes it easier to talk about them and to notice when they change.",
       "Protect your sleep first: a fixed wake-up time, and bed 7.5 to 8 hours before it.",
       "Drop one thing this week: one meeting, one commitment, one evening task.",
     ],

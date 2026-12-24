@@ -12,7 +12,7 @@ import { unsubscribeUrl } from "../unsubscribe";
  * Email-client safe: table layout, inline styles, PNG images attached inline (cid:), bulletproof button.
  */
 
-export type EmailInput = { email: string; source: string; scores?: Record<string, number>; burnout?: number };
+export type EmailInput = { email: string; source: string; scores?: Record<string, number>; burnout?: number; burnoutArea?: "body" | "mind" | "life" };
 export type BuiltEmail = { subject: string; text: string; html: string; inline: string[] };
 
 // Area colours from the brand book (same as --{area}-s in app/globals.css).
@@ -120,7 +120,8 @@ function burnoutSteps() {
     p(b.note, C.muted, "left", "padding-top:16px;font-size:14px;line-height:22px"));
 }
 
-const burnoutBand = (n: number) => (n <= 3 ? "few" : n <= 7 ? "several" : "many") as "few" | "several" | "many";
+/** Same bands as the test page: 12–24 low, 25–36 moderate, 37–60 high. */
+const burnoutBand = (n: number) => (n <= 24 ? "few" : n <= 36 ? "several" : "many") as "few" | "several" | "many";
 
 /** Invite link to the private Telegram group: a server-only env var, never shipped to the site. */
 export const communityUrl = () => process.env.TELEGRAM_COMMUNITY_URL?.trim() || "";
@@ -218,7 +219,7 @@ export function buildEmail(input: EmailInput, lang: Lang = "en"): BuiltEmail {
     const b = EMAIL.burnout;
     const vars = { n: String(input.burnout) };
     const subject = fill(b.subject, vars);
-    const band = b.bands[burnoutBand(input.burnout)];
+    const band = [b.bands[burnoutBand(input.burnout)], input.burnoutArea ? fill(b.strongest, { area: b.areas[input.burnoutArea] }) : ""].filter(Boolean).join(" ");
     const html = page(subject, [header(), hero(fill(b.title, vars), band, false), burnoutSteps(), belief(b.button), community(), wait(b.reply), footer(input.email, unsub)].join(""));
     const text = [
       fill(b.title, vars),

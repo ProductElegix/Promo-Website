@@ -3,13 +3,14 @@ import { addToWaitlist, mailgunConfig, notifyTeam, sendConfirmation, type Signup
 import { POLICY_VERSION } from "@/lib/content";
 import { communityUrl } from "@/lib/email/template";
 
+const BURNOUT_AREAS = new Set(["body", "mind", "life"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const STARTS = new Set(["template", "own", "unsure"]);
 
 // The 6 life areas, as in the app (lib/content.ts AREA_ORDER). Older signups stored 7 scores; those stay as they are.
 const AREA_KEYS = ["health", "people", "meaning", "hobby", "growth", "career"] as const;
 
-type Body = { email?: unknown; lang?: unknown; source?: unknown; start?: unknown; company?: unknown; scores?: unknown; consent?: unknown; page?: unknown; attribution?: unknown; burnout?: unknown };
+type Body = { email?: unknown; lang?: unknown; source?: unknown; start?: unknown; company?: unknown; scores?: unknown; consent?: unknown; page?: unknown; attribution?: unknown; burnout?: unknown; burnoutArea?: unknown };
 
 const str = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined);
 
@@ -68,8 +69,9 @@ export async function POST(request: Request) {
     source: typeof body.source === "string" ? body.source.slice(0, 32) : "unknown",
     start: typeof body.start === "string" && STARTS.has(body.start) ? body.start : null,
     ...(scores ? { scores } : {}),
-    // burnout test: the number of the 12 signs ticked, sent with its result email
-    ...(typeof body.burnout === "number" && Number.isInteger(body.burnout) && body.burnout >= 0 && body.burnout <= 12 ? { burnout: body.burnout } : {}),
+    // burnout test: the total of 12 answers from 1 to 5 (12–60) and the group with the strongest signals, sent with its result email
+    ...(typeof body.burnout === "number" && Number.isInteger(body.burnout) && body.burnout >= 12 && body.burnout <= 60 ? { burnout: body.burnout } : {}),
+    ...(typeof body.burnoutArea === "string" && BURNOUT_AREAS.has(body.burnoutArea) ? { burnoutArea: body.burnoutArea as "body" | "mind" | "life" } : {}),
     joinedAt: now,
     // every form shows the consent line, so a signup is consent to the current policy version
     consent: body.consent === true ? { at: now, page: str(body.page, 200) ?? "/", policyVersion: POLICY_VERSION } : undefined,
