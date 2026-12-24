@@ -10,10 +10,10 @@ import { GuideTool } from "@/components/ui/GuideTool";
 import { Join } from "@/components/sections/Join";
 import styles from "@/components/ui/Article.module.css";
 
-type Tool = { id: string; name: GuideToolName; h2: string; text: string; guide: { href: string; label: string } };
+type Tool = { id: string; name: GuideToolName; h2: string; text: string; guide: { href: string; label: string }; page?: { href: string; label: string } };
 
 /** Every interactive tool on one page (guides link here instead of embedding them), each with a link to the guide that explains it. */
-const PAGE: Record<Lang, { title: string; description: string; crumb: string; guides: string; label: string; h1: string; lede: [string, string, string]; tools: Tool[] }> = {
+const PAGE: Record<Lang, { title: string; description: string; crumb: string; guides: string; label: string; h1: string; lede: [string, string, string]; tools: Tool[]; more: { h2: string; text: string; href: string; label: string } }> = {
   en: {
     title: "Free life balance tools",
     description: "Free tools to check your life balance: a Wheel of Life calculator and printable template, a 12-sign burnout check and a calculator for your free hours.",
@@ -23,11 +23,12 @@ const PAGE: Record<Lang, { title: string; description: string; crumb: string; gu
     h1: "Free tools to check your life balance",
     lede: ["Quick, private check-ins you can do in a few minutes. Nothing you enter here is sent anywhere: the numbers stay in your browser. For a score by email, take the free ", "Life Balance Check", "."],
     tools: [
-      { id: "wheel-calculator", name: "wheel-calculator", h2: "Wheel of Life calculator", text: "Score your 6 life areas from 1 to 10 and watch the shape of your wheel draw itself.", guide: { href: "/guides/wheel-of-life", label: "How to read your wheel" } },
-      { id: "burnout-check", name: "burnout-check", h2: "Burnout self-check", text: "Tick the warning signs you recognise from the last month. It's a check-in, not a diagnosis.", guide: { href: "/guides/signs-of-burnout", label: "12 signs of burnout, explained" } },
+      { id: "wheel-calculator", name: "wheel-calculator", h2: "Wheel of Life calculator", text: "Score your 6 life areas from 1 to 10 and watch the shape of your wheel draw itself.", guide: { href: "/guides/wheel-of-life", label: "How to read your wheel" }, page: { href: "/tools/wheel-of-life-calculator", label: "Wheel of Life calculator with score bands" } },
+      { id: "burnout-check", name: "burnout-check", h2: "Burnout self-check", text: "Tick the warning signs you recognise from the last month. It's a check-in, not a diagnosis.", guide: { href: "/guides/signs-of-burnout", label: "12 signs of burnout, explained" }, page: { href: "/tools/burnout-test", label: "Burnout test with your result by email" } },
       { id: "hours-calculator", name: "hours-calculator", h2: "Free hours calculator", text: "See how many hours a week you really have left after work, sleep and the basics.", guide: { href: "/guides/work-life-balance", label: "How to improve work-life balance" } },
       { id: "wheel-template", name: "wheel-template", h2: "Printable Wheel of Life template", text: "Prefer paper? Print the blank wheel and fill it in with a pen.", guide: { href: "/guides/wheel-of-life", label: "How to fill in the Wheel of Life" } },
     ],
+    more: { h2: "New year plan by area of life", text: "Rate the past year in 6 areas, set one goal and one habit for each, and print your plan on one page.", href: "/tools/new-year-plan", label: "Open the year planner" },
   },
   uk: {
     title: "Безкоштовні інструменти для балансу життя",
@@ -38,11 +39,12 @@ const PAGE: Record<Lang, { title: string; description: string; crumb: string; gu
     h1: "Безкоштовні інструменти, щоб перевірити баланс життя",
     lede: ["Швидкі приватні перевірки на кілька хвилин. Нічого з того, що ти вводиш, нікуди не надсилається: цифри лишаються у твоєму браузері. Щоб отримати оцінку на пошту, пройди безкоштовну ", "перевірку балансу життя", "."],
     tools: [
-      { id: "wheel-calculator", name: "wheel-calculator", h2: "Калькулятор колеса життя", text: "Оціни свої 6 сфер життя від 1 до 10 і подивись, як малюється форма твого колеса.", guide: { href: "/guides/wheel-of-life", label: "Як читати своє колесо" } },
-      { id: "burnout-check", name: "burnout-check", h2: "Самоперевірка на вигорання", text: "Познач тривожні ознаки, які впізнаєш за останній місяць. Це перевірка, а не діагноз.", guide: { href: "/guides/signs-of-burnout", label: "12 ознак вигорання з поясненнями" } },
+      { id: "wheel-calculator", name: "wheel-calculator", h2: "Калькулятор колеса життя", text: "Оціни свої 6 сфер життя від 1 до 10 і подивись, як малюється форма твого колеса.", guide: { href: "/guides/wheel-of-life", label: "Як читати своє колесо" }, page: { href: "/tools/wheel-of-life-calculator", label: "Калькулятор колеса життя з поясненням оцінок" } },
+      { id: "burnout-check", name: "burnout-check", h2: "Самоперевірка на вигорання", text: "Познач тривожні ознаки, які впізнаєш за останній місяць. Це перевірка, а не діагноз.", guide: { href: "/guides/signs-of-burnout", label: "12 ознак вигорання з поясненнями" }, page: { href: "/tools/burnout-test", label: "Тест на вигорання з результатом на пошту" } },
       { id: "hours-calculator", name: "hours-calculator", h2: "Калькулятор вільних годин", text: "Подивись, скільки годин на тиждень у тебе справді лишається після роботи, сну й базових справ.", guide: { href: "/guides/work-life-balance", label: "Як покращити баланс роботи й життя" } },
       { id: "wheel-template", name: "wheel-template", h2: "Шаблон колеса життя для друку", text: "Любиш папір? Роздрукуй порожнє колесо й заповни його ручкою.", guide: { href: "/guides/wheel-of-life", label: "Як заповнити колесо життя" } },
     ],
+    more: { h2: "План на рік за сферами життя", text: "Оціни минулий рік у 6 сферах, постав одну ціль і одну звичку для кожної та роздрукуй план на одній сторінці.", href: "/tools/new-year-plan", label: "Відкрити планер на рік" },
   },
 };
 
@@ -83,9 +85,14 @@ export default async function Tools() {
                 <h2>{t.h2}</h2>
                 <p>{t.text}</p>
                 <div data-tool={t.name}><GuideTool name={t.name} /></div>
-                <p><Link href={t.guide.href}>{t.guide.label}</Link></p>
+                <p><Link href={t.guide.href}>{t.guide.label}</Link>{t.page && <> · <Link href={t.page.href}>{t.page.label}</Link></>}</p>
               </section>
             ))}
+            <section id="year-plan">
+              <h2>{T.more.h2}</h2>
+              <p>{T.more.text}</p>
+              <p><Link href={T.more.href}>{T.more.label}</Link></p>
+            </section>
           </div>
         </div>
       </article>

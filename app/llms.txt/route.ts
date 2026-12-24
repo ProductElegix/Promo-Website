@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import { appLandingsOf } from "@/lib/app-landings";
 import { POSTS, postHref } from "@/lib/blog";
 import { AUTHORS } from "@/lib/authors";
+import { SEO_PAGE_PATHS, SEO_PAGES_EN } from "@/lib/seo-pages";
 
 export const dynamic = "force-static";
 
@@ -37,6 +38,9 @@ export function GET() {
     "- Rhythm: a 1-minute weekly check-in and a monthly review, summed up in a Life Balance score.",
     "- Founder: Edward Korytskyi. The team works a four-day week with Wednesday off.",
     "- Contact: hello@elegix.net",
+    "",
+    "## Free tools and comparisons",
+    ...SEO_PAGE_PATHS.map((p) => line(p, SEO_PAGES_EN[p].h1, SEO_PAGES_EN[p].description)),
     "",
     "## Elegix for",
     ...appLandingsOf("en").map((p) => line(`/${p.slug}`, p.label, p.description)),

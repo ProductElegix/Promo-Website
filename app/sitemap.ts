@@ -7,6 +7,7 @@ import { POSTS, postHref } from "@/lib/blog";
 import { UK_PUBLIC, localePath } from "@/lib/i18n";
 import { hasUk } from "@/lib/guides";
 import { APP_LANDING_SLUGS } from "@/lib/app-landings";
+import { SEO_PAGE_PATHS, SEO_PAGE_UPDATED } from "@/lib/seo-pages";
 
 function entries(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -24,6 +25,7 @@ function entries(): MetadataRoute.Sitemap {
     ...POSTS.map((p) => ({ url: `${SITE_URL}${postHref(p)}`, lastModified: new Date(p.updated), changeFrequency: "monthly" as const, priority: 0.6 })),
     ...APP_LANDING_SLUGS.map((s) => ({ url: `${SITE_URL}/${s}`, lastModified: new Date("2026-12-03"), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE_URL}/tools`, lastModified: guidesUpdated, changeFrequency: "monthly" as const, priority: 0.6 },
+    ...SEO_PAGE_PATHS.map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date(SEO_PAGE_UPDATED), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE_URL}/authors`, lastModified: newest(AUTHORS.flatMap((a) => [...a.writes, ...a.reviewed].map((w) => w.date))), changeFrequency: "monthly" as const, priority: 0.5 },
     ...AUTHORS.map((a) => ({ url: `${SITE_URL}/authors/${a.slug}`, lastModified: newest([...a.writes, ...a.reviewed].map((w) => w.date)), changeFrequency: "monthly" as const, priority: 0.4 })),
     ...GUIDES.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: new Date(g.updated), changeFrequency: "monthly" as const, priority: 0.7 })),

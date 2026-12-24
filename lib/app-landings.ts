@@ -77,13 +77,13 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     ],
     read: [
       { href: "/guides/wheel-of-life", label: "The Wheel of Life: how to fill it in and what to do with your score" },
-      { href: "/tools#wheel-calculator", label: "Free Wheel of Life calculator" },
-      { href: "/tools#wheel-template", label: "Printable Wheel of Life template" },
+      { href: "/tools/wheel-of-life-calculator", label: "Free Wheel of Life calculator" },
+      { href: "/best-life-balance-apps", label: "The best life balance apps, compared honestly" },
     ],
     faq: [
       { q: "What is a Wheel of Life app?", a: "It's the coaching exercise in app form: you rate the main areas of your life from 1 to 10 and see the scores as a wheel. Elegix asks you to do it every week, so you get a trend instead of a single snapshot." },
       { q: "Why does Elegix use 6 areas and not 8?", a: "Fewer areas means a faster check-in and less overlap between them. We explain the choice in [Areas of life: why 6 and not 8 or 12](/guides/areas-of-life)." },
-      { q: "Can I still use a paper wheel?", a: "Yes. There's a free [printable template](/tools#wheel-template) and an [online calculator](/tools#wheel-calculator). Many people start on paper and move to the app when they want to see the trend week by week." },
+      { q: "Can I still use a paper wheel?", a: "Yes. There's a free [online calculator with a printable template](/tools/wheel-of-life-calculator). Many people start on paper and move to the app when they want to see the trend week by week." },
       { q: "Is the Elegix Wheel of Life app free?", a: FREE },
       { q: "When can I download it?", a: LAUNCH },
     ],
@@ -117,7 +117,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     read: [
       { href: "/guides/areas-of-life", label: "Areas of life: what they are, and why 6 and not 8 or 12" },
       { href: "/guides/how-to-choose-priorities-in-life", label: "How to choose your priorities in life" },
-      { href: "/tools#wheel-calculator", label: "Free Wheel of Life calculator" },
+      { href: "/tools/wheel-of-life-calculator", label: "Free Wheel of Life calculator" },
     ],
     faq: [
       { q: "What does a life balance app do?", a: "It shows how your time and energy are spread across the main areas of your life. Elegix uses 6 areas, one Life Balance score and a weekly check-in, so you see which area you're neglecting and what to do about it." },
@@ -194,7 +194,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     ],
     read: [
       { href: "/guides/signs-of-burnout", label: "12 signs of burnout in high achievers, and what to do first" },
-      { href: "/tools#burnout-check", label: "Free burnout self-check" },
+      { href: "/tools/burnout-test", label: "Free burnout self-check" },
       { href: "/blog/how-i-recovered-from-burnout", label: "How I recovered from burnout" },
     ],
     faq: [
@@ -351,7 +351,7 @@ export const APP_LANDINGS_EN: Record<AppLandingSlug, AppLandingText> = {
     read: [
       { href: "/guides/weekly-review", label: "The 10-minute weekly review that keeps your life in balance" },
       { href: "/guides/how-to-choose-what-to-focus-on", label: "How to choose what to focus on this week" },
-      { href: "/tools#wheel-calculator", label: "Free Wheel of Life calculator" },
+      { href: "/tools/wheel-of-life-calculator", label: "Free Wheel of Life calculator" },
     ],
     faq: [
       { q: "What should a weekly review include?", a: "Look back at the week, notice what's slipping and choose what to focus on next. Elegix does this across 6 life areas in about a minute. For a longer paper version, see [The 10-minute weekly review](/guides/weekly-review)." },
