@@ -52,10 +52,13 @@
   .gridUs { font-size: var(--fs-body); }
 }
 
-/* comparison header: our mark and the other product's initial as two tiles, not their trademarked logo */
-.versus { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 20px); margin-bottom: 8px; }
-.tile { display: grid; place-items: center; width: clamp(72px, 8vw, 112px); aspect-ratio: 1; border-radius: clamp(18px, 2vw, 28px); background: var(--paper); border: 1px solid var(--line); color: var(--ink); font-size: clamp(36px, 4.2vw, 60px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; box-shadow: 0 10px 30px rgba(0, 0, 0, .06); }
-.tileUs { background: var(--black); border-color: var(--black); transform: rotate(-4deg); }
-.tile:not(.tileUs) { transform: rotate(4deg); }
-.tileMark { width: 52%; height: auto; color: var(--lime); }
-.vs { font-size: var(--fs-xs); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+/* comparison banner: a wide dark card in the brand style (a giant faded logo mark, a soft green glow), with our mark and
+   the other product's initial as two tiles in the middle; their initial, not their trademarked logo */
+.banner { position: relative; overflow: hidden; display: grid; place-items: center; aspect-ratio: 21 / 8; min-height: 260px; margin-top: clamp(32px, 4vw, 56px); border-radius: var(--radius-l); background: radial-gradient(60% 90% at 50% 110%, rgba(0, 154, 68, .55), transparent 70%), radial-gradient(40% 60% at 85% 0%, rgba(213, 244, 94, .18), transparent 70%), #000; }
+.bannerArt { position: absolute; width: 78%; max-width: 980px; height: auto; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); color: rgba(255, 255, 255, .06); }
+.versus { position: relative; display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); }
+.tile { display: grid; place-items: center; width: clamp(96px, 13vw, 184px); aspect-ratio: 1; border-radius: clamp(24px, 3vw, 44px); background: var(--paper); color: var(--ink); font-size: clamp(48px, 7vw, 104px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); transform: rotate(5deg); }
+.tileUs { background: #0b0b0b; border: 1px solid rgba(255, 255, 255, .16); transform: rotate(-5deg); }
+.tileMark { width: 54%; height: auto; color: var(--lime); }
+.vs { font-size: clamp(14px, 1.4vw, 20px); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+@media (max-width: 860px) { .banner { aspect-ratio: 4 / 3; min-height: 0; } }
