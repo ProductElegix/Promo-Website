@@ -91,18 +91,23 @@
   .cards h3 { margin-top: 8px; }
 }
 
-/* explainer: centred head, then the text in one narrow centred column under it */
+/* explainer: the definition in one paper card, centred; under it two cards side by side, the Elegix one dark */
 .explainerSection.explainerSection { padding-bottom: 0; }
-.explainer.explainer { display: grid; justify-items: center; gap: clamp(32px, 4vw, 56px); }
-.explainerHead { display: grid; gap: 18px; justify-items: center; text-align: center; max-width: 52rem; }
-.explainerTitle { font-size: var(--fs-h3-l); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; text-wrap: balance; }
-.explainerBody { display: grid; gap: 20px; max-width: 52rem; text-align: center; }
-.explainerBody p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-2); }
-.explainerBody p.explainerLead { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.18; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; text-wrap: balance; }
-.explainerLead [data-word] { display: inline-block; }
+.explainer { display: grid; gap: 12px; max-width: 72rem; margin-inline: auto; }
+.explainerLead.explainerLead {
+  padding: clamp(32px, 5vw, 72px) clamp(24px, 6vw, 96px); border-radius: var(--radius-l); background: var(--paper);
+  font-size: clamp(22px, 2.1vw, 32px); line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); text-align: center; text-wrap: balance;
+}
+.explainerPair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.explainerPair p {
+  padding: clamp(24px, 3vw, 44px); border-radius: var(--radius-l); background: var(--paper);
+  font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: var(--ink-2); text-wrap: pretty;
+}
+.explainerPair p.explainerDark { background: #000; color: #d9ddd9; }
+.explainerPair a { color: var(--green); text-underline-offset: 3px; }
 /* tips: centred head across the page, then the photo and the numbered list side by side */
-.tipsGrid.tipsGrid { grid-template-columns: 1fr 1.3fr; justify-items: stretch; align-items: start; column-gap: clamp(32px, 5vw, 72px); max-width: 76rem; }
-.tipsGrid > .explainerHead { grid-column: 1 / -1; justify-self: center; margin-bottom: clamp(8px, 2vw, 24px); }
+.tipsGrid.tipsGrid { display: grid; gap: clamp(32px, 4vw, 56px); margin-inline: auto; grid-template-columns: 1fr 1.3fr; justify-items: stretch; align-items: start; column-gap: clamp(32px, 5vw, 72px); max-width: 76rem; }
+.tipsHead.tipsHead { grid-column: 1 / -1; margin-bottom: 0; text-wrap: balance; }
 .tipsPhoto { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; border-radius: var(--radius-l); overflow: hidden; position: sticky; top: calc(var(--header-h) + 40px); }
 
 /* example situations: paper cards with a small caption */
@@ -116,11 +121,12 @@
 .tips { display: grid; }
 .tips li { display: grid; grid-template-columns: auto 1fr; gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); }
 .tips li:last-child { border-bottom: 1px solid var(--line); }
-.tips h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 6px; }
+.tips h3 { font-size: clamp(20px, 1.6vw, 24px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 6px; }
 .tips p { color: var(--ink-2); line-height: 1.55; max-width: 40rem; }
 .tips a { color: var(--green); text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
+  .explainerPair { grid-template-columns: 1fr; }
   .tipsGrid.tipsGrid { grid-template-columns: 1fr; }
   .tipsPhoto { position: relative; top: auto; aspect-ratio: 16 / 10; }
   .scenarios { grid-template-columns: 1fr; }
