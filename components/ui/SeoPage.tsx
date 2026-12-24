@@ -144,6 +144,13 @@ export async function SeoPage({ path }: { path: SeoPagePath }) {
             <Link href="/">Elegix</Link>
             {kind === "tools" && <><span aria-hidden="true">/</span><Link href="/guides">{u.guides}</Link><span aria-hidden="true">/</span><Link href="/tools">{u.tools}</Link></>}
           </nav>
+          {cmp && (
+            <div className={styles.versus} aria-hidden="true">
+              <span className={`${styles.tile} ${styles.tileUs}`}><LogoMark className={styles.tileMark} /></span>
+              <span className={styles.vs}>vs</span>
+              <span className={styles.tile}>{cmp.table.head[1][0]}</span>
+            </div>
+          )}
           <span className="label">{p.label}</span>
           <h1 id="article-title" className={`display ${a.title}`}>{p.h1}</h1>
           <p className={a.lede}><Inline text={p.lede} /></p>
