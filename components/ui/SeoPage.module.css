@@ -8,3 +8,46 @@
 .table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
 .caption { font-size: var(--fs-small); color: var(--muted); }
 .sources h2 { font-size: var(--fs-h3); }
+
+/* comparison pages: verdict pair, a dark comparison band, then two strength cards */
+.wide.wide.wide { max-width: calc(72rem + 2 * var(--gutter)); }
+.wide > p, .wide section > p, .wide section > ul:not(.checks) { max-width: 46rem; }
+.verdict { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 20px; }
+.sectionTitle { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { display: grid; align-content: start; gap: 16px; padding: clamp(22px, 2.6vw, 36px); border-radius: var(--radius-l); background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
+.cardUs { background: var(--black); border-color: var(--black); color: rgba(255, 255, 255, .72); }
+.cardText { font-size: var(--fs-lead); line-height: 1.55; }
+.card strong { font-weight: 500; color: var(--ink); }
+.cardUs strong { color: #fff; }
+.card a { color: var(--green); text-underline-offset: 3px; }
+.cardUs a { color: var(--lime); }
+.name { display: inline-flex; align-items: center; min-height: 22px; gap: 10px; font-size: var(--fs-xs); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.nameUs { color: #fff; }
+.initial { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--ink); color: var(--paper); font-size: 12px; letter-spacing: 0; }
+.mark { width: 20px; height: auto; color: var(--lime); }
+.band { background: var(--black); color: var(--paper); margin-top: clamp(40px, 6vw, 72px); padding-block: clamp(40px, 6vw, 88px); }
+.grid { display: grid; gap: 8px; }
+.gridRow { display: grid; grid-template-columns: 0.8fr 1.3fr 1.3fr; gap: var(--gutter); align-items: start; padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 28px); border-radius: var(--radius-m); background: rgba(255, 255, 255, .07); }
+.gridHead { background: none; padding-block: 4px; align-items: center; }
+.gridLabel { font-size: var(--fs-xs); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .55); padding-top: 4px; }
+.gridThem { color: rgba(255, 255, 255, .6); font-size: var(--fs-body); line-height: 1.5; }
+.gridUs { color: #fff; font-size: var(--fs-lead); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; }
+.gridHead .name { color: rgba(255, 255, 255, .8); }
+.gridHead .initial { background: rgba(255, 255, 255, .85); color: var(--ink); }
+.gridHead .nameUs { color: #fff; }
+.bandCaption { margin-top: 16px; font-size: var(--fs-small); color: rgba(255, 255, 255, .55); }
+.strengths { margin-top: clamp(40px, 6vw, 72px); }
+.cardTitle { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
+.cardUs .cardTitle { color: #fff; }
+.checks { display: grid; gap: 14px; }
+.checks li { position: relative; padding-left: 30px; font-size: var(--fs-body); line-height: 1.6; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%23d5f45e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.cardUs .checks li::before { background-color: var(--lime); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (max-width: 860px) {
+  .pair { grid-template-columns: 1fr; }
+  .gridRow { grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 8px; padding: 16px; }
+  .gridLabel { grid-column: 1 / -1; }
+  .gridHead .gridLabel { display: none; }
+  .gridUs { font-size: var(--fs-body); }
+}
