@@ -1,24 +1,23 @@
 .footer { margin: 0 var(--frame) var(--frame); padding: clamp(28px, 3vw, 44px) var(--gutter) 0; border-radius: var(--radius-page); background: #000; color: #fff; overflow: hidden; }
 
-/* four small uppercase columns, like a colophon */
-.top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
+/* the about block and four plain link columns, like a colophon */
+.top { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 32px 24px; }
 .head { margin-bottom: 10px; font: inherit; color: rgba(255, 255, 255, .58); }
 .about { display: grid; gap: 10px; align-content: start; max-width: 22rem; }
 .about p { margin: 0; }
 .name { color: rgba(255, 255, 255, .58); }
 .email { justify-self: start; text-decoration: underline; text-underline-offset: 3px; }
-.top ul { display: grid; }
-.top a { text-decoration: none; transition: color .2s; }
-/* list links get a 24px-tall tap area (WCAG target size) while the rows keep the same rhythm */
-.top li a { display: inline-flex; align-items: center; min-height: 24px; }
-.top a:hover { color: var(--lime); }
-.legal { text-align: right; }
+.top ul { display: grid; gap: 4px; }
+.footer a { text-decoration: none; transition: color .2s; }
+.email.email { text-decoration: underline; }
+/* list links get a 24px-tall tap area (WCAG target size); long labels wrap inside their column */
+.top li a, .bar li a { display: inline-flex; align-items: center; min-height: 24px; }
+.footer a:hover { color: var(--lime); }
 
-/* "Elegix for…" pages: a row of links under the columns, wrapping into as many columns as fit */
-.apps { margin-top: clamp(32px, 4vw, 56px); padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); }
-.apps ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); column-gap: 24px; }
-.apps a { text-decoration: none; transition: color .2s; display: inline-flex; align-items: center; min-height: 24px; }
-.apps a:hover { color: var(--lime); }
+/* socials on the left, legal links and the copyright on the right */
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: clamp(32px, 4vw, 56px); padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.bar ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.copy { color: rgba(255, 255, 255, .58); }
 
 /* the logo mark sitting in the empty space above the wordmark */
 .mark { display: flex; justify-content: center; padding-top: clamp(120px, 16vw, 260px); color: #fff; line-height: 0; }
@@ -32,8 +31,10 @@
 .echo { display: block; height: .38em; overflow: hidden; color: rgba(255, 255, 255, .38); }
 .solid { display: block; margin-top: -.12em; padding-bottom: .02em; }
 
+@media (max-width: 1100px) {
+  .top { grid-template-columns: repeat(4, 1fr); }
+  .about { grid-column: 1 / -1; max-width: 32rem; }
+}
 @media (max-width: 860px) {
-  .top { grid-template-columns: 1fr 1fr; row-gap: 32px; }
-  .about { grid-column: 1 / -1; max-width: none; }
-  .legal { text-align: left; }
+  .top { grid-template-columns: 1fr 1fr; }
 }
