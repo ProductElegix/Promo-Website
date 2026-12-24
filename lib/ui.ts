@@ -29,6 +29,7 @@ const en = {
   elegixFor: "Elegix for",
   freeTools: "Free tools",
   comparisons: "Comparisons",
+  allComparisons: "All comparisons",
   emailUs: "Email us",
   faq: "FAQ",
   // forms
@@ -198,6 +199,7 @@ const uk: UI = {
   elegixFor: "Elegix для",
   freeTools: "Безкоштовні інструменти",
   comparisons: "Порівняння",
+  allComparisons: "Усі порівняння",
   emailUs: "Написати нам",
   faq: "Питання",
   yourEmail: "Твій email",

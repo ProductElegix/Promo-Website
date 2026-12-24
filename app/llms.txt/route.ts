@@ -24,6 +24,7 @@ export function GET() {
     "## Pages",
     line("/", "Home", "what Elegix does, the free Life Balance Check and the waitlist"),
     line("/about", "About", "the product, who it's for, pricing, the founder's story and the team"),
+    line("/compare", "Comparisons", "Elegix side by side with Notion, Todoist, TickTick, Things, Griply, Habitify, Habitica, Finch, Daylio, Fabulous, Sunsama and Obsidian"),
     line("/tools", "Free tools", "Wheel of Life calculator and printable template, a 12-sign burnout check and a free-hours calculator"),
     line("/guides", "Guides", "the library of guides on life balance, burnout, goals and priorities"),
     line("/guides/areas-of-life", "Areas of life", "what the 6 areas of life are and how to balance them"),
