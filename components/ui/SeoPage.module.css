@@ -94,7 +94,12 @@
 }
 
 /* the other product's mark: inside the small chip (on a white square) and in the banner tile */
-.initial:has(svg) { background: #fff; }
+.initial:has(svg), .initial:has(img) { background: #fff; }
+img.initialMark { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+img.tileBrand { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+img.hubMark { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.hubTile:has(img) { overflow: hidden; }
+.tile:has(img) { overflow: hidden; }
 .initialMark { width: 16px; height: 16px; display: block; }
 .tileBrand { width: 52%; height: auto; display: block; }
 
