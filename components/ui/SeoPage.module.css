@@ -7,7 +7,6 @@
 .table tbody th { color: var(--ink); font-weight: 500; }
 .table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
 .caption { font-size: var(--fs-small); color: var(--muted); }
-.sources h2 { font-size: var(--fs-h3); }
 
 /* comparison pages: verdict pair, a dark comparison band, then two strength cards */
 .wide.wide.wide { max-width: calc(72rem + 2 * var(--gutter)); }
@@ -98,3 +97,15 @@
 .initial:has(svg) { background: #fff; }
 .initialMark { width: 16px; height: 16px; display: block; }
 .tileBrand { width: 52%; height: auto; display: block; }
+
+/* /compare hub: the roundup as one wide card, then a grid of "Elegix vs …" cards */
+.hubFeature { display: grid; gap: 8px; margin-top: clamp(32px, 4vw, 56px); padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-l); background: radial-gradient(60% 120% at 90% 120%, rgba(0, 154, 68, .5), transparent 70%), #000; color: #fff; text-decoration: none; }
+.hubFeature .hubText { color: rgba(255, 255, 255, .72); }
+.hubGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.hubCard { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px; border: 1px solid var(--line, rgba(0, 0, 0, .1)); border-radius: var(--radius-l); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+.hubCard:hover { border-color: var(--green); transform: translateY(-2px); }
+.hubTile { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 6px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 8px 20px rgba(0, 0, 0, .08); font-size: 26px; font-weight: 500; }
+.hubMark { width: 30px; height: 30px; display: block; }
+.hubTitle { font-size: var(--fs-h3, 22px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.hubText { color: var(--muted, rgba(0, 0, 0, .6)); line-height: 1.5; }
+.hubMore { margin-top: auto; padding-top: 6px; color: var(--green); font-weight: 500; }

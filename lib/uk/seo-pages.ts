@@ -2,11 +2,13 @@
  * Ukrainian text for the tool, comparison and roundup pages (lib/seo-pages.ts), under the same keys.
  * Paths in [words](/path) links are English paths: the Lang link adds /uk.
  */
+import { comparePagesOf } from "@/lib/compare-more";
 import type { SeoPage, SeoPagePath } from "@/lib/seo-pages";
 
 const LAUNCH = "Elegix зараз у ранньому доступі для iOS і Android. Люди зі списку раннього доступу отримують його першими, у порядку реєстрації, і 3 місяці Premium безкоштовно на старті.";
 
 export const UK_SEO_PAGES: Record<SeoPagePath, SeoPage> = {
+  ...comparePagesOf("uk"),
   "/tools/wheel-of-life-calculator": {
     short: "Калькулятор колеса життя",
     title: "Колесо життя онлайн: безкоштовний калькулятор і шаблон для друку",
@@ -129,9 +131,6 @@ export const UK_SEO_PAGES: Record<SeoPagePath, SeoPage> = {
       { q: "Як часто проходити тест?", a: "Раз на місяць достатньо. Порівняння цього місяця з минулим скаже більше, ніж один результат." },
       { q: "Чим стрес відрізняється від вигорання?", a: "Стрес — це зазвичай забагато: забагато вимог, забагато терміновості. Вигорання більше схоже на замало: замало сил, замало небайдужості, замало відчуття, що твої зусилля мають сенс. Стрес може перейти у вигорання, якщо триває місяцями без відновлення." },
     ],
-    sources: [
-      { label: "ВООЗ: Burn-out an occupational phenomenon (2019)", url: "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" },
-    ],
   },
 
   "/tools/new-year-plan": {
@@ -250,9 +249,6 @@ export const UK_SEO_PAGES: Record<SeoPagePath, SeoPage> = {
       { q: "Elegix безкоштовний?", a: "Так. Elegix безкоштовний, а Premium — за бажанням. " + LAUNCH },
       { q: "Чи є в Elegix веб- або десктопна версія?", a: "Поки ні. Elegix — застосунок для телефону на iOS і Android." },
     ],
-    sources: [
-      { label: "Notion: плани й ціни", url: "https://www.notion.com/pricing" },
-    ],
   },
 
   "/compare/todoist": {
@@ -319,9 +315,6 @@ export const UK_SEO_PAGES: Record<SeoPagePath, SeoPage> = {
       { q: "Чи може Elegix замінити Todoist?", a: "Для особистих цілей і звичок так. Якщо ти ведеш багато робочих проєктів або ділиш задачі з командою, лиши для цього Todoist, а Elegix використовуй для решти життя." },
       { q: "Чи синхронізується Elegix із Todoist?", a: "Ні. Застосунки не з’єднані. Більшість людей раз на тиждень переносять один крок з Elegix у свій список задач вручну." },
       { q: "Elegix безкоштовний?", a: "Так. Elegix безкоштовний, а Premium — за бажанням. " + LAUNCH },
-    ],
-    sources: [
-      { label: "Todoist: плани й ціни", url: "https://todoist.com/pricing" },
     ],
   },
 
@@ -445,13 +438,6 @@ export const UK_SEO_PAGES: Record<SeoPagePath, SeoPage> = {
       { q: "Чи є безкоштовний застосунок для балансу життя?", a: "Так. Elegix безкоштовний, а Premium — за бажанням, і більшість застосунків у цьому списку мають безкоштовний план. Паперове колесо життя теж безкоштовне." },
       { q: "Колесо життя й застосунок для балансу — це одне й те саме?", a: "Колесо життя — вправа, на якій побудовано багато застосунків для балансу. Застосунок повторює її щотижня й пов’язує з тим, що ти робиш, тож ти бачиш динаміку, а не один знімок." },
       { q: "Чому Elegix перший у списку, який написав Elegix?", a: "Бо ми його робимо й віримо в нього. Ми чесно написали, чого він не вміє, і дали посилання на сайт кожного іншого застосунку, щоб ти міг перевірити сам." },
-    ],
-    sources: [
-      { label: "Griply: what is a life OS", url: "https://griply.app/faq/what-is-a-life-os" },
-      { label: "Notion: плани й ціни", url: "https://www.notion.com/pricing" },
-      { label: "Todoist: плани й ціни", url: "https://todoist.com/pricing" },
-      { label: "Habitica в App Store", url: "https://apps.apple.com/us/app/habitica-gamified-taskmanager/id994882113" },
-      { label: "Finch в App Store", url: "https://apps.apple.com/app/id1528595748" },
     ],
   },
 };

@@ -15,7 +15,8 @@ export async function Footer() {
     { title: t.navigation, links: FOOTER.nav },
     { title: t.elegixFor, links: appLandingsOf(lang).map((p) => ({ href: `/${p.slug}`, label: p.label })) },
     { title: t.freeTools, links: seo("tools") },
-    { title: t.comparisons, links: seo("compare") },
+    // the roundup and the first comparisons; the rest are on /compare
+    { title: t.comparisons, links: [...seo("compare").filter((l) => !l.href.startsWith("/compare/")), ...seo("compare").filter((l) => l.href.startsWith("/compare/")).slice(0, 3), { href: "/compare", label: t.allComparisons }] },
   ];
   return (
     <footer className={`on-dark ${styles.footer}`} data-theme="dark">

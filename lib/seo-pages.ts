@@ -6,11 +6,12 @@
  * English copy here, Ukrainian in lib/uk/seo-pages.ts under the same keys. Text uses the guides' inline markup
  * ([words](/path), **bold**); paths are English paths, the Lang link adds /uk on Ukrainian pages.
  *
- * Facts about other apps come from their own sites and store pages (see `sources`), checked on the `updated` date.
+ * Facts about other apps come from their own sites and store pages, checked on the `updated` date.
  * Prices of other apps are left out on purpose: they change often. Say what each app is good at, fairly.
  */
 import type { Block } from "@/lib/guides";
 import type { Lang } from "@/lib/i18n";
+import { COMPARE_MORE_PATHS, comparePagesOf, type CompareMorePath } from "@/lib/compare-more";
 import { UK_SEO_PAGES } from "@/lib/uk/seo-pages";
 
 /** Interactive pieces a page can place among its blocks (components/ui/SeoTools.tsx). */
@@ -24,6 +25,7 @@ export const SEO_PAGE_PATHS = [
   "/tools/new-year-plan",
   "/compare/notion",
   "/compare/todoist",
+  ...COMPARE_MORE_PATHS,
   "/best-life-balance-apps",
 ] as const;
 
@@ -46,8 +48,6 @@ export type SeoPage = {
   facts?: [string, string, string];
   sections: { h2: string; blocks: SeoBlock[] }[];
   faq: { q: string; a: string }[];
-  /** pages and sites the facts come from */
-  sources?: { label: string; url: string }[];
   /** short name for the footer and llms.txt */
   short: string;
 };
@@ -59,6 +59,7 @@ export const SEO_PAGE_KIND: Record<SeoPagePath, "tools" | "compare"> = {
   "/tools/new-year-plan": "tools",
   "/compare/notion": "compare",
   "/compare/todoist": "compare",
+  ...(Object.fromEntries(COMPARE_MORE_PATHS.map((p) => [p, "compare"])) as Record<CompareMorePath, "compare">),
   "/best-life-balance-apps": "compare",
 };
 
@@ -68,6 +69,7 @@ export const SEO_PAGE_UPDATED = "2026-12-24";
 const LAUNCH = "Elegix is in early access for iOS and Android. People on the early access list get in first, in the order they joined, and get 3 months of Premium free at launch.";
 
 export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
+  ...comparePagesOf("en"),
   "/tools/wheel-of-life-calculator": {
     short: "Wheel of Life calculator",
     title: "Wheel of Life calculator: free online test and printable template",
@@ -190,9 +192,6 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
       { q: "How often should I take it?", a: "Once a month is enough. Comparing this month with last month tells you more than a single result." },
       { q: "What's the difference between stress and burnout?", a: "Stress is usually too much: too many demands, too much urgency. Burnout feels more like too little: too little energy, too little care, too little sense that your effort matters. Stress can lead to burnout when it goes on for months without recovery." },
     ],
-    sources: [
-      { label: "WHO: Burn-out an occupational phenomenon (2019)", url: "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" },
-    ],
   },
 
   "/tools/new-year-plan": {
@@ -311,9 +310,6 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
       { q: "Is Elegix free?", a: "Yes. Elegix is free to use, with an optional Premium plan. " + LAUNCH },
       { q: "Does Elegix have a web or desktop version?", a: "Not yet. Elegix is a phone app for iOS and Android." },
     ],
-    sources: [
-      { label: "Notion: plans and pricing", url: "https://www.notion.com/pricing" },
-    ],
   },
 
   "/compare/todoist": {
@@ -380,9 +376,6 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
       { q: "Can Elegix replace Todoist?", a: "For personal goals and habits, yes. If you manage many work projects or share tasks with a team, keep Todoist for that and use Elegix for the rest of your life." },
       { q: "Does Elegix sync with Todoist?", a: "No. The two apps don't connect. Most people move one step a week from Elegix to their task list by hand." },
       { q: "Is Elegix free?", a: "Yes. Elegix is free to use, with an optional Premium plan. " + LAUNCH },
-    ],
-    sources: [
-      { label: "Todoist: plans and pricing", url: "https://todoist.com/pricing" },
     ],
   },
 
@@ -506,13 +499,6 @@ export const SEO_PAGES_EN: Record<SeoPagePath, SeoPage> = {
       { q: "Is there a free life balance app?", a: "Yes. Elegix is free to use with an optional Premium plan, and most apps on this list have a free plan. A paper Wheel of Life is free too." },
       { q: "Is the Wheel of Life the same as a life balance app?", a: "The Wheel of Life is the exercise many life balance apps are built on. An app repeats it every week and links it to what you do, so you see a trend instead of one snapshot." },
       { q: "Why is Elegix first on a list written by Elegix?", a: "Because we make it and believe in it. We've said what it can't do, and linked every other app's own site so you can check for yourself." },
-    ],
-    sources: [
-      { label: "Griply: what is a life OS", url: "https://griply.app/faq/what-is-a-life-os" },
-      { label: "Notion: plans and pricing", url: "https://www.notion.com/pricing" },
-      { label: "Todoist: plans and pricing", url: "https://todoist.com/pricing" },
-      { label: "Habitica on the App Store", url: "https://apps.apple.com/us/app/habitica-gamified-taskmanager/id994882113" },
-      { label: "Finch on the App Store", url: "https://apps.apple.com/app/id1528595748" },
     ],
   },
 };
