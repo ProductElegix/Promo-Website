@@ -189,12 +189,26 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
             <span className="label">{t.explainerLabel}</span>
             <h2 id="explainer-title" className="display h2">{x.explainer.h2}</h2>
           </div>
-          <div className={styles.explainer}>
-            <p className={styles.explainerLead} data-reveal><Inline text={x.explainer.paragraphs[0]} /></p>
-            <div className={styles.explainerPair}>
-              {x.explainer.paragraphs.slice(1).map((para, i, all) => (
-                <p key={i} className={i === all.length - 1 ? `on-dark ${styles.explainerDark}` : undefined} data-reveal><Inline text={para} /></p>
-              ))}
+          <div className={styles.bento}>
+            <div className={`${styles.bentoPhoto} ${styles.bentoTall} zoom`} data-reveal>
+              <Image src={breaks.explainer[0].src} alt={breaks.explainer[0].alt[lang]} fill sizes="(max-width: 860px) 100vw, 33vw" />
+            </div>
+            <div className={`${styles.bentoCard} ${styles.bentoLead}`} data-reveal>
+              <span className="num">01</span>
+              <p><Inline text={x.explainer.paragraphs[0]} /></p>
+            </div>
+            <div className={`${styles.bentoPhoto} zoom`} data-reveal>
+              <Image src={breaks.explainer[1].src} alt={breaks.explainer[1].alt[lang]} fill sizes="(max-width: 860px) 100vw, 33vw" />
+            </div>
+            <div className={styles.bentoCard} data-reveal>
+              <span className="num">02</span>
+              <p><Inline text={x.explainer.paragraphs[1]} /></p>
+            </div>
+            <div className={`on-dark ${styles.bentoCard} ${styles.bentoDark}`} data-reveal>
+              <ul className={styles.bentoAreas} aria-label={AREA_ORDER.map((a) => c.AREAS[a].short).join(", ")}>
+                {AREA_ORDER.map((a) => <li key={a} style={areaVars(a)} aria-hidden="true"><i />{c.AREAS[a].short}</li>)}
+              </ul>
+              <p><Inline text={x.explainer.paragraphs[2]} /></p>
             </div>
           </div>
         </div>
