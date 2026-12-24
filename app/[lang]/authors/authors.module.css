@@ -1,0 +1,12 @@
+.hero { padding-bottom: 0; }
+.heroInner { max-width: 760px; }
+.group + .group { margin-top: clamp(48px, 6vw, 80px); }
+.groupTitle { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+.card { height: 100%; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; background: var(--paper); border-radius: var(--radius-l); padding: clamp(20px, 2.4vw, 24px); }
+.photo { border-radius: var(--radius-m); }
+.name { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.role { font-size: var(--fs-small); color: var(--muted); margin-top: 2px; }
+.credentials { font-size: var(--fs-small); margin-top: 6px; }
+.bio { font-size: var(--fs-small); line-height: 1.5; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.link { display: inline-block; margin-top: 12px; font-size: var(--fs-small); font-weight: 500; }

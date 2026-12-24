@@ -184,6 +184,7 @@ export default async function About() {
               </li>
             ))}
           </ul>
+          <p className={styles.teamMore}><Link href="/authors" className="btn ghost"><RollText>{t.allAuthors}</RollText></Link></p>
         </div>
       </section>
 
