@@ -10,7 +10,7 @@ import { appLanding, type AppLandingSlug } from "@/lib/app-landings";
 import { Chip } from "@/components/sections/HowItWorks";
 import { ProductReveal } from "@/components/sections/ProductReveal";
 import { APP_CARD_PHOTOS, pagePhotos } from "@/lib/app-landing-cards";
-import { StatementSection, StatementStrip, Words } from "@/components/sections/Opening";
+import { StatementSection, StatementStrip } from "@/components/sections/Opening";
 import Image from "next/image";
 import o from "@/components/sections/Opening.module.css";
 import { Result } from "@/components/sections/Result";
@@ -181,16 +181,35 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
         <ProductReveal screenLabel={heroScreen} />
       </section>
 
-      {/* 2b · the explainer: a plain answer to "what is a … app" */}
+      {/* 2b · the explainer: a plain answer to "what is a … app": the definition as one calm card in the middle,
+             then the usual gap and what Elegix does about it as two cards side by side, the Elegix one dark */}
       <section className={`section ${styles.explainerSection}`} aria-labelledby="explainer-title">
-        <div className={`container ${styles.explainer}`}>
-          <div className={styles.explainerHead} data-reveal>
+        <div className="container">
+          <div className="section-head centered" data-reveal>
             <span className="label">{t.explainerLabel}</span>
-            <h2 id="explainer-title" className={styles.explainerTitle}>{x.explainer.h2}</h2>
+            <h2 id="explainer-title" className="display h2">{x.explainer.h2}</h2>
           </div>
-          <div className={styles.explainerBody}>
-            <p className={styles.explainerLead} data-split-words><Words text={plainText(x.explainer.paragraphs[0])} /></p>
-            {x.explainer.paragraphs.slice(1).map((para, i) => <p key={i} data-reveal><Inline text={para} /></p>)}
+          <div className={styles.bento}>
+            <div className={`${styles.bentoPhoto} ${styles.bentoTall} zoom`} data-reveal>
+              <Image src={breaks.explainer[0].src} alt={breaks.explainer[0].alt[lang]} fill sizes="(max-width: 860px) 100vw, 33vw" />
+            </div>
+            <div className={`${styles.bentoCard} ${styles.bentoLead}`} data-reveal>
+              <span className="num">01</span>
+              <p><Inline text={x.explainer.paragraphs[0]} /></p>
+            </div>
+            <div className={`${styles.bentoPhoto} zoom`} data-reveal>
+              <Image src={breaks.explainer[1].src} alt={breaks.explainer[1].alt[lang]} fill sizes="(max-width: 860px) 100vw, 33vw" />
+            </div>
+            <div className={styles.bentoCard} data-reveal>
+              <span className="num">02</span>
+              <p><Inline text={x.explainer.paragraphs[1]} /></p>
+            </div>
+            <div className={`on-dark ${styles.bentoCard} ${styles.bentoDark}`} data-reveal>
+              <ul className={styles.bentoAreas} aria-label={AREA_ORDER.map((a) => c.AREAS[a].short).join(", ")}>
+                {AREA_ORDER.map((a) => <li key={a} style={areaVars(a)} aria-hidden="true"><i />{c.AREAS[a].short}</li>)}
+              </ul>
+              <p><Inline text={x.explainer.paragraphs[2]} /></p>
+            </div>
           </div>
         </div>
       </section>
@@ -229,7 +248,7 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
       <Compare data={{ eyebrow: t.compareLabel, title: x.compare.title, lede: x.compare.lede, columns: [x.compare.them, "Elegix"], rows: x.compare.rows, line: x.compare.line }} />
 
       {/* 4 · how it works: the home page's tall cards with the app, this page's own steps */}
-      <section className={`section ${styles.tight}`} aria-labelledby="how-title">
+      <section className="section" aria-labelledby="how-title">
         <div className="container">
           <div className="section-head centered" data-reveal>
             <span className="label">{t.howLabel}</span>
@@ -305,10 +324,10 @@ export async function AppLandingPage({ slug }: { slug: AppLandingSlug }) {
 
       {/* 5b · five tips */}
       <section className="section" aria-labelledby="tips-title">
-        <div className={`container ${styles.explainer} ${styles.tipsGrid}`}>
-          <div className={styles.explainerHead} data-reveal>
+        <div className={`container ${styles.tipsGrid}`}>
+          <div className={`section-head centered ${styles.tipsHead}`} data-reveal>
             <span className="label">{t.tipsLabel}</span>
-            <h2 id="tips-title" className={styles.explainerTitle}>{x.tips.h2}</h2>
+            <h2 id="tips-title" className="display h2">{x.tips.h2}</h2>
           </div>
           <div className={styles.tipsPhoto}>
             <Image src={breaks.tips.src} alt={breaks.tips.alt[lang]} fill sizes="(max-width: 860px) 100vw, 35vw" />
