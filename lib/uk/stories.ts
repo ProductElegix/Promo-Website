@@ -90,7 +90,7 @@ export const UK_STORIES: Story[] = [
     description: "Аліна Крупа роками працювала на C-level в IT та iGaming і вимірювала все, крім власного життя. Чому вона пішла і чому стала співзасновницею Elegix.",
     label: "Історія співзасновниці",
     lede: "Роки на C-level навчили мене вимірювати все. Усе, крім власного життя.",
-    media: { ...ALINA.media, alt: "Аліна Крупа, CMO і співзасновниця Elegix, у вечірньому світлі" },
+    media: { ...ALINA.media, alt: "Аліна Крупа, CMO і співзасновниця Elegix, у білій сорочці" },
     author: {
       ...ALINA.author,
       name: "Аліна Крупа",

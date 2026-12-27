@@ -118,7 +118,7 @@ export const STORIES: Story[] = [
     published: "2026-11-20",
     updated: "2026-11-20",
     minutes: 4,
-    media: { src: "/images/alina-krupa.jpg", alt: "Alina Krupa, CMO and co-founder of Elegix, in the evening light", brief: "Alina portrait", ratio: "3 / 2", position: "50% 20%" },
+    media: { src: "/images/alina-krupa.jpg", alt: "Alina Krupa, CMO and co-founder of Elegix, in a white shirt", brief: "Alina portrait", ratio: "3 / 2", position: "50% 20%" },
     author: {
       name: "Alina Krupa",
       role: "CMO & Co-founder of Elegix",
