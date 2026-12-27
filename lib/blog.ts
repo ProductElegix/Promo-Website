@@ -472,6 +472,124 @@ export const POSTS: BlogPost[] = [
       text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    slug: "how-to-be-a-ten-out-of-ten",
+    person: "Edward Korytskyi",
+    title: "10 tips on how to be a 10 out of 10",
+    metaTitle: "How to be a 10 out of 10: 10 things worth investing in",
+    description: "Elegix founder Edward Korytskyi on what makes a person a real 10 out of 10: languages, sport, sleep, checkups, books, skills that pay, priorities, people, and a weekly look at your whole life.",
+    label: "Blog",
+    lede: "Not looks and not luck. Ten boring investments in yourself that pay back every year.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    minutes: 9,
+    media: { src: "/images/about-hero.jpg", alt: "A man sitting on a cliff edge, looking out over misty mountains at dawn", brief: "Blog cover · a person who chose themselves", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    takeaways: [
+      "Being a 10 out of 10 isn't a score from other people. It's what you invest in yourself every week: body, mind, skills and people.",
+      "Health comes first: regular sport, at least 7 hours of sleep and checkups before something hurts.",
+      "Languages, books and skills that pay, like sales, marketing, IT or a blog, grow in value the longer you invest in them.",
+      "None of it works without priorities: fewer things, health ahead of deadlines, and one honest look at all 6 areas of life every week.",
+    ],
+    intro: [
+      { p: "People like to rate each other: a 7, an 8, a 10 out of 10. Usually the rating is about looks, money or status. I think a real 10 out of 10 is something else. It's a person who keeps investing in themselves: in their body, their head, their skills and the people around them." },
+      { p: "I wasn't always like that. At 20 I weighed 48 kilograms, about 106 pounds, worked 20 hours a day and invested only in work. I wrote about it in [my story](/about/stories/why-i-built-elegix). Below are the 10 things I invest in now, and that I'd start with if I had to begin again." },
+    ],
+    sections: [
+      {
+        h2: "1. Learn foreign languages",
+        blocks: [
+          { p: "A language isn't a line on a CV. It's access. About half of all websites are in English, 49.4% of the ones whose language is known, while Ukrainian is 0.6% ([W3Techs](https://w3techs.com/technologies/overview/content_language)). The best courses, books, research and communities are mostly in a language other than your own." },
+          { todo: "Edward: which languages you speak or are learning now, and how you learned them (courses, films, living abroad, talking with people)." },
+          { p: "You don't need talent for this. You need a little every day: 20 minutes with an app, a series without dubbing, a book you've already read in your own language. And sooner or later, real conversations, because a language you only read stays half learned." },
+        ],
+      },
+      {
+        h2: "2. Invest in your body: sport",
+        blocks: [
+          { p: "Sport is what pulled me out of burnout. I started at home, moved to calisthenics, then to the gym. In a year I went from 48 to 65 kilograms, about 143 pounds. Now I do 10 pull-ups with 25 kilograms of added weight, and I hold a handstand, even though it didn't work for months." },
+          { img: { src: "/images/blog/burnout-pull-up.jpg", alt: "A man doing pull-ups on an outdoor bar", ratio: "3 / 2" } },
+          { p: "The minimum is smaller than it seems. The WHO recommends 150 to 300 minutes of moderate activity a week for adults, plus strength training at least twice a week ([WHO](https://www.who.int/news-room/fact-sheets/detail/physical-activity)). That's about 20 to 40 minutes a day. A walk counts. What matters is not the perfect program but a habit you don't skip." },
+        ],
+      },
+      {
+        h2: "3. Sleep as if it's part of the job",
+        blocks: [
+          { p: "Once, because of a deadline, I didn't sleep for 5 days straight. The project didn't get done faster. By the end I couldn't function at all, and then I slept for 2 days. Since then I don't treat sleep as a reserve I can borrow from." },
+          { p: "The CDC recommends at least 7 hours a night for adults, and about a third of American adults don't get that ([CDC](https://archive.cdc.gov/www_cdc_gov/media/releases/2016/p0215-enough-sleep.html)). Sleep is the cheapest investment on this list: it costs nothing and makes everything else work better, from training to decisions." },
+          { p: "What helps me: going to bed at the same time, no phone in bed and no work late in the evening. Boring, but it works." },
+        ],
+      },
+      {
+        h2: "4. Do checkups before something hurts",
+        blocks: [
+          { p: "Most of us go to the doctor when something already hurts. But many problems don't hurt for years. High blood pressure affects 1 in 3 adults worldwide, and nearly half of people who have it don't know ([WHO](https://www.who.int/en/news/item/19-09-2023-first-who-report-details-devastating-impact-of-hypertension-and-ways-to-stop-it))." },
+          { p: "So once a year I'd do a basic check: blood pressure, a general blood test, sugar and cholesterol, a dentist. Which tests make sense for your age is a question for your doctor, not for a blog. The point is to go while you're healthy, not only when you're not." },
+          { todo: "Edward: which checkups you do yourself and how often, or one thing a checkup showed you in time." },
+        ],
+      },
+      {
+        h2: "5. Invest in your mind: books, psychology, philosophy",
+        blocks: [
+          { p: "A book is the cheapest way to borrow someone's 20 years of experience. One book, Essentialism by Greg McKeown, changed how I choose projects more than any course did." },
+          { img: { src: "/images/area-growth.jpg", alt: "A stack of books on a green armchair next to plants", ratio: "3 / 2" } },
+          { p: "There's even a link with health. In a Yale study of 3,635 people over 50, those who read books lived about 23 months longer than those who didn't read at all ([Bavishi, Slade and Levy, 2016](https://ideas.repec.org/a/eee/socmed/v164y2016icp44-48.html)). It's a link, not proof that books add years, but it's a nice one." },
+          { p: "I'd read three kinds of books. **Psychology**, to understand why you do what you do and how habits and emotions work. **Philosophy**, to have your own answer to the question of what a good life is. And books on your craft, so that the next tip works." },
+          { todo: "Edward: 2 or 3 books on psychology or philosophy that changed something for you, and what exactly." },
+        ],
+      },
+      {
+        h2: "6. Invest in skills that pay",
+        blocks: [
+          { p: "Some skills raise your value in any job and any country. I'd name four: **selling**, **marketing**, **IT** and **a blog**. Selling teaches you to explain why something is worth it. Marketing teaches you to find the people it's for. IT gives you tools, and a blog gives you a voice and people who know you." },
+          { p: "These are high-income skills: they're paid well because few people do them well. And the market keeps moving. Employers expect 39% of the key skills needed at work to change by 2030, and the fastest-growing are AI and big data, networks and cybersecurity, and technological literacy ([World Economic Forum](https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-jobs-of-the-future-and-the-skills-you-need-to-get-them/))." },
+          { p: "My rule is simple: one skill at a time, and in practice, not only in theory. Sell something small, run one ad campaign, build one simple page, publish ten posts. You learn more from one real attempt than from three courses." },
+        ],
+      },
+      {
+        h2: "7. Set priorities",
+        blocks: [
+          { p: "For a long time I thought the problem was time management: tighter schedules, more apps, a smarter to-do list. It didn't help, because there were simply too many things. What helped was the opposite: **I stopped taking projects I didn't need.**" },
+          { p: "A priority is not what you add to the list. It's what you're ready to remove for it. If everything is important, nothing is. So when I take on something new, I ask one question: what am I giving up for it? If the answer is sleep, sport or people, I don't take it." },
+          { p: "If you find it hard to choose, there's a separate guide on [how to choose priorities in life](/guides/how-to-choose-priorities-in-life)." },
+        ],
+      },
+      {
+        h2: "8. Put your health at the top of your priorities",
+        blocks: [
+          { p: "This is the tip I'd underline twice. Health is the area that pays for every other one. Without it you can't work, train, learn or be there for the people you love." },
+          { p: "In practice, it means one thing: when health and a deadline compete, health wins. Training is in the calendar like a meeting. Sleep isn't moved for \"one more hour of work\". A checkup isn't put off until \"after the launch\". I learned this at 48 kilograms. I hope you learn it earlier." },
+          { p: "That's also why our team works [four days a week with Wednesday off](/blog/four-day-week-wednesday-off). It's a rule that puts people ahead of work, not after it." },
+        ],
+      },
+      {
+        h2: "9. Invest in people",
+        blocks: [
+          { p: "When you're busy with yourself and your work, people quietly fall off first. Friends you haven't called in months, parents you see on holidays, a partner who gets what's left of you in the evening." },
+          { img: { src: "/images/area-people.jpg", alt: "Friends clinking glasses of red wine over dinner", ratio: "3 / 2" } },
+          { p: "The Harvard Study of Adult Development has followed people for more than 85 years. The best predictor of who would be happy and healthy at 80 wasn't money or success. In the words of its director, Robert Waldinger, \"it was satisfaction in their relationships\" ([Harvard Gazette](https://news.harvard.edu/gazette/story/2023/02/work-out-daily-ok-but-how-socially-fit-are-you/))." },
+          { p: "So I treat relationships like training: regularly and on purpose. One call a week to someone you miss, one evening without phones, one plan with friends that you don't cancel." },
+        ],
+      },
+      {
+        h2: "10. Look at your whole life once a week",
+        blocks: [
+          { p: "Everything above has one weak spot: it's easy to invest in one area and forget the others. That's how I once invested everything in work and lost my health. And people who live in the gym sometimes forget about money or friends." },
+          { p: "So the last tip is about balance. Once a week, look honestly at all 6 areas of your life: health, relationships, spirituality, leisure, growth, and finance and career. Not to be perfect in each, but to see which one you've stopped noticing. Start with the [Wheel of Life](/guides/wheel-of-life), and make it a habit with a short [weekly review](/guides/weekly-review)." },
+          { p: "To me, a 10 out of 10 isn't a person who has everything. It's a person who chooses where their time goes, every week. In Valencian, Elegix means \"choose\". That's exactly why I'm building it." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What does it mean to be a 10 out of 10?", a: "It's less about looks or status and more about what you invest in yourself: health, a sharp mind, skills that pay, good relationships and clear priorities. A 10 out of 10 is someone who keeps growing in all areas of life, not only in one." },
+      { q: "Where should I start if I want to improve myself?", a: "Start with health: regular sleep, a little movement every day and a basic checkup. Everything else, from learning to work, goes better on top of it. Then pick one more area, like a language or a skill, and invest a little in it every day." },
+      { q: "What are high-income skills?", a: "Skills that are paid well because they're in demand and few people do them well, like selling, marketing, programming and other IT skills, and building an audience with a blog. The World Economic Forum names AI and big data, cybersecurity and technological literacy among the fastest-growing skills to 2030." },
+    ],
+    related: ["wheel-of-life", "how-to-choose-priorities-in-life", "goals-for-every-area-of-life"],
+    cta: {
+      title: "See which area you invest in, and *which one you forgot*",
+      text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
 
 export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}`;
