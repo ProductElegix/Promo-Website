@@ -148,27 +148,27 @@ export const FACTS = [
   { value: "1", caption: "balance score" },
   { value: "2 min", caption: "to set up" },
   { value: "1 min", caption: "weekly check-in" },
-  { value: "Free", caption: "iOS & Android" },
+  { value: "Easy-to-use app", caption: "iOS & Android" },
 ];
 
 // 2
 export const PROBLEM = {
-  eyebrow: "Sound familiar?",
-  title: "You close every task. So why does life feel *off*?",
-  text: "Your inbox is at zero. Your gym bag hasn't moved in three weeks. You keep meaning to call your parents. You're ==productive==, just not ==balanced==.",
+  eyebrow: "We know what keeps nagging at you. Do you?",
+  title: "Your days have long turned into a marathon of tasks and worries. So why does it feel like something important is *passing you by*?",
+  text: "Your inbox is at zero. Your gym bag has sat untouched for three weeks. You promise your parents, again, that you'll call tomorrow. You're ==productive==. But are you ==doing well== at this pace?",
   cards: [
-    { area: "meaning" as AreaKey, text: "Your last real day off? Can't remember.", src: "/images/area-meaning.jpg" },
-    { area: "health" as AreaKey, text: "Sleep is the first thing to go.", src: "/images/how-score.jpg" },
-    { area: "people" as AreaKey, text: "Friends stopped asking you out.", src: "/images/area-people.jpg" },
-    { area: "hobby" as AreaKey, text: "Hobbies turned into someday.", src: "/images/area-hobby.jpg" },
+    { area: "meaning" as AreaKey, text: "When did a day last belong only to you?", src: "/images/area-meaning.jpg" },
+    { area: "health" as AreaKey, text: "You're always short on sleep.", src: "/images/how-score.jpg" },
+    { area: "people" as AreaKey, text: "Invitations from friends have become rare.", src: "/images/area-people.jpg" },
+    { area: "hobby" as AreaKey, text: "Hobbies that once brought you joy are waiting for their someday.", src: "/images/area-hobby.jpg" },
   ],
-  closing: "Burnout doesn't arrive in a day. It builds quietly in the parts of your life you stopped looking at.",
+  closing: "Burnout doesn't set in overnight. It builds quietly in the areas of life you no longer have the energy for.",
 };
 
 // 2b. One life, six areas: a stack of photos that fans out around the headline while scrolling
 export const SPREAD = {
-  title: "Six areas. *One life.*",
-  text: "Elegix keeps all six in view, so none of them slips quietly.",
+  title: "Six areas. *Your life.*",
+  text: "No area slips out of sight. Elegix shows you where it's time to restore your balance.",
   photos: [
     { area: "health" as AreaKey, src: "/images/area-health.jpg", alt: "A man running on a track at sunrise" },
     { area: "career" as AreaKey, src: "/images/area-career.jpg", alt: "A woman working on a laptop at a wooden table" },
@@ -197,8 +197,8 @@ export const COMPARE = {
 // 4 · How it works: the 6 areas, then three steps shown as cards with the app inside
 export const HOW = {
   label: "How it works",
-  title: "Know your balance. Change what happens *next*.",
-  lede: "Every goal, habit and task belongs to one of 6 life areas. Together they make your Life Balance score.",
+  title: "Feel your balance. Choose what comes *next*.",
+  lede: "Every goal, habit and task has its place among the six life areas. Together they show how balanced your life is.",
   more: { href: "/about", label: "Learn more about Elegix" },
   steps: [
     {
