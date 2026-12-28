@@ -509,6 +509,7 @@ export const POSTS: BlogPost[] = [
           { p: "Sport is what pulled me out of burnout. I started at home, moved to calisthenics, then to the gym. In a year I went from 48 to 65 kilograms, about 143 pounds. Now I do 10 pull-ups with 25 kilograms of added weight, and in calisthenics I hold a handstand and do handstand push-ups, even though the handstand alone didn't work for months." },
           { img: { src: "/images/blog/tenoften-mirror.jpg", alt: "Edward Korytskyi from behind, taking a photo of his back in a round mirror", ratio: "3 / 2" } },
           { p: "I always pull my team and my friends into sport too. I want to be around people who value their body and their health, because we only get one, and it's on us to look after it." },
+          { team: { person: "Alina Krupa", draft: true, text: "Alina's own words: how Edward got her into sport, and what changed for her since." } },
           { p: "The minimum is smaller than it seems. The WHO recommends 150 to 300 minutes of moderate activity a week for adults, plus strength training at least twice a week ([WHO](https://www.who.int/news-room/fact-sheets/detail/physical-activity)). That's about 20 to 40 minutes a day. A walk counts. What matters is not the perfect program but a habit you don't skip." },
         ],
       },
@@ -536,6 +537,7 @@ export const POSTS: BlogPost[] = [
           { p: "There's even a link with health. In a Yale study of 3,635 people over 50, those who read books lived about 23 months longer than those who didn't read at all ([Bavishi, Slade and Levy, 2016](https://ideas.repec.org/a/eee/socmed/v164y2016icp44-48.html)). It's a link, not proof that books add years, but it's a nice one." },
           { p: "I'd read three kinds of books. **Psychology**, to understand why you do what you do and how habits and emotions work. **Philosophy**, to have your own answer to the question of what a good life is. And books on your craft, so that the next tip works." },
           { p: "Besides Essentialism, two more books changed something for me: The Diary of a CEO by Steven Bartlett and The Psychology of Money by Morgan Housel." },
+          { team: { person: "Yevhenii Bohomol", draft: true, text: "Yevhenii's own words: a book or a habit of learning that changed something for him." } },
         ],
       },
       {
@@ -561,6 +563,7 @@ export const POSTS: BlogPost[] = [
           { p: "This is the tip I'd underline twice. Health is the area that pays for every other one. Without it you can't work, train, learn or be there for the people you love." },
           { p: "In practice, it means one thing: when health and a deadline compete, health wins. Training is in the calendar like a meeting. Sleep isn't moved for \"one more hour of work\". A checkup isn't put off until \"after the launch\". I learned this at 48 kilograms. I hope you learn it earlier." },
           { p: "That's also why our team works [four days a week with Wednesday off](/blog/four-day-week-wednesday-off). It's a rule that puts people ahead of work, not after it." },
+          { team: { person: "Maksym Zhuravskyi", draft: true, text: "Maksym's own words: a result of his since he started putting health and training first." } },
         ],
       },
       {
@@ -580,12 +583,6 @@ export const POSTS: BlogPost[] = [
           { p: "To me, a 10 out of 10 isn't a person who has everything. It's a person who chooses where their time goes, every week. In Valencian, Elegix means \"choose\". That's exactly why I'm building it." },
         ],
       },
-    ],
-    // Placeholders until each person sends their own words: shown on previews only, never in production.
-    comments: [
-      { person: "Alina Krupa", draft: true, text: "Alina's own words: how Edward got her into sport, or what she invests in herself now." },
-      { person: "Maksym Zhuravskyi", draft: true, text: "Maksym's own words: a result of his since he started training with the team." },
-      { person: "Yevhenii Bohomol", draft: true, text: "Yevhenii's own words: which of the 10 tips works best for him, and what it changed." },
     ],
     faq: [
       { q: "What does it mean to be a 10 out of 10?", a: "It's less about looks or status and more about what you invest in yourself: health, a sharp mind, skills that pay, good relationships and clear priorities. A 10 out of 10 is someone who keeps growing in all areas of life, not only in one." },

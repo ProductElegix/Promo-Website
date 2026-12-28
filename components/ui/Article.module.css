@@ -180,3 +180,9 @@
 /* blog posts: a spot where the author should add a real fact; previews only (lib/drafts.ts) */
 .todo { background: #fff4b8; border: 1px dashed #c9a400; border-radius: var(--radius-m); padding: 14px 18px; font-size: var(--fs-small) !important; color: var(--ink) !important; }
 .todo strong { font-weight: 500; letter-spacing: 0.04em; margin-right: 6px; }
+
+/* blog posts: a quote from someone on the team inside the text, with their photo */
+.teamQuote figcaption { display: flex; align-items: center; gap: 12px; }
+.teamPhoto { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+.teamDraft { outline: 1px dashed #c9a400; outline-offset: 6px; border-radius: 4px; }
+.teamBadge { margin-left: auto; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; background: #ffe254; color: #111; padding: 3px 8px; border-radius: 6px; }

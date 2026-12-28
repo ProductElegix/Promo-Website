@@ -11,6 +11,7 @@ import { contentOf } from "@/lib/l10n";
 import { getLang } from "@/lib/lang";
 import { langMeta } from "@/lib/meta";
 import { ui } from "@/lib/ui";
+import { teamMember } from "@/lib/blog";
 import type { Lang } from "@/lib/i18n";
 import { authorHref, expertHref } from "@/lib/authors";
 import { OG_IMAGE, SITE_URL, founderPerson } from "@/lib/site";
@@ -93,7 +94,23 @@ export function articleMetadata(g: Omit<Guide, "related" | "areas">, path: strin
   };
 }
 
-export function BlockView({ b }: { b: Block }) {
+export function BlockView({ b, lang = "en" }: { b: Block; lang?: Lang }) {
+  if ("team" in b) {
+    if (b.team.draft && !SHOW_DRAFTS) return null;
+    const m = teamMember(lang, b.team.person);
+    if (!m) return null;
+    const t = ui(lang);
+    return (
+      <figure className={`${styles.quote} ${styles.teamQuote} ${b.team.draft ? styles.teamDraft : ""}`}>
+        <blockquote><p>“{b.team.text}”</p></blockquote>
+        <figcaption>
+          {m.photo ? <Image src={m.photo} alt="" width={40} height={40} className={styles.teamPhoto} /> : null}
+          <span><strong>{m.name}</strong>, {m.role}</span>
+          {b.team.draft ? <span className={styles.teamBadge}>{t.draft}</span> : null}
+        </figcaption>
+      </figure>
+    );
+  }
   if ("list" in b) return <ul className={styles.list}>{b.list.map((t) => <li key={t}><Inline text={t} /></li>)}</ul>;
   if ("steps" in b) {
     return (
@@ -267,12 +284,12 @@ export async function Article({ guide: g, path: plainPath, parent, related, auth
               <ul className={styles.list}>{takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
             </section>
           )}
-          {g.intro?.length ? <div className={styles.intro}>{g.intro.map((b, i) => <BlockView key={`intro-${i}`} b={b} />)}</div> : null}
+          {g.intro?.length ? <div className={styles.intro}>{g.intro.map((b, i) => <BlockView key={`intro-${i}`} b={b} lang={lang} />)}</div> : null}
           {g.sections.map((s, si) => (
             <Fragment key={s.h2}>
               <section id={anchor(s.h2)}>
                 <h2>{s.h2}<a href={`#${anchor(s.h2)}`} className={styles.anchor} aria-label={t.linkTo(s.h2)}>#</a></h2>
-                {s.blocks.map((b, i) => <BlockView key={i} b={b} />)}
+                {s.blocks.map((b, i) => <BlockView key={i} b={b} lang={lang} />)}
               </section>
               {si === midAfter && (
                 <aside className={`on-dark ${styles.midCta}`} aria-labelledby="mid-cta-title">
