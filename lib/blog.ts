@@ -509,7 +509,7 @@ export const POSTS: BlogPost[] = [
           { p: "Sport is what pulled me out of burnout. I started at home, moved to calisthenics, then to the gym. In a year I went from 48 to 65 kilograms, about 143 pounds. Now I do 10 pull-ups with 25 kilograms of added weight, and in calisthenics I hold a handstand and do handstand push-ups, even though the handstand alone didn't work for months." },
           { img: { src: "/images/blog/tenoften-mirror.jpg", alt: "Edward Korytskyi from behind, taking a photo of his back in a round mirror", ratio: "3 / 2" } },
           { p: "I always pull my team and my friends into sport too. I want to be around people who value their body and their health, because we only get one, and it's on us to look after it." },
-          { team: { person: "Alina Krupa", draft: true, text: "Edward never lectured me about sport, he just kept inviting me to train with him. A few months in, I noticed I had more energy at work, and now training is simply part of my week, not a feat." } },
+          { team: { person: "Alina Krupa", draft: true, text: "Edward and I work online, so our only shared gym is a chat: he sends his workouts and waits for mine. No lectures, just every day. A few months in, I noticed I had more energy at work, and now training is simply part of my week, not a feat." } },
           { p: "The minimum is smaller than it seems. The WHO recommends 150 to 300 minutes of moderate activity a week for adults, plus strength training at least twice a week ([WHO](https://www.who.int/news-room/fact-sheets/detail/physical-activity)). That's about 20 to 40 minutes a day. A walk counts. What matters is not the perfect program but a habit you don't skip." },
         ],
       },
