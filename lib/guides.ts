@@ -26,7 +26,10 @@ export type Block =
   /** app screens side by side (2 to 4 tall phone images), with an optional caption under the row */
   | { screens: { src: string; alt: string }[]; caption?: string }
   /** a published quote from an outside expert: their exact words, who they are and where they said it (shown and listed under Sources) */
-  | { quote: { text: string; by: string; role: string; source: string; url: string } };
+  | { quote: { text: string; by: string; role: string; source: string; url: string } }
+  /** blog posts: a quote from someone on the team in the middle of the text (English name as in TEAM.members).
+   *  `draft: true` marks placeholder words: shown on previews only, never in production */
+  | { team: { person: string; text: string; draft?: boolean } };
 
 /** Interactive tools (components/ui/GuideTool.tsx). They live on the Tools page (/tools), never inside a guide:
  *  a guide links to one in a sentence, like [free hours calculator](/tools#hours-calculator). */

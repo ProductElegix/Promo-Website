@@ -41,3 +41,6 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | blog/privacy-cover.jpg | [王 大洪](https://unsplash.com/@mr_wdh) | https://unsplash.com/photos/sunlight-streams-through-sheer-curtains-on-a-window-ninCiZ_k6jI |
 | blog/privacy-mailboxes.jpg | [KC Shum](https://unsplash.com/@kcshum) | https://unsplash.com/photos/row-of-dark-metal-mailboxes-with-numbers-gSHHRgFnf2w |
 | blog/privacy-street-photo.jpg | [Juan Di Nella](https://unsplash.com/@juandinella) | https://unsplash.com/photos/man-taking-photo-of-street-using-smartphone-tWHK9gaKnTw |
+| blog/tenoften-cover.jpg | Edward (Elegix founder), own photo | — |
+| blog/tenoften-mirror.jpg | Edward (Elegix founder), own photo | — |
+| blog/tenoften-books.jpg | Edward (Elegix founder), own photo | — |
