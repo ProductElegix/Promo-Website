@@ -483,7 +483,7 @@ export const POSTS: BlogPost[] = [
     published: "2026-12-27",
     updated: "2026-12-27",
     minutes: 9,
-    media: { src: "/images/about-hero.jpg", alt: "A man sitting on a cliff edge, looking out over misty mountains at dawn", brief: "Blog cover · a person who chose themselves", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    media: { src: "/images/blog/tenoften-cover.jpg", alt: "Atomic Habits, The Psychology of Money and The Diary of a CEO lying on a bed", brief: "Blog cover · Edward's books", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
     takeaways: [
       "Being a 10 out of 10 isn't a score from other people. It's what you invest in yourself every week: body, mind, skills and people.",
       "Health comes first: regular sport, at least 7 hours of sleep and checkups before something hurts.",
@@ -499,15 +499,16 @@ export const POSTS: BlogPost[] = [
         h2: "1. Learn foreign languages",
         blocks: [
           { p: "A language isn't a line on a CV. It's access. About half of all websites are in English, 49.4% of the ones whose language is known, while Ukrainian is 0.6% ([W3Techs](https://w3techs.com/technologies/overview/content_language)). The best courses, books, research and communities are mostly in a language other than your own." },
-          { todo: "Edward: which languages you speak or are learning now, and how you learned them (courses, films, living abroad, talking with people)." },
+          { p: "Right now I'm learning Spanish. I also know English, I studied German, and I speak two native languages fluently, Ukrainian and Russian. Each new language has opened people, books and work to me that I wouldn't have reached otherwise." },
           { p: "You don't need talent for this. You need a little every day: 20 minutes with an app, a series without dubbing, a book you've already read in your own language. And sooner or later, real conversations, because a language you only read stays half learned." },
         ],
       },
       {
         h2: "2. Invest in your body: sport",
         blocks: [
-          { p: "Sport is what pulled me out of burnout. I started at home, moved to calisthenics, then to the gym. In a year I went from 48 to 65 kilograms, about 143 pounds. Now I do 10 pull-ups with 25 kilograms of added weight, and I hold a handstand, even though it didn't work for months." },
-          { img: { src: "/images/blog/burnout-pull-up.jpg", alt: "A man doing pull-ups on an outdoor bar", ratio: "3 / 2" } },
+          { p: "Sport is what pulled me out of burnout. I started at home, moved to calisthenics, then to the gym. In a year I went from 48 to 65 kilograms, about 143 pounds. Now I do 10 pull-ups with 25 kilograms of added weight, and in calisthenics I hold a handstand and do handstand push-ups, even though the handstand alone didn't work for months." },
+          { img: { src: "/images/blog/tenoften-mirror.jpg", alt: "Edward Korytskyi from behind, taking a photo of his back in a round mirror", ratio: "3 / 2" } },
+          { p: "I always pull my team and my friends into sport too. I want to be around people who value their body and their health, because we only get one, and it's on us to look after it." },
           { p: "The minimum is smaller than it seems. The WHO recommends 150 to 300 minutes of moderate activity a week for adults, plus strength training at least twice a week ([WHO](https://www.who.int/news-room/fact-sheets/detail/physical-activity)). That's about 20 to 40 minutes a day. A walk counts. What matters is not the perfect program but a habit you don't skip." },
         ],
       },
@@ -524,17 +525,17 @@ export const POSTS: BlogPost[] = [
         blocks: [
           { p: "Most of us go to the doctor when something already hurts. But many problems don't hurt for years. High blood pressure affects 1 in 3 adults worldwide, and nearly half of people who have it don't know ([WHO](https://www.who.int/en/news/item/19-09-2023-first-who-report-details-devastating-impact-of-hypertension-and-ways-to-stop-it))." },
           { p: "So once a year I'd do a basic check: blood pressure, a general blood test, sugar and cholesterol, a dentist. Which tests make sense for your age is a question for your doctor, not for a blog. The point is to go while you're healthy, not only when you're not." },
-          { todo: "Edward: which checkups you do yourself and how often, or one thing a checkup showed you in time." },
+          { p: "Myself, I regularly check my teeth and do blood tests. Not because something hurts, but simply to know for sure that everything is okay." },
         ],
       },
       {
         h2: "5. Invest in your mind: books, psychology, philosophy",
         blocks: [
           { p: "A book is the cheapest way to borrow someone's 20 years of experience. One book, Essentialism by Greg McKeown, changed how I choose projects more than any course did." },
-          { img: { src: "/images/area-growth.jpg", alt: "A stack of books on a green armchair next to plants", ratio: "3 / 2" } },
+          { img: { src: "/images/blog/tenoften-books.jpg", alt: "A stack of books: The Psychology of Money, The Diary of a CEO, Atomic Habits and Think and Grow Rich", ratio: "4 / 5" } },
           { p: "There's even a link with health. In a Yale study of 3,635 people over 50, those who read books lived about 23 months longer than those who didn't read at all ([Bavishi, Slade and Levy, 2016](https://ideas.repec.org/a/eee/socmed/v164y2016icp44-48.html)). It's a link, not proof that books add years, but it's a nice one." },
           { p: "I'd read three kinds of books. **Psychology**, to understand why you do what you do and how habits and emotions work. **Philosophy**, to have your own answer to the question of what a good life is. And books on your craft, so that the next tip works." },
-          { todo: "Edward: 2 or 3 books on psychology or philosophy that changed something for you, and what exactly." },
+          { p: "Besides Essentialism, two more books changed something for me: The Diary of a CEO by Steven Bartlett and The Psychology of Money by Morgan Housel." },
         ],
       },
       {
@@ -543,6 +544,7 @@ export const POSTS: BlogPost[] = [
           { p: "Some skills raise your value in any job and any country. I'd name four: **selling**, **marketing**, **IT** and **a blog**. Selling teaches you to explain why something is worth it. Marketing teaches you to find the people it's for. IT gives you tools, and a blog gives you a voice and people who know you." },
           { p: "These are high-income skills: they're paid well because few people do them well. And the market keeps moving. Employers expect 39% of the key skills needed at work to change by 2030, and the fastest-growing are AI and big data, networks and cybersecurity, and technological literacy ([World Economic Forum](https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-jobs-of-the-future-and-the-skills-you-need-to-get-them/))." },
           { p: "My rule is simple: one skill at a time, and in practice, not only in theory. Sell something small, run one ad campaign, build one simple page, publish ten posts. You learn more from one real attempt than from three courses." },
+          { p: "I went this way myself. I owned a design agency and worked as a senior Product UX/UI designer. Now I build my own startups as an owner, surrounded by strong people. Each step grew out of skills I had invested in before." },
         ],
       },
       {
@@ -578,6 +580,12 @@ export const POSTS: BlogPost[] = [
           { p: "To me, a 10 out of 10 isn't a person who has everything. It's a person who chooses where their time goes, every week. In Valencian, Elegix means \"choose\". That's exactly why I'm building it." },
         ],
       },
+    ],
+    // Placeholders until each person sends their own words: shown on previews only, never in production.
+    comments: [
+      { person: "Alina Krupa", draft: true, text: "Alina's own words: how Edward got her into sport, or what she invests in herself now." },
+      { person: "Maksym Zhuravskyi", draft: true, text: "Maksym's own words: a result of his since he started training with the team." },
+      { person: "Yevhenii Bohomol", draft: true, text: "Yevhenii's own words: which of the 10 tips works best for him, and what it changed." },
     ],
     faq: [
       { q: "What does it mean to be a 10 out of 10?", a: "It's less about looks or status and more about what you invest in yourself: health, a sharp mind, skills that pay, good relationships and clear priorities. A 10 out of 10 is someone who keeps growing in all areas of life, not only in one." },
