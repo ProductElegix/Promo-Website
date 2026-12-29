@@ -17,6 +17,7 @@ function entries(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/stories`, lastModified: newest(STORIES.map((s) => s.updated)), changeFrequency: "weekly" as const, priority: 0.7 },
     ...STORIES.map((s) => ({ url: `${SITE_URL}${storyHref(s)}`, lastModified: new Date(s.updated), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE_URL}/guides`, lastModified: guidesUpdated, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/guides/areas-of-life`, lastModified: new Date("2026-11-21"), changeFrequency: "monthly" as const, priority: 0.7 },

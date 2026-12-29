@@ -1,12 +1,17 @@
 /**
- * Personal stories (/about/stories/…): one long-form page per person on the team, in their own words.
- * Each one renders with the same Article layout as the guides and ends in the waitlist.
+ * Personal stories (/about/stories/…): one long-form page per person, in their own words. The team first,
+ * then real people who use Elegix (beta testers, waitlist members) as they send their stories in from /stories.
+ * Each one renders with the same Article layout as the guides and ends in the waitlist. /stories lists them all:
+ * a quote slider, a filter by life area and a card per story.
+ *
+ * Only real people, real words and real numbers. Never invent a person, a quote, a result or wheel scores:
+ * leave `result`, `facts` or `wheel` out until the person gives them to us.
  *
  * To add someone's story: add an entry below with `person` matching their name in TEAM (lib/content.ts).
  * Their team card on /about then gets a "Read story" link and the page joins the sitemap. People without
  * an entry simply have no link, so nothing half-written is ever published.
  */
-import type { MediaSlot } from "@/lib/content";
+import type { AreaKey, MediaSlot } from "@/lib/content";
 import type { Block, Guide } from "@/lib/guides";
 
 export type Author = {
@@ -25,6 +30,16 @@ export type Story = Omit<Guide, "related" | "areas"> & {
   intro: Block[];
   /** slugs of guides to link at the end */
   related: string[];
+  /** the life areas the story is about: tags on its card and the filter on /stories */
+  areas: AreaKey[];
+  /** one line from the story, in their own words, for the quote slider on /stories */
+  quote: string;
+  /** a result in personal terms, big on the card and beside the story, e.g. { value: "+17 kg", label: "in a year after burnout" } */
+  result?: { value: string; label: string };
+  /** short facts beside the story: age, where they live, what they do, the area that slipped */
+  facts?: { label: string; value: string }[];
+  /** their own Wheel of Life scores (AREA_ORDER, 1–10) before and after, only as the person rated them */
+  wheel?: { before: { label: string; scores: number[] }; after: { label: string; scores: number[] } };
 };
 
 const EDWARD_PHOTO: MediaSlot = { src: "/images/founder.jpg", alt: "Edward Korytskyi, founder of Elegix, smiling in a white T-shirt in front of tropical greenery", brief: "Founder portrait", ratio: "3 / 2" };
@@ -42,6 +57,15 @@ export const STORIES: Story[] = [
     updated: "2026-11-20",
     minutes: 6,
     media: EDWARD_PHOTO,
+    areas: ["health", "career"],
+    quote: "You don't have to make it to everything, only to what's yours.",
+    result: { value: "+17 kg", label: "in a year, from 48 to 65 kg" },
+    facts: [
+      { label: "Age", value: "23" },
+      { label: "Lives", value: "Roatán, Honduras" },
+      { label: "Does", value: "Founder of Elegix and Builders Node" },
+      { label: "The area that slipped", value: "Health" },
+    ],
     author: {
       name: "Edward Korytskyi",
       role: "Founder of Elegix",
@@ -119,6 +143,13 @@ export const STORIES: Story[] = [
     updated: "2026-11-20",
     minutes: 4,
     media: { src: "/images/alina-krupa.jpg", alt: "Alina Krupa, CMO and co-founder of Elegix, in a white shirt", brief: "Alina portrait", ratio: "3 / 2", position: "50% 20%" },
+    areas: ["career", "people"],
+    quote: "I could spend hours finding where a business was losing resources, and never notice where my own were going.",
+    facts: [
+      { label: "Background", value: "C-level in IT and iGaming" },
+      { label: "Does", value: "CMO & Co-founder of Elegix" },
+      { label: "The area that slipped", value: "Everything outside work" },
+    ],
     author: {
       name: "Alina Krupa",
       role: "CMO & Co-founder of Elegix",

@@ -204,3 +204,36 @@ export async function notifyTeam(cfg: Config, s: Signup, isNew: boolean, testMod
   if (!res.ok) console.error("[waitlist] team notification failed", res.status);
   return res.ok;
 }
+
+/** A story sent from the form on /stories. */
+export type StorySubmission = { name: string; email: string; area: string | null; story: string; lang: "en" | "uk"; page?: string; at: string };
+
+/** Emails a story from /stories to the team (STORIES_NOTIFY_TO, else the waitlist inbox), with Reply-To set to the person. */
+export async function notifyStory(cfg: Config, s: StorySubmission, testMode = false): Promise<boolean> {
+  const to = process.env.STORIES_NOTIFY_TO?.trim() || process.env.WAITLIST_NOTIFY_TO?.trim() || "mail@elegix.net";
+  if (to === "off") return false;
+  const lines = [
+    `New story from ${s.name} <${s.email}>`,
+    "",
+    s.area ? `Life area: ${s.area}` : "Life area: not picked",
+    `Language: ${s.lang}`,
+    s.page ? `Page: ${s.page}` : "",
+    `Time: ${s.at}`,
+    "",
+    s.story,
+    "",
+    "Reply to this email to ask for a call, a photo and permission to publish. Nothing goes on the site without their yes.",
+  ].filter((l, i, all) => l || all[i - 1] !== "");
+  const form = new FormData();
+  form.append("from", cfg.from);
+  form.append("to", to);
+  form.append("subject", `New story for /stories: ${s.name}`);
+  form.append("text", lines.join("\n"));
+  form.append("h:Reply-To", s.email);
+  form.append("o:tag", "story-submission");
+  form.append("o:tracking", "no");
+  if (testMode) form.append("o:testmode", "yes");
+  const res = await fetch(`${cfg.base}/v3/${cfg.domain}/messages`, { method: "POST", headers: auth(cfg), body: form });
+  if (!res.ok) console.error("[story] notification failed", res.status);
+  return res.ok;
+}
