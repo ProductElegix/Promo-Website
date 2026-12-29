@@ -606,7 +606,7 @@ export const POSTS: BlogPost[] = [
     published: "2026-12-29",
     updated: "2026-12-29",
     minutes: 6,
-    media: { src: "/images/blog/circle-friends.jpg", alt: "Friends lifting a smiling Edward Korytskyi in the evening under string lights", brief: "Blog cover · Edward with friends", ratio: "3 / 2", position: "50% 30%" } satisfies MediaSlot,
+    media: { src: "/images/blog/circle-laptop.jpg", alt: "Edward’s laptop with app mockups in a coworking space", brief: "Blog cover · Edward’s laptop", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
     takeaways: [
       "Habits, ambitions and even weight spread through the people around you, so your circle is one of your biggest decisions.",
       "I deliberately look for people smarter than me: when hiring, on projects and in startup incubators.",
@@ -623,7 +623,7 @@ export const POSTS: BlogPost[] = [
         blocks: [
           { p: "It happened when I started my design studio. I quickly understood that if I hired people weaker than me, the studio would never grow past me. So I started looking for stronger people, both to have the right circle and to bring real value to clients." },
           { p: "That’s how I met people from different fields: marketers, salespeople, designers, developers. When I started building my first project, I worked with them on purpose and looked for people much smarter than me." },
-          { img: { src: "/images/blog/circle-laptop.jpg", alt: "Edward’s hand on a laptop showing app mockups in a coworking space", ratio: "3 / 2" } },
+          { img: { src: "/images/blog/circle-friends.jpg", alt: "Friends lifting a smiling Edward Korytskyi in the evening under string lights", ratio: "4 / 5" } },
           { p: "Then came startup incubators. That was the first time I was surrounded by people just as driven, all building something of their own. Nobody asked why you’d bother. Everyone asked how they could help." },
         ],
       },
