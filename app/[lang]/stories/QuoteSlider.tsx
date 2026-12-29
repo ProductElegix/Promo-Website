@@ -5,14 +5,14 @@ import Link from "@/components/ui/Lang";
 import { useEffect, useState } from "react";
 import styles from "./stories.module.css";
 
-export type Slide = { quote: string; name: string; role: string; photo?: string; alt: string; position?: string; linkedin?: string; href: string };
+export type Slide = { quote: string; name: string; role: string; photo?: string; alt: string; position?: string; linkedin?: string; href: string; draft?: boolean };
 
 const DURATION = 8000;
 
 /** One quote at a time, big: the person's photo, their words, name, role and a link to the full story.
  *  The bars under it switch slides and show the time left on the current one; it pauses on hover and focus,
  *  and stays put for people who turned motion off. */
-export function QuoteSlider({ slides, readLabel, showLabel }: { slides: Slide[]; readLabel: string; showLabel: string }) {
+export function QuoteSlider({ slides, readLabel, showLabel, draftLabel }: { slides: Slide[]; readLabel: string; showLabel: string; draftLabel: string }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
@@ -30,9 +30,12 @@ export function QuoteSlider({ slides, readLabel, showLabel }: { slides: Slide[];
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <figure className={styles.slide} key={s.href}>
         <div className={styles.slidePhoto}>
-          {s.photo && <Image src={s.photo} alt={s.alt} fill sizes="(max-width: 860px) 100vw, 40vw" style={{ objectPosition: s.position ?? "50% 30%" }} />}
+          {s.photo
+            ? <Image src={s.photo} alt={s.alt} fill sizes="(max-width: 860px) 100vw, 40vw" style={{ objectPosition: s.position ?? "50% 30%" }} />
+            : <span className={styles.initials} role="img" aria-label={s.name}>{s.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>}
         </div>
         <div className={styles.slideText}>
+          {s.draft && <span className={styles.draft}>{draftLabel}</span>}
           <blockquote className={styles.slideQuote}>“{s.quote}”</blockquote>
           <figcaption className={styles.slideWho}>
             <span className={styles.slideName}>

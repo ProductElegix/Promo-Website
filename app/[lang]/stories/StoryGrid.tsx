@@ -11,9 +11,9 @@ import { track } from "@/lib/track";
 import hub from "@/app/[lang]/guides/hub.module.css";
 import styles from "./stories.module.css";
 
-export type StoryCard = { href: string; title: string; text: string; areas: AreaKey[]; name: string; role: string; photo?: string; result?: { value: string; label: string } };
+export type StoryCard = { href: string; title: string; text: string; areas: AreaKey[]; name: string; role: string; photo?: string; result?: { value: string; label: string }; draft?: boolean };
 
-type Labels = { all: string; filter: string; /** "{area}" is replaced with the picked area */
+type Labels = { draft: string; all: string; filter: string; /** "{area}" is replaced with the picked area */
   empty: string; share: string };
 
 /** Every story as a card (area tags, title, summary, the person, their result), filtered by life area.
@@ -58,7 +58,7 @@ export function StoryGrid({ stories, labels }: { stories: StoryCard[]; labels: L
             <li key={s.href}>
               <Link href={s.href} className={styles.card}>
                 <span className={styles.cardTop}>
-                  <AreaTags areas={s.areas} />
+                  <span className={styles.cardTags}>{s.draft && <span className={styles.draft}>{labels.draft}</span>}<AreaTags areas={s.areas} /></span>
                   {s.result && <span className={styles.cardResult}><strong>{s.result.value}</strong>{s.result.label}</span>}
                 </span>
                 <h3>{s.title}</h3>

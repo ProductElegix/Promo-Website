@@ -22,7 +22,7 @@ const T = {
     lede: "Not companies and not success metrics. Real people, in their own words: what slipped, what they changed and what it gave them.",
     read: "Read the stories", shareBtn: "Share your story",
     quotes: "In their own words", showQuote: "Show the quote from",
-    readStory: "Read the story",
+    readStory: "Read the story", draft: "Draft, previews only",
     allTitle: "All stories", filter: "Filter stories by life area", all: "All stories",
     empty: "No stories about {area} yet.", emptyShare: "Be the first to share yours.",
     shareLabel: "Your story", shareTitle: "Tell us how you got your *balance* back",
@@ -43,7 +43,7 @@ const T = {
     lede: "Не компанії й не метрики успіху. Реальні люди своїми словами: що просіло, що вони змінили і що це їм дало.",
     read: "Читати історії", shareBtn: "Розказати свою історію",
     quotes: "Своїми словами", showQuote: "Показати цитату:",
-    readStory: "Читати історію",
+    readStory: "Читати історію", draft: "Чернетка, лише на прев’ю",
     allTitle: "Усі історії", filter: "Фільтр історій за сферою життя", all: "Усі історії",
     empty: "Історій про сферу «{area}» поки немає.", emptyShare: "Розкажи свою першим.",
     shareLabel: "Твоя історія", shareTitle: "Розкажи, як ти повертаєш собі *баланс*",
@@ -100,9 +100,9 @@ export default async function Stories() {
 
       <section className={styles.quotes} aria-label={t.quotes}>
         <div className="container">
-          <QuoteSlider readLabel={t.readStory} showLabel={t.showQuote} slides={STORIES.map((s) => ({
+          <QuoteSlider readLabel={t.readStory} showLabel={t.showQuote} draftLabel={t.draft} slides={STORIES.map((s) => ({
             quote: s.quote, name: s.author.name, role: s.author.role, photo: s.author.photo, alt: s.media.alt,
-            position: s.media.position, linkedin: s.author.linkedin, href: storyHref(s),
+            position: s.media.position, linkedin: s.author.linkedin, href: storyHref(s), draft: s.draft,
           }))} />
         </div>
       </section>
@@ -110,9 +110,9 @@ export default async function Stories() {
       <section id="all" className={`section ${styles.all}`} aria-labelledby="all-title">
         <div className="container">
           <h2 id="all-title" className={styles.allTitle}>{t.allTitle}</h2>
-          <StoryGrid labels={{ all: t.all, filter: t.filter, empty: t.empty, share: t.emptyShare }} stories={STORIES.map((s) => ({
+          <StoryGrid labels={{ draft: t.draft, all: t.all, filter: t.filter, empty: t.empty, share: t.emptyShare }} stories={STORIES.map((s) => ({
             href: storyHref(s), title: s.title, text: s.description, areas: s.areas,
-            name: s.author.name, role: s.author.role, photo: s.author.photo, result: s.result,
+            name: s.author.name, role: s.author.role, photo: s.author.photo, result: s.result, draft: s.draft,
           }))} />
         </div>
       </section>
