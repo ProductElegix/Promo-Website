@@ -72,4 +72,10 @@ export const TAKEAWAYS: Record<string, string[]> = {
     "Left undecided, a free weekday fills with errands and email. Decide in advance which area of life it belongs to.",
     "No four-day week? Two work-free evenings and a weekend morning add up to roughly a working day.",
   ],
+  "not-to-do-list": [
+    "A not-to-do list is a short list of things you stop doing, written as clear rules.",
+    "People tend to fix things by adding, and rarely think of removing, especially when busy.",
+    "Look at where last week went, go through all 6 areas and choose only 3 items.",
+    "Write each item as a rule that starts with “I don't”, and check it in your weekly review.",
+  ],
 };
