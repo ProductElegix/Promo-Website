@@ -44,3 +44,5 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | blog/tenoften-cover.jpg | Edward (Elegix founder), own photo | — |
 | blog/tenoften-mirror.jpg | Edward (Elegix founder), own photo | — |
 | blog/tenoften-books.jpg | Edward (Elegix founder), own photo | — |
+| blog/circle-friends.jpg | Edward (Elegix founder), own photo | — |
+| blog/circle-laptop.jpg | Edward (Elegix founder), own photo | — |

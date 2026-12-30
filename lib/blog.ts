@@ -595,6 +595,97 @@ export const POSTS: BlogPost[] = [
       text: "Elegix links your goals, habits and tasks to 6 areas of life and shows every week what gets your time and what you keep putting off. Free for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    slug: "how-i-choose-my-circle",
+    person: "Edward Korytskyi",
+    title: "How I choose the people around me",
+    metaTitle: "How to choose your circle: why I stay around people smarter than me",
+    description: "Elegix founder Edward Korytskyi on finding a circle where you’re not the smartest one: his studio, his first project, startup incubators, what he walked away from, and how an introvert spots his people.",
+    label: "Blog",
+    lede: "I’m an introvert, and new people don’t come easily to me. But the people who changed me most are the ones next to whom I’m not the smartest.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    minutes: 6,
+    media: { src: "/images/blog/circle-laptop.jpg", alt: "Edward’s laptop with app mockups in a coworking space", brief: "Blog cover · Edward’s laptop", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    takeaways: [
+      "Habits, ambitions and even weight spread through the people around you, so your circle is one of your biggest decisions.",
+      "I deliberately look for people smarter than me: when hiring, on projects and in startup incubators.",
+      "Around the right people mistakes aren’t scary, because there a mistake means experience, not a verdict.",
+      "My signs of “my” kind of person: wants to change their life, keeps their health in shape, does something for themselves and others, and grows in every area.",
+    ],
+    intro: [
+      { p: "There’s a well-known idea that you’re the average of the five people you spend the most time with. For a long time I took it as a motivational line. Then I saw how my life changed when the people around me changed." },
+      { p: "I’m an introvert. Meeting people is hard for me, and big crowds aren’t my thing. So I don’t collect people, I choose them. Below is how I got here, where I find these people, and what I had to walk away from." },
+    ],
+    sections: [
+      {
+        h2: "The first time I was among stronger people",
+        blocks: [
+          { p: "It happened when I started my design studio. I quickly understood that if I hired people weaker than me, the studio would never grow past me. So I started looking for stronger people, both to have the right circle and to bring real value to clients." },
+          { p: "That’s how I met people from different fields: marketers, salespeople, designers, developers. When I started building my first project, I worked with them on purpose and looked for people much smarter than me." },
+          { img: { src: "/images/blog/circle-friends.jpg", alt: "Friends lifting a smiling Edward Korytskyi in the evening under string lights", ratio: "4 / 5" } },
+          { p: "Then came startup incubators. That was the first time I was surrounded by people just as driven, all building something of their own. Nobody asked why you’d bother. Everyone asked how they could help." },
+        ],
+      },
+      {
+        h2: "What changed",
+        blocks: [
+          { p: "My whole attitude to hiring and to the people around me changed. I used to be afraid of looking like the weakest person in the room. Now I look for that room, because that’s where I grow fastest." },
+          { p: "The main thing I learned: around the right people you can keep trying until it works, and nobody will judge you. It’s better to make a mistake and learn than never to start. In a weak circle a mistake is gossip, in a strong one it’s experience people share." },
+        ],
+      },
+      {
+        h2: "Why your circle matters more than it seems",
+        blocks: [
+          { p: "This isn’t just a feeling. In a well-known study in the New England Journal of Medicine, researchers followed a social network of more than 12,000 people for 32 years. A person’s chances of becoming obese rose by 57% if a friend became obese ([NEJM](https://www.nejm.org/doi/full/10.1056/NEJMsa066082))." },
+          { p: "If even weight spreads this way, habits, ambitions and attitudes to health spread even more. You pick up when people go to bed, how much they read, how they talk about money, and what they treat as normal." },
+        ],
+      },
+      {
+        h2: "How I tell if someone is right for me",
+        blocks: [
+          { p: "Honestly, for an introvert this is hard. I don’t have a test for the first five minutes of a conversation. But there are a few things I notice over time:" },
+          { list: [
+            "**They want to change their life.** Not just complaining, but doing something, even in small steps.",
+            "**They keep their health in shape.** Sport, sleep, food. To me it shows how a person treats themselves.",
+            "**They do something for themselves and for others.** Their own project, helping, mentoring, volunteering.",
+            "**They grow in every area.** Not only work, but also books, languages, hobbies, relationships.",
+          ] },
+          { p: "I don’t need someone to be perfect at everything. I need them to be moving." },
+        ],
+      },
+      {
+        h2: "Where I find these people",
+        blocks: [
+          { list: [
+            "**Work and hiring.** The simplest way to be among stronger people: hire them and work with them.",
+            "**Startup incubators.** Everyone there is building something, so conversations get to the point fast.",
+            "**Events and communities.** Conferences, meetups, online communities around shared interests.",
+            "**Sport.** People who train regularly are usually just as disciplined in other things.",
+          ] },
+          { p: "For an introvert, the best places are the ones where you do something together: train, build a product, solve a problem. You don’t have to invent small talk there, the connection just happens." },
+        ],
+      },
+      {
+        h2: "The circle I walked away from",
+        blocks: [
+          { p: "I used to play a lot of video games. With that came a circle where every conversation was about games. It didn’t really lead me anywhere." },
+          { p: "The second was my old school circle from my hometown. They’re not bad people, they just didn’t have ambitions, and I wanted a different life. We started moving in different directions, and I stopped holding on to what no longer fit." },
+          { p: "Leaving a circle doesn’t mean judging anyone. It means being honest about where you want to go and spending your time with people heading the same way." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I find the right circle as an introvert?", a: "Look for places where people do something together rather than just talk: sports clubs, startup incubators, work projects, communities around your field. There, you connect through a shared task and don’t have to invent what to talk about." },
+      { q: "Is it true that you’re the average of the five people around you?", a: "It’s a simplification, but there’s truth in it. A study in the New England Journal of Medicine found that a person’s chances of becoming obese rose by 57% if a friend became obese. Habits and norms really do spread through the people around you." },
+      { q: "How do I leave an old circle without hurting people?", a: "You don’t need dramatic breakups. It’s enough to be clear about what you want and gradually spend more time with people heading the same way. Old ties can stay warm, they just won’t take up all your time." },
+    ],
+    related: ["wheel-of-life", "work-life-balance", "goals-for-every-area-of-life"],
+    cta: {
+      title: "See how much time you *give to people*",
+      text: "Elegix links your goals, habits and tasks to 6 areas of life, relationships included, and shows each week where your time goes. Free for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
 
 export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}`;
