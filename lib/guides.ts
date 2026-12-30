@@ -1032,6 +1032,94 @@ const BASE_GUIDES: Guide[] = [
     ],
     cta: CTA,
   },
+  {
+    slug: "not-to-do-list",
+    areas: [],
+    title: "How to make a not-to-do list, and why it works better than another resolution",
+    metaTitle: "Not-to-do list: how to make one, with examples by area of life",
+    description: "What a not-to-do list is, why people add new goals instead of removing old habits, how to write one in 30 minutes across 6 areas of life, and real examples from our founder.",
+    label: "Guide · Not-to-do list",
+    lede: "Most plans for a better year are lists of things to add: a new habit, a new course, a new goal. But the hours have to come from somewhere, and usually they don't. A not-to-do list starts from the other end: what will you stop doing, so the things you care about finally get room?",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    minutes: 6,
+    media: PHOTO("/images/ready/meaning.jpg", "Two candles in glass holders on a wooden table"),
+    sections: [
+      {
+        h2: "What a not-to-do list is",
+        blocks: [
+          { p: "A not-to-do list, or stop-doing list, is a short list of things you decide not to do anymore, written as clearly as a to-do list. The idea was made popular by the business writer Jim Collins. A teacher at Stanford once told him that he led “a busy life” instead of a disciplined one, and gave him a task: imagine you inherit $20 million but have only 10 years to live. What would you stop doing? Collins later called the stop-doing list his best New Year's resolution ([Jim Collins, USA Today, 2003](https://jimcollins.com/article_topics/articles/best-new-years.html))." },
+          { p: "The point isn't to give things up for the sake of it. Every yes to something takes time, energy and attention from something else. A not-to-do list makes that trade on purpose, once, instead of losing it by default every week." },
+        ],
+      },
+      {
+        h2: "Why removing things doesn't come naturally",
+        blocks: [
+          { p: "When people try to improve something, they tend to add. In a series of experiments published in Nature, people asked to improve a design, an essay or a travel plan mostly added new elements and rarely thought of taking anything away, even when removing was the simpler and better fix. They were even less likely to think of it when they were busy with another task at the same time ([Adams et al., Nature, 2021](https://www.nature.com/articles/s41586-021-03380-y))." },
+          { p: "Life works the same way. When a part of it is slipping, the first idea is a new app, a new routine or one more goal. Asking “what could I remove?” is the step most people skip, and it's often the one that frees the time." },
+        ],
+      },
+      {
+        h2: "How to make one in 30 minutes",
+        blocks: [
+          { steps: [
+            { title: "Look at where last week went (10 minutes)", text: "Go through your calendar, screen time and messages. Write down what took more than an hour and what you didn't choose: endless scrolling, meetings without a reason, evenings that turned into work." },
+            { title: "Go through all 6 areas (10 minutes)", text: "For [health](/guides/health), [relationships](/guides/relationships), [spirituality](/guides/spirituality), [leisure](/guides/leisure), [personal growth](/guides/personal-growth) and [finance & career](/guides/finance-and-career), ask: what am I doing here that pulls this area down, or takes time from another one?" },
+            { title: "Choose 3 items, not 15 (5 minutes)", text: "Pick the ones that would free the most time or energy. A long list of things to stop is just another set of resolutions." },
+            { title: "Write each one as a rule (5 minutes)", text: "“Use my phone less” is a wish. “No phone in the bedroom” is a rule. Make it concrete enough that you know whether you kept it today." },
+            { title: "Check it every week", text: "Read the list during your [weekly review](/guides/weekly-review). Mark what held and what slipped back, and change the rule if it was too strict." },
+          ] },
+          { tip: "Start each rule with “I don't”, not “I try not to”. A clear rule takes the decision off your plate, which is exactly what helps with [decision fatigue](/guides/decision-fatigue)." },
+        ],
+      },
+      {
+        h2: "Examples for each area of life",
+        blocks: [
+          { list: [
+            "**Health:** I don't move sleep for “one more hour of work”.",
+            "**Relationships:** I don't look at my phone during dinner with people.",
+            "**Spirituality:** I don't start the morning with news and messages.",
+            "**Leisure:** I don't fill a free evening with work “just to catch up”.",
+            "**Personal growth:** I don't start a new course before finishing the current one.",
+            "**Finance & career:** I don't say yes to a meeting without an agenda.",
+          ] },
+          { p: "These are examples, not a template. The best item on your list is the one that costs you the most right now, and it's different for everyone." },
+        ],
+      },
+      {
+        h2: "What our founder stopped doing",
+        blocks: [
+          { p: "Edward, the founder of Elegix, keeps a list like this himself. A few things from it:" },
+          { list: [
+            "**Hours of gaming.** He stopped spending evenings on games, and stepped away from the circle built around them.",
+            "**Trading sleep for deadlines.** Once he didn't sleep for 5 days because of a deadline, and the project didn't get done any faster. Now sleep doesn't move for work.",
+            "**Putting off checkups “until after the launch”.** He checks his teeth and does blood tests regularly, whatever is happening at work.",
+            "**Hiring people weaker than himself.** When he ran a design studio, he saw it would never grow past him that way, and started looking for people stronger than him.",
+          ] },
+          { p: "He wrote more about the people part in [How I choose the people around me](/blog/how-i-choose-my-circle)." },
+        ],
+      },
+      {
+        h2: "When old habits come back",
+        blocks: [
+          { p: "They will, usually in a busy week. That doesn't mean the list failed. A few things help:" },
+          { list: [
+            "**Make it harder to start.** Delete the app instead of promising not to open it. Put the console in a cupboard.",
+            "**Put something in the empty slot.** If gaming took your evenings, decide what the evening is for now. An empty slot fills with the old habit.",
+            "**Count weeks, not perfect days.** One slip in a week is still a week mostly kept.",
+          ] },
+          { p: "[Elegix](/about) helps with the last part: your goals and habits sit inside the same 6 areas of life, and a short weekly check-in shows which area is slipping, so you can see what to stop before it costs you a month." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is a not-to-do list?", a: "A short list of things you decide to stop doing, written as clear rules. It frees time and energy for what matters, instead of adding more goals to an already full week." },
+      { q: "How many items should a not-to-do list have?", a: "Three is a good start. A long list is hard to keep, and it's better to keep three rules for a year than fifteen for a week." },
+      { q: "How is it different from a to-do list?", a: "A to-do list adds tasks. A not-to-do list removes the habits and commitments that take time from them. Most people need both, and the second one is the one they forget." },
+    ],
+    related: ["weekly-review", "how-to-choose-priorities-in-life", "decision-fatigue"],
+    cta: CTA,
+  },
 ];
 
 

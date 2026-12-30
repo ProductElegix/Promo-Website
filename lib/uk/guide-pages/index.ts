@@ -9,6 +9,7 @@ import health from "./health";
 import howToChoosePrioritiesInLife from "./how-to-choose-priorities-in-life";
 import howToChooseWhatToFocusOn from "./how-to-choose-what-to-focus-on";
 import leisure from "./leisure";
+import notToDoList from "./not-to-do-list";
 import personalGrowth from "./personal-growth";
 import planNextYearByAreaOfLife from "./plan-next-year-by-area-of-life";
 import relationships from "./relationships";
@@ -30,6 +31,7 @@ export const UK_PAGES: Record<string, UkGuidePage> = {
   "how-to-choose-priorities-in-life": howToChoosePrioritiesInLife,
   "how-to-choose-what-to-focus-on": howToChooseWhatToFocusOn,
   "leisure": leisure,
+  "not-to-do-list": notToDoList,
   "personal-growth": personalGrowth,
   "plan-next-year-by-area-of-life": planNextYearByAreaOfLife,
   "relationships": relationships,
