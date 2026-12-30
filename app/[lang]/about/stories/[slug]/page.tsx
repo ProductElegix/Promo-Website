@@ -5,6 +5,7 @@ import { storiesOf } from "@/lib/stories-l10n";
 import { Article, articleMetadata } from "@/components/ui/Article";
 import { paramsLang } from "@/lib/meta";
 import { ui } from "@/lib/ui";
+import { StoryFacts } from "@/components/ui/StoryFacts";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => STORIES.map((s) => ({ slug: s.slug }));
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   return { ...meta, openGraph: { ...meta.openGraph, authors: [s.author.name] } };
 }
 
-/** A personal story by someone on the team, in their own words, ending in the waitlist. */
+/** A personal story in the person's own words: facts and their result under the header, ending in the waitlist. */
 export default async function StoryPage({ params }: Props) {
   const lang = await paramsLang(params);
   const t = ui(lang);
@@ -32,7 +33,8 @@ export default async function StoryPage({ params }: Props) {
   const others = list.filter((o) => o.slug !== s.slug)
     .map((o) => ({ href: storyHref(o), label: `${o.author.name} · ${o.author.role.replace(/ of Elegix$| Elegix$/, "")}`, title: o.title, media: o.media }));
   return (
-    <Article guide={s} path={storyHref(s)} parent={{ name: t.about, path: "/about#team" }} related={related}
-      author={s.author} tocTitle={t.inThisStory} source={`story:${s.slug}`} stories={others} />
+    <Article guide={s} path={storyHref(s)} parent={{ name: t.stories, path: "/stories" }} related={related} areas={s.areas}
+      author={s.author} tocTitle={t.inThisStory} source={`story:${s.slug}`} stories={others}
+      hub={<StoryFacts story={s} t={t} />} />
   );
 }

@@ -387,6 +387,7 @@ function ReadingList({ id, title, items }: { id: string; title: string; items: R
           {items.map((r) => (
             <li key={r.href}>
               <Link href={r.href}>
+                {r.media && !r.media.src && <span className={`${styles.relatedPhoto} ${styles.relatedPh}`} aria-hidden="true" />}
                 {r.media?.src && <span className={styles.relatedPhoto}><Image src={r.media.src} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" style={r.media.position ? { objectPosition: r.media.position } : undefined} /></span>}
                 <span className={styles.relatedText}>{r.areas && <AreaTags areas={r.areas} />}<span>{r.title}</span><span className={styles.relatedLabel}>{r.label}</span></span>
               </Link>

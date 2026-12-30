@@ -238,13 +238,13 @@ export const TRUST: C["TRUST"] = {
 };
 
 export const TESTERS: C["TESTERS"] = {
-  label: "Перші тестувальники",
+  label: "Перші користувачі",
   title: "Що кажуть після кількох *тижнів*",
   quotes: [
     {
       text: "У мене були Notion і три трекери звичок, і всі вони показували, наскільки я зайнятий. Elegix першим показав, що я місяць нічого не робив для свого здоров’я. Щотижнева перевірка займає хвилину, і це єдине, що я жодного разу не пропустив.",
       name: "Олександр Кліманов",
-      role: "Тестувальник",
+      role: "Перший користувач",
     },
   ],
   counter: { min: en.TESTERS.counter.min, before: "", after: "людей уже в списку очікування" },
@@ -310,7 +310,7 @@ export const FOOTER: C["FOOTER"] = {
   about: "Трекер балансу життя для тих, хто хоче рости в роботі, не втрачаючи решту життя.",
   name: "Elegix: «обирай» валенсійською.",
   email: "hello@elegix.net",
-  nav: [{ href: "/about", label: "Про нас" }, { href: "/guides", label: "Гайди" }, { href: "/authors", label: "Автори" }, { href: "/blog", label: "Блог" }, { href: "/careers", label: "Кар’єра" }, { href: "/press", label: "Для преси" }, { href: "/#faq", label: "Питання" }, { href: "/#join", label: "Отримати ранній доступ" }],
+  nav: [{ href: "/about", label: "Про нас" }, { href: "/guides", label: "Гайди" }, { href: "/stories", label: "Історії" }, { href: "/authors", label: "Автори" }, { href: "/blog", label: "Блог" }, { href: "/careers", label: "Кар’єра" }, { href: "/press", label: "Для преси" }, { href: "/#faq", label: "Питання" }, { href: "/#join", label: "Отримати ранній доступ" }],
   legal: [{ href: "/privacy", label: "Політика конфіденційності" }, { href: "/terms", label: "Умови використання" }],
   socials: SOCIALS,
   wordmark: "Elegix",

@@ -1,13 +1,22 @@
 /**
- * Personal stories (/about/stories/…): one long-form page per person on the team, in their own words.
- * Each one renders with the same Article layout as the guides and ends in the waitlist.
+ * Personal stories (/about/stories/…): one long-form page per person, in their own words. The team first,
+ * then real people who use Elegix (beta testers, waitlist members) as they send their stories in from /stories.
+ * Each one renders with the same Article layout as the guides and ends in the waitlist. /stories lists them all:
+ * a quote slider, a filter by life area and a card per story.
+ *
+ * Only real people, real words and real numbers. Never invent a person, a quote, a result or wheel scores:
+ * leave `wheel` out until the person gives us their scores.
+ *
+ * Every story follows one template: under the header a lime card with the result, then the same 3 facts in the
+ * same order (what they do, the area that slipped, what helped). Fill all of them, so every story looks the same.
  *
  * To add someone's story: add an entry below with `person` matching their name in TEAM (lib/content.ts).
  * Their team card on /about then gets a "Read story" link and the page joins the sitemap. People without
  * an entry simply have no link, so nothing half-written is ever published.
  */
-import type { MediaSlot } from "@/lib/content";
+import type { AreaKey, MediaSlot } from "@/lib/content";
 import type { Block, Guide } from "@/lib/guides";
+import { SHOW_DRAFTS } from "@/lib/drafts";
 
 export type Author = {
   name: string;
@@ -25,11 +34,24 @@ export type Story = Omit<Guide, "related" | "areas"> & {
   intro: Block[];
   /** slugs of guides to link at the end */
   related: string[];
+  /** the life areas the story is about: tags on its card and the filter on /stories */
+  areas: AreaKey[];
+  /** one line from the story, in their own words, for the quote slider on /stories */
+  quote: string;
+  /** the result in personal terms, big on the card and beside the story: a short number or phrase and what it means */
+  result: { value: string; label: string };
+  /** the same 3 facts for everyone, shown in this order beside the story (labels in lib/ui.ts) */
+  profile: { does: string; slipped: string; helped: string };
+  /** their own Wheel of Life scores (AREA_ORDER, 1–10) before and after, only as the person rated them */
+  wheel?: { before: { label: string; scores: number[] }; after: { label: string; scores: number[] } };
+  /** placeholder words that are not the person's own yet: shown on previews with a "Draft" mark, never in production (lib/drafts.ts).
+   *  Remove once the person has read the story, corrected it and said yes. */
+  draft?: boolean;
 };
 
 const EDWARD_PHOTO: MediaSlot = { src: "/images/founder.jpg", alt: "Edward Korytskyi, founder of Elegix, smiling in a white T-shirt in front of tropical greenery", brief: "Founder portrait", ratio: "3 / 2" };
 
-export const STORIES: Story[] = [
+export const ALL_STORIES: Story[] = [
   {
     slug: "why-i-built-elegix",
     person: "Edward Korytskyi",
@@ -42,6 +64,10 @@ export const STORIES: Story[] = [
     updated: "2026-11-20",
     minutes: 6,
     media: EDWARD_PHOTO,
+    areas: ["health", "career"],
+    quote: "You don't have to make it to everything, only to what's yours.",
+    result: { value: "+17 kg", label: "in a year, from 48 to 65 kg" },
+    profile: { does: "Founder of Elegix and Builders Node", slipped: "Health", helped: "Fewer projects, training, no social media" },
     author: {
       name: "Edward Korytskyi",
       role: "Founder of Elegix",
@@ -119,6 +145,10 @@ export const STORIES: Story[] = [
     updated: "2026-11-20",
     minutes: 4,
     media: { src: "/images/alina-krupa.jpg", alt: "Alina Krupa, CMO and co-founder of Elegix, in a white shirt", brief: "Alina portrait", ratio: "3 / 2", position: "50% 20%" },
+    areas: ["career", "people"],
+    quote: "I could spend hours finding where a business was losing resources, and never notice where my own were going.",
+    result: { value: "1+ year", label: "since leaving someone else's business" },
+    profile: { does: "CMO & Co-founder of Elegix", slipped: "Everything outside work", helped: "Building her own product" },
     author: {
       name: "Alina Krupa",
       role: "CMO & Co-founder of Elegix",
@@ -175,7 +205,80 @@ export const STORIES: Story[] = [
       text: "Elegix links your goals, habits and tasks to 6 life areas and shows which one you keep putting off. Free app for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    // DRAFT: written by us around Oleksandr's real tester quote (TESTERS in lib/content.ts) as a placeholder.
+    // Everything except that quote still needs his own words, a photo and his OK before `draft` comes off.
+    slug: "oleksandr-klimanov",
+    person: "Oleksandr Klimanov",
+    draft: true,
+    title: "Four productivity apps, and none of them noticed I'd stopped looking after myself",
+    metaTitle: "Oleksandr Klimanov, one of the first Elegix users: what it showed him about his health",
+    description: "Oleksandr Klimanov had Notion and three habit trackers, and all of them showed how busy he was. Elegix was the first to show him he hadn't done a single thing for his health in a month.",
+    label: "Draft · First user story",
+    lede: "Notion, three habit trackers and a full calendar. And a whole month without one thing for my health.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    minutes: 4,
+    media: { alt: "Oleksandr Klimanov, one of the first Elegix users", brief: "Oleksandr's portrait: ask him for a photo", ratio: "3 / 2" },
+    areas: ["health", "career"],
+    quote: "Elegix was the first to show me I hadn't done a single thing for my health in a month.",
+    result: { value: "1 min", label: "a week, never skipped once" },
+    profile: { does: "One of the first Elegix users", slipped: "Health", helped: "One small step for health a week" },
+    author: {
+      name: "Oleksandr Klimanov",
+      role: "First user",
+      bio: "One of the first people to use Elegix, before launch.",
+    },
+    intro: [
+      { p: "I like systems. If there's an app that promises to put my life in order, I've probably tried it. For a long time I thought that was the same as having my life in order." },
+    ],
+    sections: [
+      {
+        h2: "A system for everything",
+        blocks: [
+          { p: "I had Notion with a dashboard for work, a separate page for goals and a reading list. On my phone there were three habit trackers, because each one did one thing better than the others. Every evening I filled them in, ticked the boxes and felt productive." },
+          { p: "From the outside it looked like discipline. In practice I spent more time keeping the systems up to date than doing the things they were meant to track." },
+        ],
+      },
+      {
+        h2: "What the trackers didn't show",
+        blocks: [
+          { p: "All of them were good at one thing: showing me how busy I was. Tasks closed, streaks kept, pages read. The fuller the week, the greener the screen." },
+          { p: "None of them showed what wasn't there. No tracker tells you that you haven't been to the gym in a month, if you never added the gym as a habit. And I stopped adding things I knew I wouldn't get to." },
+        ],
+      },
+      {
+        h2: "The first weekly check-in",
+        blocks: [
+          { p: "When I started using Elegix, the first thing it asked was to rate the 6 areas of my life. It took a minute. Work came out fine. Health came out the lowest, and when I looked at the month, there wasn't a single step in it for my health." },
+          { p: "It wasn't news exactly. I knew I was sleeping badly and not moving much. But seeing it next to everything else, on one screen, was different from vaguely knowing it." },
+        ],
+      },
+      {
+        h2: "What I changed",
+        blocks: [
+          { p: "Nothing dramatic. One small step for health a week, picked during the check-in: a long walk, going to bed at the same time, one workout. The point was that it sat in the same plan as work, not on a list of things for later." },
+          { p: "The weekly check-in takes a minute, and it's the only one I haven't skipped. With the other apps I'd usually give up after a couple of weeks." },
+        ],
+      },
+      {
+        h2: "What I'd tell someone like me",
+        blocks: [
+          { p: "If you have five apps and still feel like something is slipping, the problem probably isn't the apps. Look at which area of your life you've stopped writing down at all. That's usually the one." },
+        ],
+      },
+    ],
+    related: ["weekly-review", "signs-of-burnout", "work-life-balance"],
+    cta: {
+      title: "See which area is slipping, *before* it costs you",
+      text: "Elegix tracks your goals, habits and tasks across 6 life areas and shows which one needs you next. Free app for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
+
+/** what the site shows: drafts only on previews */
+export const visibleStory = (s: Pick<Story, "draft">) => !s.draft || SHOW_DRAFTS;
+export const STORIES: Story[] = ALL_STORIES.filter(visibleStory);
 
 export const storyBySlug = (slug: string) => STORIES.find((s) => s.slug === slug);
 export const storyByPerson = (name: string) => STORIES.find((s) => s.person === name);

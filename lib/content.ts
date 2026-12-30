@@ -357,13 +357,13 @@ export const TRUST = {
  * below that, or without Mailgun keys, it's hidden.
  */
 export const TESTERS = {
-  label: "Early testers",
+  label: "First users",
   title: "What people say after a few *weeks*",
   quotes: [
     {
       text: "I've had Notion and three habit trackers, and all of them told me how busy I was. Elegix was the first to show me I hadn't done a single thing for my health in a month. The weekly check-in takes a minute, and it's the only one I haven't skipped.",
       name: "Oleksandr Klimanov",
-      role: "Early tester",
+      role: "First user",
     },
   ] as { text: string; name: string; role: string; photo?: string }[],
   counter: { min: 50, before: "", after: "people are already on the waitlist" },
@@ -435,7 +435,7 @@ export const FOOTER = {
   about: "A life balance tracker for people who want to grow at work without losing the rest of their life.",
   name: "Elegix: Valencian for “choose”.",
   email: "hello@elegix.net",
-  nav: [{ href: "/about", label: "About" }, { href: "/guides", label: "Guides" }, { href: "/authors", label: "Authors" }, { href: "/blog", label: "Blog" }, { href: "/careers", label: "Careers" }, { href: "/press", label: "Press" }, { href: "/#faq", label: "FAQ" }, { href: "/#join", label: "Get early access" }],
+  nav: [{ href: "/about", label: "About" }, { href: "/guides", label: "Guides" }, { href: "/stories", label: "Stories" }, { href: "/authors", label: "Authors" }, { href: "/blog", label: "Blog" }, { href: "/careers", label: "Careers" }, { href: "/press", label: "Press" }, { href: "/#faq", label: "FAQ" }, { href: "/#join", label: "Get early access" }],
   legal: [{ href: "/privacy", label: "Privacy policy" }, { href: "/terms", label: "Terms" }],
   socials: SOCIALS,
   wordmark: "Elegix",

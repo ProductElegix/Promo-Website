@@ -186,3 +186,5 @@
 .teamPhoto { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
 .teamDraft { outline: 1px dashed #c9a400; outline-offset: 6px; border-radius: 4px; }
 .teamBadge { margin-left: auto; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; background: #ffe254; color: #111; padding: 3px 8px; border-radius: 6px; }
+/* a story whose portrait has not arrived yet: a soft green tile in its place */
+.relatedPh { background: linear-gradient(140deg, var(--mint), var(--health-t)); }

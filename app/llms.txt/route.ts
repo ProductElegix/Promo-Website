@@ -47,6 +47,7 @@ export function GET() {
     ...appLandingsOf("en").map((p) => line(`/${p.slug}`, p.label, p.description)),
     "",
     "## Stories",
+    line("/stories", "Stories", "Real people, in their own words: which area of life slipped, what they changed and what it gave them. Includes a form to share your own story."),
     ...STORIES.map((s) => line(storyHref(s), s.title, s.description)),
     "",
     "## Blog",
