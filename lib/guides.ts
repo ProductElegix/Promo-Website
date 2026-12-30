@@ -1094,7 +1094,6 @@ const BASE_GUIDES: Guide[] = [
             "**Hours of gaming.** He stopped spending evenings on games, and stepped away from the circle built around them.",
             "**Trading sleep for deadlines.** Once he didn't sleep for 5 days because of a deadline, and the project didn't get done any faster. Now sleep doesn't move for work.",
             "**Putting off checkups “until after the launch”.** He checks his teeth and does blood tests regularly, whatever is happening at work.",
-            "**Hiring people weaker than himself.** When he ran a design studio, he saw it would never grow past him that way, and started looking for people stronger than him.",
           ] },
           { p: "He wrote more about the people part in [How I choose the people around me](/blog/how-i-choose-my-circle)." },
         ],
