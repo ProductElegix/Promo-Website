@@ -35,6 +35,6 @@ export default async function StoryPage({ params }: Props) {
   return (
     <Article guide={s} path={storyHref(s)} parent={{ name: t.stories, path: "/stories" }} related={related} areas={s.areas}
       author={s.author} tocTitle={t.inThisStory} source={`story:${s.slug}`} stories={others}
-      hub={<StoryFacts story={s} wheelTitle={t.wheelBeforeAfter} />} />
+      hub={<StoryFacts story={s} t={t} />} />
   );
 }

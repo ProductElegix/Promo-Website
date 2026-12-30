@@ -5,7 +5,10 @@
  * a quote slider, a filter by life area and a card per story.
  *
  * Only real people, real words and real numbers. Never invent a person, a quote, a result or wheel scores:
- * leave `result`, `facts` or `wheel` out until the person gives them to us.
+ * leave `wheel` out until the person gives us their scores.
+ *
+ * Every story follows one template: under the header a lime card with the result, then the same 3 facts in the
+ * same order (what they do, the area that slipped, what helped). Fill all of them, so every story looks the same.
  *
  * To add someone's story: add an entry below with `person` matching their name in TEAM (lib/content.ts).
  * Their team card on /about then gets a "Read story" link and the page joins the sitemap. People without
@@ -35,10 +38,10 @@ export type Story = Omit<Guide, "related" | "areas"> & {
   areas: AreaKey[];
   /** one line from the story, in their own words, for the quote slider on /stories */
   quote: string;
-  /** a result in personal terms, big on the card and beside the story, e.g. { value: "+17 kg", label: "in a year after burnout" } */
-  result?: { value: string; label: string };
-  /** short facts beside the story: age, where they live, what they do, the area that slipped */
-  facts?: { label: string; value: string }[];
+  /** the result in personal terms, big on the card and beside the story: a short number or phrase and what it means */
+  result: { value: string; label: string };
+  /** the same 3 facts for everyone, shown in this order beside the story (labels in lib/ui.ts) */
+  profile: { does: string; slipped: string; helped: string };
   /** their own Wheel of Life scores (AREA_ORDER, 1–10) before and after, only as the person rated them */
   wheel?: { before: { label: string; scores: number[] }; after: { label: string; scores: number[] } };
   /** placeholder words that are not the person's own yet: shown on previews with a "Draft" mark, never in production (lib/drafts.ts).
@@ -64,12 +67,7 @@ export const ALL_STORIES: Story[] = [
     areas: ["health", "career"],
     quote: "You don't have to make it to everything, only to what's yours.",
     result: { value: "+17 kg", label: "in a year, from 48 to 65 kg" },
-    facts: [
-      { label: "Age", value: "23" },
-      { label: "Lives", value: "Roatán, Honduras" },
-      { label: "Does", value: "Founder of Elegix and Builders Node" },
-      { label: "The area that slipped", value: "Health" },
-    ],
+    profile: { does: "Founder of Elegix and Builders Node", slipped: "Health", helped: "Fewer projects, training, no social media" },
     author: {
       name: "Edward Korytskyi",
       role: "Founder of Elegix",
@@ -149,11 +147,8 @@ export const ALL_STORIES: Story[] = [
     media: { src: "/images/alina-krupa.jpg", alt: "Alina Krupa, CMO and co-founder of Elegix, in a white shirt", brief: "Alina portrait", ratio: "3 / 2", position: "50% 20%" },
     areas: ["career", "people"],
     quote: "I could spend hours finding where a business was losing resources, and never notice where my own were going.",
-    facts: [
-      { label: "Background", value: "C-level in IT and iGaming" },
-      { label: "Does", value: "CMO & Co-founder of Elegix" },
-      { label: "The area that slipped", value: "Everything outside work" },
-    ],
+    result: { value: "1+ year", label: "since leaving someone else's business" },
+    profile: { does: "CMO & Co-founder of Elegix", slipped: "Everything outside work", helped: "Building her own product" },
     author: {
       name: "Alina Krupa",
       role: "CMO & Co-founder of Elegix",
@@ -227,11 +222,8 @@ export const ALL_STORIES: Story[] = [
     media: { alt: "Oleksandr Klimanov, early tester of Elegix", brief: "Oleksandr's portrait: ask him for a photo", ratio: "3 / 2" },
     areas: ["health", "career"],
     quote: "Elegix was the first to show me I hadn't done a single thing for my health in a month.",
-    facts: [
-      { label: "Tested", value: "Elegix before launch" },
-      { label: "Used before", value: "Notion and 3 habit trackers" },
-      { label: "The area that slipped", value: "Health" },
-    ],
+    result: { value: "1 min", label: "a week, never skipped once" },
+    profile: { does: "Early tester of Elegix", slipped: "Health", helped: "One small step for health a week" },
     author: {
       name: "Oleksandr Klimanov",
       role: "Early tester",

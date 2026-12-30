@@ -57,10 +57,8 @@ export function StoryGrid({ stories, labels }: { stories: StoryCard[]; labels: L
           {shown.map((s) => (
             <li key={s.href}>
               <Link href={s.href} className={styles.card}>
-                <span className={styles.cardTop}>
-                  <span className={styles.cardTags}>{s.draft && <span className={styles.draft}>{labels.draft}</span>}<AreaTags areas={s.areas} /></span>
-                  {s.result && <span className={styles.cardResult}><strong>{s.result.value}</strong>{s.result.label}</span>}
-                </span>
+                {s.result && <span className={styles.cardResult}><strong>{s.result.value}</strong>{s.result.label}</span>}
+                <span className={styles.cardTags}>{s.draft && <span className={styles.draft}>{labels.draft}</span>}<AreaTags areas={s.areas} /></span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 <span className={styles.cardWho}>

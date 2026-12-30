@@ -38,13 +38,12 @@
 .chips { margin-bottom: clamp(24px, 3vw, 40px); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
 .grid li { display: grid; }
-.card { display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--radius-l); background: var(--paper); color: var(--ink); text-decoration: none; transition: box-shadow .3s var(--ease); }
+.card { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 14px; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--radius-l); background: var(--paper); color: var(--ink); text-decoration: none; transition: box-shadow .3s var(--ease); }
 .card:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .card h3 { margin: 0; font-size: var(--fs-h3); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
 .card p { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--ink-2); }
-.cardTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-height: 24px; }
-.cardResult { display: grid; justify-items: end; text-align: right; font-size: var(--fs-xs); color: var(--muted); max-width: 12rem; }
-.cardResult strong { font-size: clamp(26px, 2.4vw, 36px); font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
+.cardResult { display: grid; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+.cardResult strong { font-size: clamp(34px, 3vw, 48px); font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
 .cardWho { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .cardWho > span:last-child { display: grid; gap: 2px; font-size: var(--fs-small); }
 .cardWho > span:last-child span { color: var(--muted); }
