@@ -222,7 +222,7 @@ export async function notifyStory(cfg: Config, s: StorySubmission, testMode = fa
     "",
     s.story,
     "",
-    "Reply to this email to ask for a call, a photo and permission to publish. Nothing goes on the site without their yes.",
+    "Reply to this email to ask for the details, a photo and permission to publish. Nothing goes on the site without their yes.",
   ].filter((l, i, all) => l || all[i - 1] !== "");
   const form = new FormData();
   form.append("from", cfg.from);

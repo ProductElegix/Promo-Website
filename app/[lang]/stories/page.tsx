@@ -28,7 +28,7 @@ const T = {
     shareLabel: "Your story", shareTitle: "Tell us how you got your *balance* back",
     shareText: "Burnout, a career that ate everything else, a comeback to sport or to the people you love. A few sentences are enough to start.",
     stepsTitle: "How a story gets here",
-    steps: ["You send a few sentences.", "We call you and write it up together. You approve every word.", "It goes live with your name and photo, or just your first name if you prefer."],
+    steps: ["You send a few sentences.", "We get in touch to learn the details and write it up together. You approve every word.", "It goes live with your name and photo, or just your first name if you prefer."],
     form: {
       name: "Your name", email: "Email", area: "The area that slipped", anyArea: "Not sure, or several", story: "Your story",
       storyHint: "What slipped, what you changed, what it gave you.", send: "Send my story", sending: "Sending…",
@@ -49,7 +49,7 @@ const T = {
     shareLabel: "Твоя історія", shareTitle: "Розкажи, як ти повертаєш собі *баланс*",
     shareText: "Вигорання, кар’єра, яка з’їла все інше, повернення до спорту чи до близьких. Щоб почати, вистачить кількох речень.",
     stepsTitle: "Як історія потрапляє сюди",
-    steps: ["Ти надсилаєш кілька речень.", "Ми телефонуємо й пишемо історію разом. Ти погоджуєш кожне слово.", "Вона виходить з твоїм ім’ям і фото або лише з ім’ям, якщо так зручніше."],
+    steps: ["Ти надсилаєш кілька речень.", "Ми зв’язуємося з тобою, дізнаємося деталі й пишемо історію разом. Ти погоджуєш кожне слово.", "Вона виходить з твоїм ім’ям і фото або лише з ім’ям, якщо так зручніше."],
     form: {
       name: "Твоє ім’я", email: "Email", area: "Сфера, що просіла", anyArea: "Не знаю або кілька", story: "Твоя історія",
       storyHint: "Що просіло, що змінилося, що це дало.", send: "Надіслати історію", sending: "Надсилаємо…",
