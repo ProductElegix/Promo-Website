@@ -357,13 +357,13 @@ export const TRUST = {
  * below that, or without Mailgun keys, it's hidden.
  */
 export const TESTERS = {
-  label: "Early testers",
+  label: "First users",
   title: "What people say after a few *weeks*",
   quotes: [
     {
       text: "I've had Notion and three habit trackers, and all of them told me how busy I was. Elegix was the first to show me I hadn't done a single thing for my health in a month. The weekly check-in takes a minute, and it's the only one I haven't skipped.",
       name: "Oleksandr Klimanov",
-      role: "Early tester",
+      role: "First user",
     },
   ] as { text: string; name: string; role: string; photo?: string }[],
   counter: { min: 50, before: "", after: "people are already on the waitlist" },
