@@ -16,7 +16,7 @@ const DESCRIPTION: Record<Lang, string> = {
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = await paramsLang(params);
-  return pageMeta(lang, "/privacy", { title: lang === "uk" ? UK_PRIVACY_POLICY.title : "Privacy policy", description: DESCRIPTION[lang] });
+  return pageMeta(lang, "/privacy", { title: lang === "uk" ? "Політика конфіденційності: як Elegix захищає дані" : "Privacy policy: how Elegix protects your data", description: DESCRIPTION[lang] });
 }
 
 export default async function Privacy() {

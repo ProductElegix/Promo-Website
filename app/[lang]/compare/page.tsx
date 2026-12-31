@@ -13,7 +13,7 @@ import styles from "@/components/ui/SeoPage.module.css";
 
 const PAGE: Record<Lang, { title: string; description: string; crumb: string; label: string; h1: string; lede: string; roundup: string; open: string }> = {
   en: {
-    title: "Elegix compared with other apps",
+    title: "Elegix compared with other habit and planner apps",
     description: "How Elegix compares with Notion, Todoist, TickTick, Things, Griply, Habitify, Habitica, Finch, Daylio, Fabulous, Sunsama and Obsidian. Honest, side by side.",
     crumb: "Comparisons",
     label: "Comparisons",

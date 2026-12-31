@@ -15,7 +15,7 @@ type Tool = { id: string; name: GuideToolName; h2: string; text: string; guide: 
 /** Every interactive tool on one page (guides link here instead of embedding them), each with a link to the guide that explains it. */
 const PAGE: Record<Lang, { title: string; description: string; crumb: string; guides: string; label: string; h1: string; lede: [string, string, string]; tools: Tool[]; more: { h2: string; text: string; href: string; label: string } }> = {
   en: {
-    title: "Free life balance tools",
+    title: "Free life balance tools: burnout test and more",
     description: "Free tools to check your life balance: a Wheel of Life calculator and printable template, a 12-sign burnout check and a calculator for your free hours.",
     crumb: "Tools",
     guides: "Guides",

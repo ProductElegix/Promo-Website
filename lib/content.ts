@@ -533,7 +533,7 @@ export const STORY = {
 /** The About page (/about): what Elegix is, how it works and who's behind it. */
 export const ABOUT_PAGE = {
   meta: {
-    title: "What is Elegix? About the life balance tracker",
+    title: "What is Elegix? About the life balance tracker and team",
     description: "Elegix is a life balance tracker: goals, habits and tasks across 6 life areas, one Life Balance score and a 1-minute weekly check-in. Meet the team.",
   },
   hero: {
@@ -651,7 +651,7 @@ export const READY = {
 /** Careers (/careers): honest for an early team. No listings until there are real roles. */
 export const CAREERS = {
   meta: {
-    title: "Careers at Elegix: work on a life balance app",
+    title: "Careers at Elegix: work on a life balance app, 4-day week",
     description: "Careers at Elegix, the life balance app. A small early-stage team with a 4-day week. No open roles yet, but we'd like to hear from you.",
   },
   label: "Careers",
@@ -721,7 +721,7 @@ export const CAREERS = {
  * Files live in public/press/ and public/images/; the ZIP is rebuilt by scripts/press-kit.mjs.
  */
 export const PRESS = {
-  meta: { title: "Press kit · Elegix", description: "Elegix logos, team photos, app screenshots, key facts and ready-to-use descriptions for journalists. Free to use in stories about Elegix." },
+  meta: { title: "Elegix press kit: logos, photos, facts and app screenshots", description: "Elegix logos, team photos, app screenshots, key facts and ready-to-use descriptions for journalists. Free to use in stories about Elegix." },
   label: "Press",
   title: "Elegix *press kit*",
   lede: "Logos, photos, facts and ready-made descriptions of Elegix. Use anything on this page in a story about us. Need an interview, a comment or something that isn't here? Write to us.",
