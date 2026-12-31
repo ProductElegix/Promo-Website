@@ -14,6 +14,7 @@ import { Footer } from "@/components/sections/Footer";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { LangProvider } from "@/components/ui/Lang";
 import { LanguageSuggest } from "@/components/ui/LanguageSuggest";
+import { WinterSeason } from "@/components/ui/WinterSeason";
 import { contentOf } from "@/lib/l10n";
 import { LANGS, OG_LOCALE, isLang, type Lang } from "@/lib/i18n";
 import { langMeta } from "@/lib/meta";
@@ -121,6 +122,7 @@ export default async function RootLayout({ children, params }: Props) {
         <div className="page">{children}</div>
         <Footer />
         <LanguageSuggest />
+        <WinterSeason />
         </LangProvider>
       </body>
     </html>

@@ -82,3 +82,14 @@
 /* EN / UA switch */
 .lang { margin-right: 4px; }
 @media (max-width: 960px) { .lang { display: none; } }
+
+/* winter holiday theme (WinterSeason): a small snowflake in the brand green beside the logo */
+:global(html[data-season="winter"]) .logo { align-items: center; gap: 8px; }
+:global(html[data-season="winter"]) .logo::after {
+  content: ""; width: 15px; height: 15px; flex: none; background: var(--green);
+  -webkit-mask: var(--snowflake) center / contain no-repeat; mask: var(--snowflake) center / contain no-repeat;
+  --snowflake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3.6 10.6l3.6-.6-1.3-3.6M20.4 13.4l-3.6.6 1.3 3.6M5.9 17.6l1.3-3.6-3.6-.6M18.1 6.4l-1.3 3.6 3.6.6'/%3E%3C/svg%3E");
+  animation: winter-spin 12s linear infinite;
+}
+:global(html[data-season="winter"]) .onDark .logo::after { background: var(--lime); }
+@keyframes winter-spin { to { transform: rotate(360deg); } }

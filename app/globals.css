@@ -266,3 +266,6 @@ a.area-tag:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 
 /* FAQ questions are h3s (so answer engines read them as headings) that look like the plain summary text */
 summary h3.faq-q { font: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; margin: 0; text-transform: none; }
+
+/* winter holiday theme (WinterSeason, 23 December to 12 January): falling snow over everything, never in the way of clicks */
+.winter-snow { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55; pointer-events: none; }
