@@ -15,14 +15,14 @@ import styles from "./blog.module.css";
 
 const T = {
   en: {
-    title: "Blog: notes from the Elegix team",
+    title: "Blog: notes on life balance, burnout and work",
     description: "Personal posts from the people building Elegix: how we work, what we try on ourselves and what we learned, in our own words.",
     h1: "Blog",
     tagline: "Notes from the team, in our own words",
     guides: "Looking for how-tos? Read the guides",
   },
   uk: {
-    title: "Блог: нотатки команди Elegix",
+    title: "Блог: нотатки про баланс життя, вигорання й роботу",
     description: "Особисті тексти людей, які створюють Elegix: як ми працюємо, що пробуємо на собі і що з цього зрозуміли, нашими словами.",
     h1: "Блог",
     tagline: "Нотатки команди, нашими словами",

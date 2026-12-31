@@ -1172,7 +1172,7 @@ const BASE_AREA_GUIDES: AreaGuide[] = [
   }),
   area("people", {
     title: "Balancing work and relationships: keeping the people who matter close",
-    metaTitle: "How to balance work and relationships",
+    metaTitle: "How to balance work and relationships: 5 habits",
     description: "How to balance work with family, friends and a partner: signs the people who matter get your leftovers, and 5 habits that keep you close.",
     label: "Life area · Relationships",
     lede: `${AREAS.people.description} When work gets busy, the people who matter often get whatever energy is left.`,
@@ -1278,7 +1278,7 @@ const BASE_AREA_GUIDES: AreaGuide[] = [
   }),
   area("career", {
     title: "Finance and career: ambition without losing the rest of your life",
-    metaTitle: "Finance and career: ambition with balance",
+    metaTitle: "Finance and career: grow without losing balance",
     description: "Career is often your strongest life area and the one that drains the rest. How to check work takes you where you want, and keep ambition in balance.",
     label: "Life area · Finance & career",
     lede: `${AREAS.career.description} For ambitious people it's often the highest score on the wheel, and the one quietly taking time from all the others.`,

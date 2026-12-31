@@ -11,7 +11,7 @@ import styles from "@/components/ui/Article.module.css";
 
 const PATH = "/guides/how-we-write-guides";
 
-type Page = { title: string; description: string; label: string; lede: string; back: string; sections: { h2: string; body: React.ReactNode }[] };
+type Page = { title: string; metaTitle: string; description: string; label: string; lede: string; back: string; sections: { h2: string; body: React.ReactNode }[] };
 
 function page(lang: Lang): Page {
   const { TRUST, FOOTER } = contentOf(lang);
@@ -19,6 +19,7 @@ function page(lang: Lang): Page {
   const mail = <a href={`mailto:${FOOTER.email}`}>{FOOTER.email}</a>;
   if (lang === "uk") return {
     title: "Як ми пишемо й перевіряємо гайди",
+    metaTitle: "Як ми пишемо й перевіряємо гайди про баланс життя",
     description: "Хто пише гайди Elegix, як ми обираємо й цитуємо джерела, як працює експертна перевірка і як повідомити про помилку.",
     label: "Редакційна політика",
     lede: "Гайди на цьому сайті мають бути корисними, чесними й легкими для перевірки. Ось як ми їх пишемо.",
@@ -48,6 +49,7 @@ function page(lang: Lang): Page {
   };
   return {
     title: "How we write and check our guides",
+    metaTitle: "How we write and check our life balance guides",
     description: "Who writes the Elegix guides, how we pick and cite sources, how expert review works, and how to report a mistake.",
     label: "Editorial policy",
     lede: "The guides on this site are meant to be useful, honest and easy to check. Here is how we write them.",
@@ -80,7 +82,7 @@ function page(lang: Lang): Page {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = await paramsLang(params);
   const p = page(lang);
-  return pageMeta(lang, PATH, { title: p.title, description: p.description });
+  return pageMeta(lang, PATH, { title: p.metaTitle, description: p.description });
 }
 
 export default async function HowWeWriteGuides() {

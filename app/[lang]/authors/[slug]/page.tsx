@@ -22,13 +22,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = authorBySlug((await params).slug, lang);
   if (!a) return {};
   const lm = langMeta(lang, `/authors/${a.slug}`);
-  const title = `${a.name}, ${a.role}`;
+  const title = `${a.name}, ${a.role}: ${ui(lang).authorMetaSuffix}`;
   const description = ui(lang).authorDescription(a.bio, a.name).slice(0, 300);
   return {
-    title, description,
+    title: { absolute: title }, description,
     ...(lm.robots ? { robots: lm.robots } : {}),
     alternates: lm.alternates,
-    openGraph: { title: `${title} · Elegix`, description, url: lm.url, siteName: "Elegix", type: "profile", locale: lm.locale, images: a.photo ? [{ url: a.photo, alt: a.name }] : [OG_IMAGE] },
+    openGraph: { title, description, url: lm.url, siteName: "Elegix", type: "profile", locale: lm.locale, images: a.photo ? [{ url: a.photo, alt: a.name }] : [OG_IMAGE] },
   };
 }
 

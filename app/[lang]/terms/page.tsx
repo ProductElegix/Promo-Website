@@ -14,7 +14,7 @@ const DESCRIPTION: Record<Lang, string> = {
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = await paramsLang(params);
-  return pageMeta(lang, "/terms", { title: (lang === "uk" ? UK_TERMS : TERMS).title, description: DESCRIPTION[lang] });
+  return pageMeta(lang, "/terms", { title: lang === "uk" ? "Умови користування застосунком і сайтом Elegix" : "Terms of Service for the Elegix app and website", description: DESCRIPTION[lang] });
 }
 
 export default async function Terms() {
