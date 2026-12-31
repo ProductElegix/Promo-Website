@@ -250,7 +250,7 @@ export const RESULT = {
   focusScores: [3, 4, 6, 7],
   balance: [4.7, 5.1, 5.7, 6.2],
   balanceLabel: "Life Balance score",
-  /** the 6 area scores (AREA_ORDER) on the first and the last week, for the two wheels */
+  /** the 6 area scores (AREA_ORDER) on the first and the last week, for the Life Area chart */
   before: { label: "Week 1", scores: [3, 5, 4, 3, 5, 8] },
   after: { label: "Week 4", scores: [7, 6, 5, 5, 6, 8] },
   stats: [

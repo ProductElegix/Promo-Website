@@ -1,0 +1,25 @@
+/* the app's Life Area chart, on a dark panel */
+.wrap { display: grid; gap: 14px; margin: 0; }
+.svg { width: 100%; height: auto; overflow: visible; }
+.bg { fill: rgba(255, 255, 255, .05); stroke: rgba(255, 255, 255, .1); stroke-width: 1; }
+.ring { fill: none; stroke: rgba(255, 255, 255, .08); stroke-width: 1; }
+.prev { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linejoin: round; }
+.cur { fill: rgba(0, 154, 68, .14); stroke: var(--health-s); stroke-width: 2; stroke-linejoin: round; }
+.dot { fill: #fff; stroke: var(--health-s); stroke-width: 2.5; }
+.name { fill: #fff; font-size: 12px; font-weight: 600; }
+.up, .down, .flat { font-size: 14px; font-variant-numeric: tabular-nums; }
+.up { fill: var(--health-s); }
+.down { fill: #f52d2d; }
+.flat { fill: rgba(255, 255, 255, .45); }
+
+.legend { display: flex; justify-content: space-around; gap: 16px; font-size: var(--fs-small); color: rgba(255, 255, 255, .85); }
+.keyPrev, .keyCur { display: inline-flex; align-items: center; gap: 8px; }
+.keyPrev i, .keyCur i { position: relative; display: inline-block; width: 24px; height: 2px; }
+.keyPrev i { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .6) 0 4px, transparent 4px 8px); }
+.keyCur i { background: var(--health-s); }
+.keyCur i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--health-s); transform: translate(-50%, -50%); }
+
+@media (max-width: 520px) {
+  .name { font-size: 14px; }
+  .up, .down, .flat { font-size: 15px; }
+}

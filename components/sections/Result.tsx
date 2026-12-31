@@ -1,6 +1,7 @@
 import { getContent } from "@/lib/lang";
 import { Rich } from "@/components/ui/Rich";
-import { Wheel } from "@/components/ui/Wheel";
+import { Radar } from "@/components/ui/Radar";
+import { AREA_ORDER, type AreaKey } from "@/lib/content";
 import { AreaIcon } from "@/components/ui/AreaIcon";
 import { areaVars } from "@/components/ui/areaVars";
 import styles from "./Result.module.css";
@@ -49,15 +50,12 @@ function Chart({ weeks, focus, balance, focusLabel, balanceLabel }: { weeks: str
   );
 }
 
-const avg = (s: number[]) => s.reduce((a, b) => a + b, 0) / s.length;
-
 /** "After 4 weeks": an illustrative month on one dark panel, so the page shows what gets better, not only the problem.
- *  Left: the focus area's number and its curve; right: the wheel before and after, and three facts. */
+ *  Left: the focus area's number and its curve; right: the 6 areas on the app's Life Area chart (week 1 against week 4), and three facts. */
 export async function Result() {
   const { lang, c: { RESULT, AREAS } } = await getContent();
   const focusName = AREAS[RESULT.focus].short;
   const first = RESULT.focusScores[0], last = RESULT.focusScores[RESULT.focusScores.length - 1];
-  const num = (v: number) => (lang === "uk" ? v.toFixed(1).replace(".", ",") : v.toFixed(1));
   return (
     <section id="result" className="section" aria-labelledby="result-title">
       <div className="container">
@@ -83,14 +81,8 @@ export async function Result() {
           </div>
           <div className={styles.side}>
             <p className={styles.sideTitle}>{RESULT.monthLabel}</p>
-            <div className={styles.wheels}>
-              {[RESULT.before, RESULT.after].map((w, i) => (
-                <figure key={w.label} className={`${styles.wheel} ${i ? styles.after : ""}`}>
-                  <Wheel scores={w.scores} size={150} ring="rgba(255,255,255,.08)" label={`${w.label}: ${w.scores.join(", ")}`} />
-                  <figcaption><span>{w.label}</span><b>{num(avg(w.scores))}</b></figcaption>
-                </figure>
-              ))}
-            </div>
+            <Radar before={RESULT.before.scores} after={RESULT.after.scores} beforeLabel={RESULT.before.label} afterLabel={RESULT.after.label} lang={lang}
+              names={Object.fromEntries(AREA_ORDER.map((a) => [a, AREAS[a].short])) as Record<AreaKey, string>} />
             <ul className={styles.stats}>
               {RESULT.stats.map((s) => <li key={s.label}><b>{s.value}</b><span>{s.label}</span></li>)}
             </ul>
