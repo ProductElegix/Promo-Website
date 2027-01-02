@@ -697,7 +697,7 @@ export const POSTS: BlogPost[] = [
     published: "2027-01-02",
     updated: "2027-01-02",
     minutes: 5,
-    media: { alt: "Edward’s phone charging outside the bedroom in the evening", brief: "Blog cover · Edward’s phone charging outside the bedroom, evening light", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    media: { src: "/images/blog/phone-cover.jpg", alt: "Edward Korytskyi smiling in a golden field under a blue sky", brief: "Blog cover · Edward in a field", ratio: "3 / 2", position: "35% 40%" } satisfies MediaSlot,
     takeaways: [
       "A bright screen in the evening makes it harder to fall asleep: in a Harvard study, people reading on a tablet before bed fell asleep later and felt sleepier the next morning.",
       "My rule: after 9 or 10 pm no phone and no laptop, and in the morning I don’t pick up the phone until I’ve eaten and washed.",
