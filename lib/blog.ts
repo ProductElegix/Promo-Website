@@ -722,27 +722,32 @@ export const POSTS: BlogPost[] = [
         blocks: [
           { p: "It’s simple: **after 9 or 10 pm I try to put the phone away.** And not only the phone, the laptop too. I can do anything I like in the evening, except look at a screen." },
           { p: "The morning has a rule too. I try not to grab the phone straight away. First I eat, wash and get myself together, and only then pick it up. That way the day starts with me, not with other people’s messages." },
-          { todo: "Where the phone charges at night, what is allowed after 9 pm (calls from family, an alarm, music), and how long you have kept the rule." },
         ],
       },
       {
         h2: "What I do instead",
         blocks: [
           { p: "Taking the phone away isn’t enough: the evening needs something to fill it, otherwise your hand reaches for it by itself." },
-          { todo: "What you do in the evening instead of the phone: reading (which books), training, a walk, time with people, planning tomorrow." },
+          { list: [
+            "**I read.** A book is the best way I know to let the day go.",
+            "**I walk.** Just to move and breathe after a day at the desk.",
+            "**Sometimes I go to the gym.** An evening workout clears the head better than any feed.",
+            "**I look at the stars from the roof.** It sounds romantic, but it’s simply the quietest part of my day.",
+          ] },
         ],
       },
       {
         h2: "What changed",
         blocks: [
           { p: "In these hours I feel great. It’s the time when I give my brain a rest from screens, after a whole day of them." },
-          { todo: "Anything concrete: falling asleep, waking up, focus in the first hours of the day. Any numbers you have (hours of sleep, screen time before and after)." },
+          { p: "The biggest change is sleep: it became much better and deeper. The morning got more productive too, because there’s nothing pulling me away from the start, and I simply feel better when I wake up." },
         ],
       },
       {
         h2: "Where I slip",
         blocks: [
-          { todo: "Honestly, when the rule breaks: launches, late calls, travel, a bad day. And what you do the next evening so one slip doesn’t become a week." },
+          { p: "I don’t keep it perfectly. When something urgent needs doing, or work is the area that comes first right now, I can stay up late at the laptop." },
+          { p: "I don’t treat that as a failure. One late evening doesn’t cancel the rule: the next evening I simply put the phone away again at 9 or 10. The rule is there so that late evenings stay the exception, not the norm." },
         ],
       },
       {
