@@ -690,7 +690,7 @@ export const POSTS: BlogPost[] = [
     slug: "evenings-without-a-phone",
     person: "Edward Korytskyi",
     title: "My phone goes to bed before I do",
-    metaTitle: "Evenings without a phone: my rule for screens after 9 pm and what it changed",
+    metaTitle: "Evenings without a phone: my rule for screens after 9 pm and in the morning",
     description: "Elegix founder Edward Korytskyi on putting the phone away in the evening: what the research says about screens before bed, his own rule, what he does instead, and how to try it without willpower.",
     label: "Blog",
     lede: "I deleted social media a long time ago. The phone itself stayed, and it kept taking my evenings.",
@@ -700,13 +700,13 @@ export const POSTS: BlogPost[] = [
     media: { alt: "Edward’s phone charging outside the bedroom in the evening", brief: "Blog cover · Edward’s phone charging outside the bedroom, evening light", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
     takeaways: [
       "A bright screen in the evening makes it harder to fall asleep: in a Harvard study, people reading on a tablet before bed fell asleep later and felt sleepier the next morning.",
-      "The easiest rule is a fixed time after which the phone goes to charge outside the bedroom.",
+      "My rule: after 9 or 10 pm no phone and no laptop, and in the morning I don’t pick up the phone until I’ve eaten and washed.",
       "It works better when the phone isn’t just taken away but replaced with something: a book, a walk, a conversation, a plan for tomorrow.",
       "Start small: three evenings a week, and check at your weekly review how you slept.",
     ],
     intro: [
       { p: "In [my story](/about/stories/why-i-built-elegix) I wrote that I deleted social media when I realised scrolling was eating the little time I had. Now I only create content, I don’t consume it. But the phone didn’t go anywhere: messages, work chats, one more look at the mail before bed." },
-      { todo: "How your evenings looked before the rule: what you did on the phone, until what time, how you slept and how you felt in the morning." },
+      { p: "My work is online. That means a constant stream of thoughts and a huge amount of screen time in general: all day I move between the phone and the laptop, and in the evening it’s hard to switch the head off." },
       { p: "Below is why I started with the evening, the rule I keep, and what it changed." },
     ],
     sections: [
@@ -720,7 +720,9 @@ export const POSTS: BlogPost[] = [
       {
         h2: "My rule",
         blocks: [
-          { todo: "Your actual rule: from what time the phone is put away, where it charges at night, what is allowed (calls from family, an alarm, music), and how long you have kept it." },
+          { p: "It’s simple: **after 9 or 10 pm I try to put the phone away.** And not only the phone, the laptop too. I can do anything I like in the evening, except look at a screen." },
+          { p: "The morning has a rule too. I try not to grab the phone straight away. First I eat, wash and get myself together, and only then pick it up. That way the day starts with me, not with other people’s messages." },
+          { todo: "Where the phone charges at night, what is allowed after 9 pm (calls from family, an alarm, music), and how long you have kept the rule." },
         ],
       },
       {
@@ -733,7 +735,8 @@ export const POSTS: BlogPost[] = [
       {
         h2: "What changed",
         blocks: [
-          { todo: "What changed for you: falling asleep, waking up, focus in the first hours of the day, mood. Any numbers you have (hours of sleep, screen time before and after)." },
+          { p: "In these hours I feel great. It’s the time when I give my brain a rest from screens, after a whole day of them." },
+          { todo: "Anything concrete: falling asleep, waking up, focus in the first hours of the day. Any numbers you have (hours of sleep, screen time before and after)." },
         ],
       },
       {
@@ -753,7 +756,7 @@ export const POSTS: BlogPost[] = [
             { title: "Start with three evenings", text: "Not the whole week at once. When three evenings become normal, add the rest." },
             { title: "Look back once a week", text: "At your [weekly review](/guides/weekly-review), check how you slept and which evenings worked. It’s easier to keep a rule when you see what it gives you." },
           ] },
-          { tip: "Put “after 9 pm I don’t open my phone” on your [not-to-do list](/guides/not-to-do-list). A rule written down is harder to quietly forget." },
+          { tip: "“No screens after 9 or 10 pm” is on my own [not-to-do list](/guides/not-to-do-list). Put your rule on yours: a rule written down is harder to quietly forget." },
         ],
       },
     ],
