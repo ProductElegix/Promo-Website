@@ -686,6 +686,88 @@ export const POSTS: BlogPost[] = [
       text: "Elegix links your goals, habits and tasks to 6 areas of life, relationships included, and shows each week where your time goes. Free for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    slug: "evenings-without-a-phone",
+    person: "Edward Korytskyi",
+    title: "My phone goes to bed before I do",
+    metaTitle: "Evenings without a phone: my rule for screens after 9 pm and what it changed",
+    description: "Elegix founder Edward Korytskyi on putting the phone away in the evening: what the research says about screens before bed, his own rule, what he does instead, and how to try it without willpower.",
+    label: "Blog",
+    lede: "I deleted social media a long time ago. The phone itself stayed, and it kept taking my evenings.",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    minutes: 5,
+    media: { alt: "Edward’s phone charging outside the bedroom in the evening", brief: "Blog cover · Edward’s phone charging outside the bedroom, evening light", ratio: "3 / 2", position: "50% 50%" } satisfies MediaSlot,
+    takeaways: [
+      "A bright screen in the evening makes it harder to fall asleep: in a Harvard study, people reading on a tablet before bed fell asleep later and felt sleepier the next morning.",
+      "The easiest rule is a fixed time after which the phone goes to charge outside the bedroom.",
+      "It works better when the phone isn’t just taken away but replaced with something: a book, a walk, a conversation, a plan for tomorrow.",
+      "Start small: three evenings a week, and check at your weekly review how you slept.",
+    ],
+    intro: [
+      { p: "In [my story](/about/stories/why-i-built-elegix) I wrote that I deleted social media when I realised scrolling was eating the little time I had. Now I only create content, I don’t consume it. But the phone didn’t go anywhere: messages, work chats, one more look at the mail before bed." },
+      { todo: "How your evenings looked before the rule: what you did on the phone, until what time, how you slept and how you felt in the morning." },
+      { p: "Below is why I started with the evening, the rule I keep, and what it changed." },
+    ],
+    sections: [
+      {
+        h2: "Why the evening, exactly",
+        blocks: [
+          { p: "I used to think the problem was only lost time. It turned out it’s also sleep. In a study at Brigham and Women’s Hospital, people read for about 4 hours before bed for five evenings in a row: either on a tablet or from a printed book. After the tablet they took about 10 minutes longer to fall asleep, their evening melatonin was about half as high, their body clock shifted by more than an hour and a half, and the next morning they were sleepier ([Chang et al., PNAS, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4313820))." },
+          { p: "And that’s only the light. On top of it there is everything the phone brings with it: a work message at 11 pm, a thought you can’t put down, an “I’ll just check” that turns into an hour. After my [burnout](/blog/how-i-recovered-from-burnout), sleep is the first thing I protect, so the evening was the obvious place to start." },
+        ],
+      },
+      {
+        h2: "My rule",
+        blocks: [
+          { todo: "Your actual rule: from what time the phone is put away, where it charges at night, what is allowed (calls from family, an alarm, music), and how long you have kept it." },
+        ],
+      },
+      {
+        h2: "What I do instead",
+        blocks: [
+          { p: "Taking the phone away isn’t enough: the evening needs something to fill it, otherwise your hand reaches for it by itself." },
+          { todo: "What you do in the evening instead of the phone: reading (which books), training, a walk, time with people, planning tomorrow." },
+        ],
+      },
+      {
+        h2: "What changed",
+        blocks: [
+          { todo: "What changed for you: falling asleep, waking up, focus in the first hours of the day, mood. Any numbers you have (hours of sleep, screen time before and after)." },
+        ],
+      },
+      {
+        h2: "Where I slip",
+        blocks: [
+          { todo: "Honestly, when the rule breaks: launches, late calls, travel, a bad day. And what you do the next evening so one slip doesn’t become a week." },
+        ],
+      },
+      {
+        h2: "How to try it yourself",
+        blocks: [
+          { steps: [
+            { title: "Pick a time", text: "One time after which the phone is put away. Better an hour before sleep than a perfect rule you won’t keep." },
+            { title: "Give the phone its own place", text: "A charger in the hall or the kitchen, not next to the bed. If the phone is your alarm, a cheap alarm clock solves it." },
+            { title: "Tell the people who matter", text: "Family and the team should know you’re unreachable after this time, and how to reach you if it’s really urgent." },
+            { title: "Replace, don’t just remove", text: "Put a book, a walk or a conversation in the slot where the phone used to be. Something you actually want to do." },
+            { title: "Start with three evenings", text: "Not the whole week at once. When three evenings become normal, add the rest." },
+            { title: "Look back once a week", text: "At your [weekly review](/guides/weekly-review), check how you slept and which evenings worked. It’s easier to keep a rule when you see what it gives you." },
+          ] },
+          { tip: "Put “after 9 pm I don’t open my phone” on your [not-to-do list](/guides/not-to-do-list). A rule written down is harder to quietly forget." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How long before bed should I stop using my phone?", a: "Start with an hour. In the Harvard study the reading took place over about 4 hours before bed, and the later and brighter the screen, the stronger the effect. An hour without a screen is a realistic start that you can extend later." },
+      { q: "Does night mode or a blue light filter solve it?", a: "It softens the light, but not the rest: messages, news and the “just one more” that keeps you up. Putting the phone away works on both." },
+      { q: "What if I use my phone as an alarm?", a: "Buy a simple alarm clock and charge the phone outside the bedroom. It’s the cheapest change with the biggest effect, because the phone is no longer the last and the first thing you see in the day." },
+    ],
+    related: ["weekly-review", "not-to-do-list", "signs-of-burnout"],
+    cta: {
+      title: "See how you sleep and rest, *not just how you work*",
+      text: "Elegix links your goals, habits and tasks to 6 areas of life, health and leisure included, and shows each week which one is slipping. Free for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
 
 export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}`;
