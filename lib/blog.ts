@@ -686,6 +686,121 @@ export const POSTS: BlogPost[] = [
       text: "Elegix links your goals, habits and tasks to 6 areas of life, relationships included, and shows each week where your time goes. Free for iOS and Android. Join the waitlist for early access.",
     },
   },
+  {
+    slug: "evenings-without-a-phone",
+    person: "Edward Korytskyi",
+    title: "My phone goes to bed before I do",
+    metaTitle: "Evenings without a phone: my rule for screens after 9 pm and in the morning",
+    description: "Elegix founder Edward Korytskyi on putting the phone and laptop away in the evening: what the research says about screens and after-hours messages, his own evening and morning rule, what he does instead, and how to try it without willpower.",
+    label: "Blog",
+    lede: "I deleted social media a long time ago. The phone itself stayed, and it kept taking my evenings.",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    minutes: 8,
+    media: { src: "/images/blog/phone-cover.jpg", alt: "Edward Korytskyi smiling in a golden field under a blue sky", brief: "Blog cover · Edward in a field", ratio: "3 / 2", position: "35% 40%" } satisfies MediaSlot,
+    takeaways: [
+      "A bright screen in the evening makes it harder to fall asleep: in a Harvard study, people reading on a tablet before bed fell asleep later and felt sleepier the next morning.",
+      "It’s not only the light. Simply expecting a work message after hours keeps the head at work, and people who checked email less often felt less stressed.",
+      "My rule: after 9 or 10 pm no phone and no laptop, and in the morning I don’t pick up the phone until I’ve eaten and washed.",
+      "It works when the phone is replaced with something: for me that’s books, walks, the gym and the stars from the roof.",
+      "Since then my sleep is much better, my mornings are more productive, and I feel better when I wake up.",
+    ],
+    intro: [
+      { p: "In [my story](/about/stories/why-i-built-elegix) I wrote that I deleted social media when I realised scrolling was eating the little time I had. Now I only create content, I don’t consume it. But the phone didn’t go anywhere: messages, work chats, one more look at the mail before bed." },
+      { p: "My work is online. That means a constant stream of thoughts and a huge amount of screen time in general: all day I move between the phone and the laptop, and in the evening it’s hard to switch the head off. The day doesn’t end when work ends. It ends when the screen goes dark." },
+      { p: "So I made a simple rule for the evening and the morning. Below is why I started there, what the rule is, what I do instead, what changed, and where I still slip." },
+    ],
+    sections: [
+      {
+        h2: "Why the evening, exactly",
+        blocks: [
+          { p: "I used to think the problem was only lost time. It turned out it’s also sleep. In a study at Brigham and Women’s Hospital, people read for about 4 hours before bed for five evenings in a row: either on a tablet or from a printed book. After the tablet they took about 10 minutes longer to fall asleep, their evening melatonin was about half as high, their body clock shifted by more than an hour and a half, and the next morning they were sleepier ([Chang et al., PNAS, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4313820))." },
+          { p: "Ten minutes doesn’t sound like much. But it’s every evening, and on top of it the body clock moves later, so the whole next day starts a little broken. What struck me most was the last part: people felt worse in the morning even though they had been lying in bed the same amount of time." },
+          { p: "And that’s only the light. On top of it there is everything the phone brings with it: a work message at 11 pm, a thought you can’t put down, an “I’ll just check” that turns into an hour. After my [burnout](/blog/how-i-recovered-from-burnout), sleep is the first thing I protect, so the evening was the obvious place to start." },
+        ],
+      },
+      {
+        h2: "Why it’s harder when you work online",
+        blocks: [
+          { p: "When your work lives in a laptop and a phone, there’s no office door to close. The same screen holds work, friends, news and rest. Every buzz could be a client, a teammate or a bug, so you check. And the head never gets the signal that the working day is over." },
+          { p: "Researchers at Virginia Tech, Lehigh and Colorado State looked at exactly this. They found that it isn’t the time spent on after-hours email that wears people out most, but the expectation of it: knowing a message might come is enough to keep you from switching off, and over time that leads to emotional exhaustion ([Virginia Tech, 2016](https://news.vt.edu/articles/2016/08/expectations-pamplin.html))." },
+          { p: "The good news is that the opposite also works. In a study at the University of British Columbia, 124 people spent one week checking email only three times a day and another week checking as often as they liked. In the week with fewer checks they felt noticeably less stressed ([UBC, 2014](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/)). Nobody stopped working. They just stopped being on call every minute." },
+        ],
+      },
+      {
+        h2: "My rule",
+        blocks: [
+          { p: "It’s simple: **after 9 or 10 pm I try to put the phone away.** And not only the phone, the laptop too. For me the laptop is work, and if it’s open, the working day isn’t over." },
+          { p: "I can do anything I like in the evening, except look at a screen. That’s the whole rule. I don’t count minutes or fight for a perfect 9:00. A window between 9 and 10 is easier to keep than an exact time, and keeping it most evenings matters more than keeping it perfectly." },
+          { tip: "A rule that fits in one sentence is a rule you’ll remember at 10 pm, when you’re tired and the phone is right there." },
+        ],
+      },
+      {
+        h2: "The morning matters as much as the evening",
+        blocks: [
+          { p: "The morning has a rule too. I try not to grab the phone straight away. First I eat, wash and get myself together, and only then pick it up." },
+          { p: "The first thing you see in the morning sets the tone for the day. If it’s messages, the day starts with other people’s requests, and you spend it reacting. If it’s breakfast and a shower, the day starts with you. The messages will still be there in half an hour, and by then you’ll answer them with a clear head." },
+          { p: "Together, the evening and the morning make a kind of frame around sleep: a few hours at each end of the night when the phone isn’t part of my life." },
+        ],
+      },
+      {
+        h2: "What I do instead",
+        blocks: [
+          { p: "Taking the phone away isn’t enough: the evening needs something to fill it, otherwise your hand reaches for it by itself. Here’s what fills mine:" },
+          { list: [
+            "**I read.** A book is the best way I know to let the day go. It’s slow, it doesn’t buzz, and it doesn’t ask me to answer anything.",
+            "**I walk.** Just to move and breathe after a day at the desk. Thoughts that were spinning all day settle down on their own.",
+            "**Sometimes I go to the gym.** An evening workout clears the head better than any feed.",
+            "**I look at the stars from the roof of the house.** It sounds romantic, but it’s simply the quietest part of my day.",
+          ] },
+          { p: "None of these are about being productive. The point of the evening is to give the brain a rest from screens, not to fit in one more task without a screen." },
+        ],
+      },
+      {
+        h2: "What changed",
+        blocks: [
+          { p: "In these hours I feel great. It’s the time when I give my brain a rest from screens, after a whole day of them." },
+          { p: "The biggest change is sleep: it became much better and deeper. The morning got more productive too, because there’s nothing pulling me away from the start, and I simply feel better when I wake up." },
+          { p: "None of this needed a special app, a digital detox retreat or an iron will. Just a time after which the screens go dark, and a plan for what to do instead." },
+        ],
+      },
+      {
+        h2: "Where I slip",
+        blocks: [
+          { p: "I don’t keep it perfectly. When something urgent needs doing, or work is the area that comes first right now, I can stay up late at the laptop." },
+          { p: "I don’t treat that as a failure. One late evening doesn’t cancel the rule: the next evening I simply put the phone away again at 9 or 10. The rule is there so that late evenings stay the exception, not the norm." },
+          { p: "What I watch for is a pattern. One late night for a launch is normal. A whole week of them means work has quietly taken over the other areas of life, and that’s worth noticing before it turns into tiredness you can’t sleep off." },
+        ],
+      },
+      {
+        h2: "How to try it yourself",
+        blocks: [
+          { steps: [
+            { title: "Pick a time", text: "One time, or a window like mine, after which the phone is put away. Better an hour before sleep than a perfect rule you won’t keep." },
+            { title: "Give the phone its own place", text: "A charger in the hall or the kitchen, not next to the bed. If the phone is your alarm, a cheap alarm clock solves it." },
+            { title: "Let the phone help", text: "Turn on a sleep or focus mode that lets through only the people who really matter, and switch off notifications from apps that aren’t people." },
+            { title: "Tell the people who matter", text: "Family and the team should know you’re unreachable after this time, and how to reach you if it’s really urgent. It removes the “what if someone writes” feeling." },
+            { title: "Replace, don’t just remove", text: "Put a book, a walk or a conversation in the slot where the phone used to be. Something you actually want to do. Leave the book where the phone used to lie." },
+            { title: "Start with three evenings", text: "Not the whole week at once. When three evenings become normal, add the rest, and then add the morning." },
+            { title: "Look back once a week", text: "At your [weekly review](/guides/weekly-review), check how you slept and which evenings worked. It’s easier to keep a rule when you see what it gives you." },
+          ] },
+          { tip: "“No screens after 9 or 10 pm” is on my own [not-to-do list](/guides/not-to-do-list). Put your rule on yours: a rule written down is harder to quietly forget." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How long before bed should I stop using my phone?", a: "Start with an hour. In the Harvard study the reading took place over about 4 hours before bed, and the later and brighter the screen, the stronger the effect. An hour without a screen is a realistic start that you can extend later." },
+      { q: "Does night mode or a blue light filter solve it?", a: "It softens the light, but not the rest: messages, news and the “just one more” that keeps you up. Putting the phone away works on both." },
+      { q: "Is the laptop a problem too, or only the phone?", a: "Any bright screen gives the same light, and for people who work online the laptop is also where work lives. If it’s open, the working day isn’t really over, so it’s worth putting it away too." },
+      { q: "What if I work online and people expect me to answer in the evening?", a: "Agree on one channel for real emergencies, such as a phone call, and tell people when you’re offline. Research from Virginia Tech found that the expectation of after-hours messages is what wears people out most, so making the rules clear helps even if the messages don’t stop completely." },
+      { q: "What if I use my phone as an alarm?", a: "Buy a simple alarm clock and charge the phone outside the bedroom. It’s the cheapest change with the biggest effect, because the phone is no longer the last and the first thing you see in the day." },
+    ],
+    related: ["weekly-review", "not-to-do-list", "signs-of-burnout"],
+    cta: {
+      title: "See how you sleep and rest, *not just how you work*",
+      text: "Elegix links your goals, habits and tasks to 6 areas of life, health and leisure included, and shows each week which one is slipping. Free for iOS and Android. Join the waitlist for early access.",
+    },
+  },
 ];
 
 export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}`;

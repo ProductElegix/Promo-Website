@@ -1095,8 +1095,9 @@ const BASE_GUIDES: Guide[] = [
             "**Trading sleep for deadlines.** Once he didn't sleep for 5 days because of a deadline, and the project didn't get done any faster. Now sleep doesn't move for work.",
             "**Weeks without exercise.** He keeps physical activity at least 3 times a week, however busy the week gets.",
             "**Putting off checkups “until after the launch”.** He checks his teeth and does blood tests regularly, whatever is happening at work.",
+            "**Screens late in the evening.** After 9 or 10 pm he puts the phone and the laptop away, and in the morning he doesn’t pick up the phone until he has eaten and washed.",
           ] },
-          { p: "He wrote more about the people part in [How I choose the people around me](/blog/how-i-choose-my-circle)." },
+          { p: "He wrote more about the people part in [How I choose the people around me](/blog/how-i-choose-my-circle), and about evenings without screens in [My phone goes to bed before I do](/blog/evenings-without-a-phone)." },
         ],
       },
       {
